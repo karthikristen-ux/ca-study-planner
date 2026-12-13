@@ -91,3 +91,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 ## FM-SM (p6), chapters 6-9
 - p6c7: risk analysis (risk-adjusted rate, certainty equivalent, sensitivity, scenario, decision trees) kept short with one practice question; remove if outside the New Scheme chapter. Sum 3 assumes loss on sale of old machine gives an immediate 30% tax saving (no block-of-assets treatment).
 - p6c9: debtors/opportunity-cost basis varies by ICAI convention; each question states its basis. Factoring question (Q3) uses a simpler stated layout than ICAI's usual net-of-commission, interest-upfront method.
+
+## FM-SM (p6), chapters 10-14 (Strategic Management)
+- Topic grouping follows the chapter scopes given; ICAI may place portfolio matrices and stakeholder mapping differently.
+- Terms not certain to match ICAI's wording: success/trouble/roulette/failure matrix; hourglass structure; four types of strategic control; Rumelt's criteria; market/cost/government/competitive strategy drivers; Glueck and Jauch grand strategies.
+- Mendelow examples (pollution control board as key player, pension fund as keep satisfied) depend on case framing.
