@@ -96,3 +96,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - Topic grouping follows the chapter scopes given; ICAI may place portfolio matrices and stakeholder mapping differently.
 - Terms not certain to match ICAI's wording: success/trouble/roulette/failure matrix; hourglass structure; four types of strategic control; Rumelt's criteria; market/cost/government/competitive strategy drivers; Glueck and Jauch grand strategies.
 - Mendelow examples (pollution control board as key player, pension fund as keep satisfied) depend on case framing.
+
+## Income-tax (p3), chapters 1-4
+- Writer checked ICAI's May 2027 Basic Concepts, Salaries and House Property chapters (Income-tax Act, 2025; tax year 2026-27; Finance Act, 2026). Section numbers and limits in p3c1, p3c3, p3c4 come from those chapters except as below.
+- p3c2 (residential status): ICAI chapter not fetched; day tests and Rs 15 lakh rules from the writer's knowledge; Sum 2 dividend marked "assume taxable".
+- p3c3: figures taken from ICAI's text: HRA 50% for 8 cities (incl. Pune, Hyderabad, Bengaluru, Ahmedabad); children education Rs 3,000/month, hostel Rs 9,000/month; motor car Rs 5,000 / Rs 7,000 per month plus Rs 3,000 chauffeur; specified employee above Rs 4 lakh; gifts below Rs 15,000 and meals up to Rs 200 not taxed; gratuity, commuted pension, leave encashment, retrenchment and VRS included then deducted under section 19(1). Entertainment allowance treated as fully taxable (unit text not fully checked). Old-regime rebate amount not stated; retrenchment "15 days' average pay" given as "assume".
