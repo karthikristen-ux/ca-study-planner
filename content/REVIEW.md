@@ -64,3 +64,7 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p1c12: buyback debt-equity test takes post-buyback equity as reduced by price paid plus CRR transfer (CRR not a free reserve); some older ICAI solutions ignore the CRR transfer. Debt = secured plus unsecured borrowings (trade payables excluded). One-year gap tied to the board-resolution route only. Higher notified debt-equity ratios (e.g. 6:1 for government companies) left out.
 - p1c13: amalgamation adjustment reserve described only as "a separate line item".
 - p1c15: in-transit items for independent branches adjusted in the books that have not yet recorded them; ICAI presentations differ.
+
+## Costing (p4), chapters 1-4
+- p4c3: Taylor's differential piece rate percentages left out (questions give their own rates); Merrick (normal up to 83%, 110% from 83-100%, 120% above), Gantt (+20% at standard), Emerson (from 66 2/3% efficiency, 20% at 100%, +1% per 1% above) and Halsey-Weir (30%) given as standard textbook figures, not checked against the current module; PF and bonus percentages only as "assume".
+- p4c4: carry-forward of under-absorption explained as for business cycles beyond one accounting period (usual ICAI wording, from memory); Sum 2 repeated-distribution vs simultaneous-equation answers differ by Rs 2 (rounding, stated in the file).
