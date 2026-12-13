@@ -68,3 +68,7 @@ The lesson writers flag anything they were not fully sure of. Check these before
 ## Costing (p4), chapters 1-4
 - p4c3: Taylor's differential piece rate percentages left out (questions give their own rates); Merrick (normal up to 83%, 110% from 83-100%, 120% above), Gantt (+20% at standard), Emerson (from 66 2/3% efficiency, 20% at 100%, +1% per 1% above) and Halsey-Weir (30%) given as standard textbook figures, not checked against the current module; PF and bonus percentages only as "assume".
 - p4c4: carry-forward of under-absorption explained as for business cycles beyond one accounting period (usual ICAI wording, from memory); Sum 2 repeated-distribution vs simultaneous-equation answers differ by Rs 2 (rounding, stated in the file).
+
+## Costing (p4), chapters 5-8
+- p4c6: bad debts left out of the cost sheet (treatment varies); placement of quality control, process R&D, production administration overheads and primary packing follows memory of the ICAI cost sheet format: check against the current module.
+- No section numbers, rates or statutory dates cited in p4c5-p4c8.
