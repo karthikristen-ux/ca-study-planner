@@ -8,3 +8,9 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - Stated as fact, not fully sure: name reservation 20 days (new) / 60 days (change of name); registered office within 30 days of incorporation; section 10A declaration within 180 days; public-to-private conversion needs Central Government approval; private placement return of allotment within 15 days; 1-year gap between buy-backs counted from closure of the previous offer; infrastructure preference shares up to 30 years with 10% redeemed yearly from year 21.
 - Left out: sweat equity limits and lock-in, DRR percentages, DVR conditions, refund timeline on minimum subscription failure, private placement penalty cap, section 67 private company exemption conditions.
 - p2c4 Sum 1: whether capital redemption reserve counts in "capital plus free reserves" for the buy-back debt test; both ways are shown.
+
+## Law (p2), chapters 5-8
+- p2c5: Deposit Repayment Reserve at least 20% by 30 April; tenure 6-36 months (3 months short-term); up to 3 joint holders; DPT-3 by 30 June. Left out: eligible-company thresholds, deposit limits, section 76A penalties.
+- p2c6: registration windows 30 days, then up to 60 days with additional fees, then a further 60 days with ad valorem fees (2019 amendment, writer's reading); 14-day periods under sections 78 and 82; forms CHG-1, CHG-9, CHG-4, CHG-7. Section 86 penalties left out.
+- p2c7: 2% shareholding disclosure in explanatory statement; proxy limit 50 members / 10% capital; e-voting for 1,000+ members; unlisted AGM anywhere in India with all members' consent; copies of minutes within 7 working days. Annual return certification and postal ballot thresholds left out.
+- p2c8: Rule 3 conditions for dividend out of reserves; interim dividend cap in a loss quarter; section 124/127 figures (12% interest, 7 years, 18% interest, Rs 1,000 per day, 2 years). Writer fairly confident.
