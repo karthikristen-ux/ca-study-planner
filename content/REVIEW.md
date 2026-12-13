@@ -76,3 +76,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 ## Costing (p4), chapters 9-12
 - p4c12: service industries in depth are transport, hotel, hospital, power and IT/ITeS; education, toll roads and banks/insurers only briefly. Check against the current module's list. No GST rates used.
 - p4c11: constant gross margin method included; drop it if the current module omits it.
+
+## Costing (p4), chapters 13-15
+- p4c13: fixed overhead capacity variance measured against budgeted hours revised for actual working days (usual ICAI treatment with a calendar variance; textbooks differ).
+- p4c14: closing and reopening costs counted in shutdown costs for the shut-down point (common approach; definitions vary).
+- p4c15 Practice Q2: bad debts written off at the end of the month after sale (stated in the question).
