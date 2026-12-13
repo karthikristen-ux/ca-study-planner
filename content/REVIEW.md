@@ -36,3 +36,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p5c6: 60-day file assembly limit and 7-year retention credited to the quality control framework without naming SQC 1 / SQM 1; check whether SQM 1 applies and changes either figure.
 - p5c7: SA 450 and a final-review section added to Completion and Review; check they are in the May 2027 module.
 - p5c8: section 143(3) "other prescribed matters" examples given without rule numbers; Q4 relies on "small company" excluding holding and subsidiary companies; CARO 2020 thresholds (Rs 1 crore capital plus reserves, Rs 1 crore borrowings, Rs 10 crore revenue) stated as fixed figures.
+
+## Audit (p5), chapters 9-11
+- p5c9: LLP audit compulsory above Rs 40 lakh turnover or Rs 25 lakh contribution (an MCQ and a flashcard depend on it); Articles 243J and 243Z used for panchayat and municipal audit; 243ZM left out (2021 Supreme Court ruling).
+- p5c10: RBI 2021 bank auditor guidelines (3-year term, 6-year cooling period, tested in an MCQ); NPA provisioning rates (0.40%, 15%, 25%/40%/100%, 100% unsecured) given as commonly applied, sums say "assume"; expected-credit-loss move not mentioned: check the May 2027 RTP; investment categories per RBI 2023 directions.
+- p5c11: disciplinary penalty amounts left out (may have changed under the CA (Amendment) Act, 2022); misconduct clause numbers in Part I of the First and Second Schedules from memory.
