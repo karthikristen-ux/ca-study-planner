@@ -14,3 +14,10 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p2c6: registration windows 30 days, then up to 60 days with additional fees, then a further 60 days with ad valorem fees (2019 amendment, writer's reading); 14-day periods under sections 78 and 82; forms CHG-1, CHG-9, CHG-4, CHG-7. Section 86 penalties left out.
 - p2c7: 2% shareholding disclosure in explanatory statement; proxy limit 50 members / 10% capital; e-voting for 1,000+ members; unlisted AGM anywhere in India with all members' consent; copies of minutes within 7 working days. Annual return certification and postal ballot thresholds left out.
 - p2c8: Rule 3 conditions for dividend out of reserves; interim dividend cap in a loss quarter; section 124/127 figures (12% interest, 7 years, 18% interest, Rs 1,000 per day, 2 years). Writer fairly confident.
+
+## Law (p2), chapters 9-12
+- p2c12: LLP designated partner residency put as "assume 120 days"; LLP audit and small LLP limits given as "assume the prescribed limits".
+- p2c10: auditor disqualification limits (relative's securities Rs 1 lakh face value, debt Rs 5 lakh) put as "assume"; 20-audit limit exclusions (OPC, small, dormant, private companies under Rs 100 crore paid-up); rotation classes (Rs 10 crore, Rs 50 crore, Rs 50 crore borrowings); fraud reporting threshold Rs 1 crore.
+- p2c9: section 130 eight-year limit on re-opening accounts; CSR rules (Rs 50 lakh committee exemption, 30-day and 6-month transfer deadlines, 3-year spend period, 3-year set-off of excess).
+- p2c11: foreign company filings (financial statements within 6 months, annual return within 60 days of year-end), forms FC-1 to FC-4, audit by a CA in practice in India.
+- All penalty amounts were left out on purpose.
