@@ -112,3 +112,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p3c9: house-property loss under the default regime can neither be set off against other heads nor carried forward (ICAI's view; stricter than some old-law readings): second look.
 - p3c10: LIC premium cap of 10% of sum assured for post-31 March 2012 policies from the writer's knowledge.
 - Inferred, not quoted: spouse substantial-interest clubbing rule; section 133 qualifying limit applied first to 100% donations; section 146 days counted in the tax year. Special-rate capital gains sections cited only as a group (196-198). Standard deduction Rs 75,000 given as an assumption in sums.
+
+## Income-tax (p3), chapters 11-13
+- Writer checked ICAI's May 2027 chapters 7-9: TDS sections 392-398, 402 and section 393(1) Table; advance tax 403-408, interest 424-425, 12%/36% safe harbours; returns 262-267, 423, 428, 430 with due dates 31 July / 31 August / 31 October / 30 November, belated 9 months, revised 12 months, updated 48 months (25/50/60/70%); slabs under 202(1) and opt-out 202(4); rebate under section 156 (Rs 60,000 with marginal relief / Rs 12,500); AMT 18.5%, Rs 20 lakh, 15-year credit; standard deduction Rs 75,000 / Rs 50,000.
+- Not confirmed in those chapters (given as "assume" in questions): 12.5% LTCG above Rs 1.25 lakh (s.198), 20% STCG (s.196), section 153 senior-citizen interest deduction Rs 50,000; TCS goods list from memory, motor vehicle TCS "assume 1%"; no-PAN rate "generally higher of normal rate or 20%"; section 265 signatories except HUF; HRA 50% for Delhi as an assumption.
+- p3c13 covers individuals; HUFs, firms and companies get one line with no rates.
