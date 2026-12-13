@@ -117,3 +117,9 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - Writer checked ICAI's May 2027 chapters 7-9: TDS sections 392-398, 402 and section 393(1) Table; advance tax 403-408, interest 424-425, 12%/36% safe harbours; returns 262-267, 423, 428, 430 with due dates 31 July / 31 August / 31 October / 30 November, belated 9 months, revised 12 months, updated 48 months (25/50/60/70%); slabs under 202(1) and opt-out 202(4); rebate under section 156 (Rs 60,000 with marginal relief / Rs 12,500); AMT 18.5%, Rs 20 lakh, 15-year credit; standard deduction Rs 75,000 / Rs 50,000.
 - Not confirmed in those chapters (given as "assume" in questions): 12.5% LTCG above Rs 1.25 lakh (s.198), 20% STCG (s.196), section 153 senior-citizen interest deduction Rs 50,000; TCS goods list from memory, motor vehicle TCS "assume 1%"; no-PAN rate "generally higher of normal rate or 20%"; section 265 signatories except HUF; HRA 50% for Delhi as an assumption.
 - p3c13 covers individuals; HUFs, firms and companies get one line with no rates.
+
+## GST (p3), chapters 14-17
+- The writer could NOT read ICAI's May 2027 GST text (PDF extraction failed), so all four chapters are from the writer's knowledge. Treat this batch as the highest priority for CA review.
+- p3c16: composition thresholds Rs 1.5 crore (lower for special category States) and Rs 50 lakh under section 10(2A); services allowance higher of 10% of turnover or Rs 5 lakh stated as law; e-commerce bar only for services (2023 change); RCM on renting of commercial property by unregistered persons left out; section 9(5) list excludes local delivery services (possibly added 2025).
+- p3c17: intermediary services section 13(8)(b) shown with a caveat; IGST section 10(1)(ca) left out.
+- p3c15/p3c14: Schedule III para 8(aa) left out; GST Council quorum one-half; employer-gift limit Rs 50,000; "specified actionable claims" wording (2023).
