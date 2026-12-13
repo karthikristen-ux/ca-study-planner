@@ -25,3 +25,9 @@ The lesson writers flag anything they were not fully sure of. Check these before
 ## Law (p2), chapters 13-15
 - p2c15: FEMA covered for sections 1-9 only; penalties, adjudication, appeals and Section 11/13 limits left out (scope unsure). No LRS limit stated. Section 6 split after the 2015 amendment (Central Government for non-debt instruments, RBI for debt instruments) is tested in an MCQ: check it. Residential-status examples: a fixed-term holiday abroad keeps resident status; a foreign student on a fixed course is non-resident.
 - p2c13: Section 3 clause numbers left out; Section 10 not applying where the Limitation Act governs; Section 21 power not reaching vested rights retrospectively or quasi-judicial orders (case law).
+
+## Audit (p5), chapters 1-4
+- Which chapter owns which SA: SA 501, 505, 510, 520, 530 and 550 placed in p5c4; SA 610 and SA 265 in p5c3; SA 210 and SA 220 only mentioned. Move or drop if the module splits them differently.
+- p5c3: five components of internal control given in the long-standing SA 315 form, not the revised SA 315 wording (effective date for May 2027 unsure).
+- p5c1: section 144 list of prohibited services is from memory (book-keeping point is certain).
+- p5c2: "quality management" (SQM framework) used for SA 220 / firm-level standards, assuming it applies to this attempt.
