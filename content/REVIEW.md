@@ -52,3 +52,10 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p1c6: AS 29 provisions not discounted except decommissioning/restoration liabilities capitalised in PPE (2016 amendment; Q3 depends on it); contingent assets disclosed in the Board's report when inflow probable; restructuring provision needs a binding obligation; AS 15 asset ceiling excess charged to P&L (Q1).
 - p1c7: AS 11 long-term monetary item option assumed still available under the Companies (AS) Rules, 2021 (Sum 1(c)); AS 22 DTL reversing within the carry-forward period treated as virtual certainty up to its amount (Q3(a)).
 - p1c5: AS 13 dividend paid from pre-acquisition profits reduces cost (Q2); AS 10 change in depreciation method treated as a change in estimate; trial-run proceeds treatment left out; lease schedule year 3 finance charge is a balancing figure (Rs 29 rounding).
+
+## Accounts (p1), chapters 8-11
+- p1c11: Schedule III rounding-off bands (below Rs 100 crore turnover: hundreds/thousands/lakhs/millions; Rs 100 crore and above: lakhs/millions/crores); entities exempt from a cash flow statement listed as OPC, small, dormant and start-up private company; bank deposits over 12 months under other non-current assets (practice Q2).
+- p1c9: "Amalgamation Adjustment Reserve" shown as a separate line (2016 amendment recollection); court-scheme override rule left out; capital grant refund excess over deferred income charged to P&L.
+- p1c10: unrealised profit on subsidiary-to-parent sales shared with minority (stated as an assumption); AS 21 exclusions described as "near future" without a 12-month limit.
+- p1c8: AS 7 gross amount due includes unused materials at site.
+- Consolidation and Schedule III sums were checked by hand by the writer, not by a script.
