@@ -136,3 +136,7 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p3c23: HSN digit rule basis; e-invoicing exemption list; 30-day self-invoice limit (rule 47A).
 - p3c24: rule 56 sub-rule numbers not cited.
 - p3c25: rule 138(14) exceptions list; rule 138E blocking; section 129 detention penalty and validity (1 day per 200 km, 20 km for over-dimensional cargo) fairly confident.
+
+## GST (p3), chapters 26-28
+- Secondary sources: Finance Act, 2026 changes (from 1 November 2026) touch sections 15, 34, 54 and 101A, not 39, 49, 50, 51 or 52. CGST (Amendment) Rules, 2026 (Notification 05/2026-CT): GSTR-3B after GSTR-1/IFF from 1 November 2026; GSTR-7A changes from 1 January 2027; GSTR-9/9C relaxations extended to FY 2025-26 onwards. Flagged in the files; no question depends on them.
+- TCS 0.5% (last known) and interest 18% stated in notes, "assume" in questions; late fees only as "assume Rs 50 per day, cap Rs 10,000"; GSTR-9 optional below Rs 2 crore and GSTR-9C above Rs 5 crore; QRMP GSTR-3B 22nd/24th stated as current (also in a flashcard); Government-to-Government TDS exemption from memory; rule 86B concept only.
