@@ -81,3 +81,9 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p4c13: fixed overhead capacity variance measured against budgeted hours revised for actual working days (usual ICAI treatment with a calendar variance; textbooks differ).
 - p4c14: closing and reopening costs counted in shutdown costs for the shut-down point (common approach; definitions vary).
 - p4c15 Practice Q2: bad debts written off at the end of the month after sale (stated in the question).
+
+## FM-SM (p6), chapters 1-5
+- p6c1: "Organisation of the finance function" and "Financial distress and insolvency" included from memory of the module.
+- p6c2: green bonds, crowdfunding and masala bonds included; regulatory figures (CP maturity, ECB limits, public deposit ceilings) left out.
+- p6c4: cost of retained earnings taught as Kr = Ke, with personal tax and brokerage adjustment only if a question asks (ICAI treatment has varied).
+- p6c5: over/under-capitalisation and trade-off / pecking order theories covered briefly; check they are in the current module.
