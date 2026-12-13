@@ -21,3 +21,7 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p2c9: section 130 eight-year limit on re-opening accounts; CSR rules (Rs 50 lakh committee exemption, 30-day and 6-month transfer deadlines, 3-year spend period, 3-year set-off of excess).
 - p2c11: foreign company filings (financial statements within 6 months, annual return within 60 days of year-end), forms FC-1 to FC-4, audit by a CA in practice in India.
 - All penalty amounts were left out on purpose.
+
+## Law (p2), chapters 13-15
+- p2c15: FEMA covered for sections 1-9 only; penalties, adjudication, appeals and Section 11/13 limits left out (scope unsure). No LRS limit stated. Section 6 split after the 2015 amendment (Central Government for non-debt instruments, RBI for debt instruments) is tested in an MCQ: check it. Residential-status examples: a fixed-term holiday abroad keeps resident status; a foreign student on a fixed course is non-resident.
+- p2c13: Section 3 clause numbers left out; Section 10 not applying where the Limitation Act governs; Section 21 power not reaching vested rights retrospectively or quasi-judicial orders (case law).
