@@ -47,3 +47,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p1c1: Ind AS roadmap thresholds and dates; section 2(57) net worth items; section 129 deviation disclosure; Companies (AS) Rules, 2021 from periods beginning 1 April 2021.
 - p1c4: AS 18 KMP remuneration point and confidentiality exemption stated as fact; uses notified AS 1 (Disclosure of Accounting Policies), not ICAI's revised AS 1.
 - Small company limits not stated.
+
+## Accounts (p1), chapters 5-7
+- p1c6: AS 29 provisions not discounted except decommissioning/restoration liabilities capitalised in PPE (2016 amendment; Q3 depends on it); contingent assets disclosed in the Board's report when inflow probable; restructuring provision needs a binding obligation; AS 15 asset ceiling excess charged to P&L (Q1).
+- p1c7: AS 11 long-term monetary item option assumed still available under the Companies (AS) Rules, 2021 (Sum 1(c)); AS 22 DTL reversing within the carry-forward period treated as virtual certainty up to its amount (Q3(a)).
+- p1c5: AS 13 dividend paid from pre-acquisition profits reduces cost (Q2); AS 10 change in depreciation method treated as a change in estimate; trial-run proceeds treatment left out; lease schedule year 3 finance charge is a balancing figure (Rs 29 rounding).
