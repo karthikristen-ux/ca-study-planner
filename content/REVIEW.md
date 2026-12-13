@@ -129,3 +129,10 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p3c18: post-September 2025 exemptions (some food items, individual life and health insurance) mentioned without a list; check the current ICAI list.
 - Fairly confident, not checked against ICAI: Rs 1,000 excess-advance option; 30/45-day invoice limits; four-working-day rule in section 14; rule 28(2) 1% corporate guarantee; air travel agent 5%/10% (as "assume"); rule 42 D2 = 5%; rule 43 60 months; section 18(6) 5 percentage points per quarter; section 16(4) 30 November; job-work 1 and 3 years.
 - Left out: legal-services turnover limit, hospital room-rent limit, RWA per-member limit, GTA small-consignment limits, lottery/gaming valuation fractions. RCM "day after 60/30 days" dates given as "assume".
+
+## GST (p3), chapters 22-25
+- Later changes found (secondary sources: scconline.com, india-briefing.com): Finance Act, 2026 amends sections 15(3)(b), 34(1) and 54 from 1 November 2026; CGST (Amendment) Rules, 2026 add rule 14B (e-commerce sellers) and revise rule 20 from 1 November 2026, revise rule 21A and add rule 23A (revocation, reportedly 180 days) from 1 April 2027, and change e-invoicing from 1 January 2027. Files mention these; questions avoid depending on them. Whether they are examinable in May 2027 depends on ICAI's cut-off date.
+- p3c22: State thresholds (Rs 20 lakh / Rs 10 lakh / Rs 40 lakh) quoted only in general terms; approval deadlines 7 working days / 30 days; revocation 90 days under old rule 23.
+- p3c23: HSN digit rule basis; e-invoicing exemption list; 30-day self-invoice limit (rule 47A).
+- p3c24: rule 56 sub-rule numbers not cited.
+- p3c25: rule 138(14) exceptions list; rule 138E blocking; section 129 detention penalty and validity (1 day per 200 km, 20 km for over-dimensional cargo) fairly confident.
