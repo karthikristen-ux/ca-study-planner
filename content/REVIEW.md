@@ -87,3 +87,7 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p6c2: green bonds, crowdfunding and masala bonds included; regulatory figures (CP maturity, ECB limits, public deposit ceilings) left out.
 - p6c4: cost of retained earnings taught as Kr = Ke, with personal tax and brokerage adjustment only if a question asks (ICAI treatment has varied).
 - p6c5: over/under-capitalisation and trade-off / pecking order theories covered briefly; check they are in the current module.
+
+## FM-SM (p6), chapters 6-9
+- p6c7: risk analysis (risk-adjusted rate, certainty equivalent, sensitivity, scenario, decision trees) kept short with one practice question; remove if outside the New Scheme chapter. Sum 3 assumes loss on sale of old machine gives an immediate 30% tax saving (no block-of-assets treatment).
+- p6c9: debtors/opportunity-cost basis varies by ICAI convention; each question states its basis. Factoring question (Q3) uses a simpler stated layout than ICAI's usual net-of-commission, interest-upfront method.
