@@ -59,3 +59,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p1c10: unrealised profit on subsidiary-to-parent sales shared with minority (stated as an assumption); AS 21 exclusions described as "near future" without a 12-month limit.
 - p1c8: AS 7 gross amount due includes unused materials at site.
 - Consolidation and Schedule III sums were checked by hand by the writer, not by a script.
+
+## Accounts (p1), chapters 12-15
+- p1c12: buyback debt-equity test takes post-buyback equity as reduced by price paid plus CRR transfer (CRR not a free reserve); some older ICAI solutions ignore the CRR transfer. Debt = secured plus unsecured borrowings (trade payables excluded). One-year gap tied to the board-resolution route only. Higher notified debt-equity ratios (e.g. 6:1 for government companies) left out.
+- p1c13: amalgamation adjustment reserve described only as "a separate line item".
+- p1c15: in-transit items for independent branches adjusted in the books that have not yet recorded them; ICAI presentations differ.
