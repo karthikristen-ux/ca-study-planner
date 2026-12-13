@@ -123,3 +123,9 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p3c16: composition thresholds Rs 1.5 crore (lower for special category States) and Rs 50 lakh under section 10(2A); services allowance higher of 10% of turnover or Rs 5 lakh stated as law; e-commerce bar only for services (2023 change); RCM on renting of commercial property by unregistered persons left out; section 9(5) list excludes local delivery services (possibly added 2025).
 - p3c17: intermediary services section 13(8)(b) shown with a caveat; IGST section 10(1)(ca) left out.
 - p3c15/p3c14: Schedule III para 8(aa) left out; GST Council quorum one-half; employer-gift limit Rs 50,000; "specified actionable claims" wording (2023).
+
+## GST (p3), chapters 18-21
+- p3c20: Finance Act 2026 reportedly dropped the prior-agreement and invoice-linking conditions for post-sale discounts in section 15(3)(b), effective 1 November 2026 (credit note under section 34, recipient reverses ITC). Unclear whether May 2027 tests the old or new rule; both are taught and questions work either way. Sources: taxscan.in, lkslaw.com, cajournal.icai.org.
+- p3c18: post-September 2025 exemptions (some food items, individual life and health insurance) mentioned without a list; check the current ICAI list.
+- Fairly confident, not checked against ICAI: Rs 1,000 excess-advance option; 30/45-day invoice limits; four-working-day rule in section 14; rule 28(2) 1% corporate guarantee; air travel agent 5%/10% (as "assume"); rule 42 D2 = 5%; rule 43 60 months; section 18(6) 5 percentage points per quarter; section 16(4) 30 November; job-work 1 and 3 years.
+- Left out: legal-services turnover limit, hospital room-rent limit, RWA per-member limit, GTA small-consignment limits, lottery/gaming valuation fractions. RCM "day after 60/30 days" dates given as "assume".
