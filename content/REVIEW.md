@@ -41,3 +41,9 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p5c9: LLP audit compulsory above Rs 40 lakh turnover or Rs 25 lakh contribution (an MCQ and a flashcard depend on it); Articles 243J and 243Z used for panchayat and municipal audit; 243ZM left out (2021 Supreme Court ruling).
 - p5c10: RBI 2021 bank auditor guidelines (3-year term, 6-year cooling period, tested in an MCQ); NPA provisioning rates (0.40%, 15%, 25%/40%/100%, 100% unsecured) given as commonly applied, sums say "assume"; expected-credit-loss move not mentioned: check the May 2027 RTP; investment categories per RBI 2023 directions.
 - p5c11: disciplinary penalty amounts left out (may have changed under the CA (Amendment) Act, 2022); misconduct clause numbers in Part I of the First and Second Schedules from memory.
+
+## Accounts (p1), chapters 1-4
+- p1c3: SMC exemption list under the Companies (AS) Rules, 2021 from memory (incl. AS 15 "fewer than 50 employees" relaxation, AS 28 value-in-use estimate); two consecutive SMC periods rule (Sum 3 and an MCQ read it as exemptions available in the second period); comparatives not revised when a company stops being an SMC; listing tested at period end, turnover/borrowings on preceding year. Non-company levels stated as fact (Level I > Rs 250 crore turnover / Rs 50 crore borrowings; II > 50/10; III > 10/2) and level exemption mapping from memory.
+- p1c1: Ind AS roadmap thresholds and dates; section 2(57) net worth items; section 129 deviation disclosure; Companies (AS) Rules, 2021 from periods beginning 1 April 2021.
+- p1c4: AS 18 KMP remuneration point and confidentiality exemption stated as fact; uses notified AS 1 (Disclosure of Accounting Policies), not ICAI's revised AS 1.
+- Small company limits not stated.
