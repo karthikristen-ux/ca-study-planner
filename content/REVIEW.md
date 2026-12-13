@@ -31,3 +31,8 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p5c3: five components of internal control given in the long-standing SA 315 form, not the revised SA 315 wording (effective date for May 2027 unsure).
 - p5c1: section 144 list of prohibited services is from memory (book-keeping point is certain).
 - p5c2: "quality management" (SQM framework) used for SA 220 / firm-level standards, assuming it applies to this attempt.
+
+## Audit (p5), chapters 5-8
+- p5c6: 60-day file assembly limit and 7-year retention credited to the quality control framework without naming SQC 1 / SQM 1; check whether SQM 1 applies and changes either figure.
+- p5c7: SA 450 and a final-review section added to Completion and Review; check they are in the May 2027 module.
+- p5c8: section 143(3) "other prescribed matters" examples given without rule numbers; Q4 relies on "small company" excluding holding and subsidiary companies; CARO 2020 thresholds (Rs 1 crore capital plus reserves, Rs 1 crore borrowings, Rs 10 crore revenue) stated as fixed figures.
