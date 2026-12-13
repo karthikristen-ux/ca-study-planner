@@ -72,3 +72,7 @@ The lesson writers flag anything they were not fully sure of. Check these before
 ## Costing (p4), chapters 5-8
 - p4c6: bad debts left out of the cost sheet (treatment varies); placement of quality control, process R&D, production administration overheads and primary packing follows memory of the ICAI cost sheet format: check against the current module.
 - No section numbers, rates or statutory dates cited in p4c5-p4c8.
+
+## Costing (p4), chapters 9-12
+- p4c12: service industries in depth are transport, hotel, hospital, power and IT/ITeS; education, toll roads and banks/insurers only briefly. Check against the current module's list. No GST rates used.
+- p4c11: constant gross margin method included; drop it if the current module omits it.
