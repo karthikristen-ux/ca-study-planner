@@ -159,3 +159,13 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p2c3-m6: red herring "at least 3 days before opening" read as 17 Nov for a 20 Nov opening (a clear-days reading differs).
 - p2c8-m19: section 127 fine days counted only after the 30-day payment period.
 - General-law points not in the lesson files: articles do not bind a member as an outsider (p2c2-m12); Tribunal may order one member as quorum (p2c7-m11); no publicity agents in private placement (p2c3-m20); section 127 exceptions (p2c8-m18, m20).
+
+## Extra MCQ bank, Law chapters 9-15 (bank/x-p2b.json)
+- p2c12-m12: written as a partner's change of address (15 days to tell the LLP, 30 days for the LLP to file), because section 25 ties the 15-day rule to name or address changes, not to leaving.
+- p2c9-m9: Board approves the financial statements before they go to the auditor (lesson and section 134(1)).
+- p2c9-m16: CSR excess set-off over the next 3 years "assuming the conditions are met"; conditions not stated.
+- p2c10-m13: classes excluded from the 20-audit limit taken from the lesson's practice answer.
+- p2c10-m5: Tara Pvt Ltd given Rs 20 crore capital and Rs 300 crore turnover so it is not a small company under any recent threshold.
+- p2c15: FEMA residence questions use only facts where the 182-day and purpose tests agree.
+- p2c13-m20: section 27 presumption only for registered post; no Evidence Act presumption covered.
+- p2c9-m19: size limits for other classes that must appoint an internal auditor left out (not in the lesson).
