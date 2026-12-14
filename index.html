@@ -563,6 +563,32 @@ table.sy td.cn{overflow-wrap:anywhere}
 :where(*){touch-action:manipulation}
 #zoomFit{position:fixed;left:0;top:0;z-index:60;transform-origin:0 0;padding:10px 18px;border-radius:99px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28);white-space:nowrap;cursor:pointer}
 .cell.arm{outline:2.5px dashed var(--hot,var(--ink));outline-offset:2px}
+/* Syllabus: subsections under each chapter */
+.sycnt{margin:10px 0 6px;gap:8px 16px}
+.syx{display:flex;align-items:flex-start;gap:7px;margin:5px 0 0;padding:4px 9px 4px 0;min-height:30px;width:fit-content;max-width:100%;border:0;border-radius:10px;background:none;color:var(--mute);font:600 12px/1.35 "IBM Plex Sans",sans-serif;text-align:left;cursor:pointer}
+.syx .lb{padding-top:3px}
+.syx .chev{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:99px;background:color-mix(in oklab,var(--pc,var(--soft)) 22%,var(--card));color:var(--ink);font:700 14px/1 "IBM Plex Sans",sans-serif}
+.syx:hover{color:var(--ink);background:var(--soft)}
+.syx[aria-expanded=true]{color:var(--ink)}
+.sy tr.tpr td{border-top:1px dotted var(--line);padding-top:3px;padding-bottom:3px}
+.sy tr.tpr td.cn{padding-left:30px;font-size:.9em}
+.sy tr.tpr.in2 td.cn{padding-left:52px}
+.tpw{display:flex;align-items:center;gap:8px;min-height:30px;padding-left:9px;border-left:2.5px solid color-mix(in oklab,var(--pc,var(--edge)) 50%,transparent)}
+.tpi{flex:none;min-width:18px;font:600 11px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.tpt{flex:1;min-width:0}
+.tpw input{flex:1;min-width:0}
+.tpw .x{flex:none;margin-left:auto}
+.sytag{display:inline-block;flex:none;font:700 10px/1.7 "IBM Plex Sans",sans-serif;padding:0 7px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase;background:color-mix(in oklab,var(--pc,var(--hot)) 24%,var(--card));color:var(--ink);vertical-align:middle}
+.sy tr.tpr .cell{width:30px;height:30px;border-radius:9px}
+.sy tr.tpr.add td,.sy tr.tpr.msg td{border-top:0;padding-top:0;padding-bottom:8px}
+.sy tr.tpr.msg td{color:var(--mute);font-size:12.5px}
+.sya{border:0;background:none;color:var(--mute);font:600 12.5px "IBM Plex Sans",sans-serif;padding:6px 9px;border-radius:9px;min-height:34px;cursor:pointer}
+.sya:hover{color:var(--ink);background:var(--soft)}
+.syadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0}
+.syadd input{flex:1 1 180px;min-width:0}
+.sy .x.arm{color:var(--warn);outline:2px dashed var(--warn);outline-offset:1px}
+@media (pointer:coarse){.sy tr.tpr .cell{width:38px;height:38px}.syx{min-height:38px}.sya{min-height:42px}}
+@media (max-width:480px){.sy tr.tpr td.cn{padding-left:2px;font-size:.86em}.sy tr.tpr.in2 td.cn{padding-left:8px}.tpw{flex-wrap:wrap;gap:2px 6px;padding-left:6px}.tpi{display:none}.tpw .tpt{flex-basis:100%;order:-1}.tpw .x{margin-left:0}.syx{gap:5px}}
 .book-h{margin:22px 0 0;font-size:16px;display:flex;align-items:center;gap:10px}
 .book-h::after{content:"";flex:1;height:2.5px;background:var(--edge);border-radius:2px}
 .lesson .chn{margin:0 0 8px}
@@ -744,12 +770,12 @@ function setRound(id,k,v){const f=findCh(id),one=x=>{const pr=S.prog[x]=S.prog[x
   if(f.c.units&&f.c.units.length){f.c.units.forEach(u=>{const pr=S.prog[u.id]=S.prog[u.id]||{};pr[k]=v?(pr[k]||v):null});syncUnits(f.c);return}
   one(id)}
 function planRound(i){const f=findCh(i.ch),us=f&&!f.u&&f.c.units&&f.c.units.length?f.c.units:null;
-  if(i.done){if(us)i.setU=us.filter(u=>!(S.prog[u.id]&&S.prog[u.id][i.kind])).map(u=>u.id);setRound(i.ch,i.kind,ymd());return}
+  if(i.done){if(us)i.setU=us.filter(u=>!(S.prog[u.id]&&S.prog[u.id][i.kind])).map(u=>u.id);setRound(i.ch,i.kind,ymd());tpAfterRound(i.ch,i.kind,true).then(save);return}
   if(us&&i.setU){i.setU.forEach(id=>{if(S.prog[id])S.prog[id][i.kind]=null});delete i.setU;syncUnits(f.c);return}
   setRound(i.ch,i.kind,null)}
 
 /* ---------- state ---------- */
-const DEF=()=>({v:1,ts:0,settings:{name:'',exam:'',theme:'auto',pet:true,tease:true,sound:true,petName:'Mochi',petKind:'cat',skin:'pop',hours:8,targets:{p1:60,p2:50,p3:55,p4:60,p5:50,p6:55}},blocks:[],items:[],syl:seedSyl(),prog:{},notes:[],tests:[],cards:[],sessions:[],doubts:[],timer:null,water:null,onboarded:false,answers:[],attempts:[],weak:[],reports:[],my:{},tprog:{},tauto:{},tmem:{},twr:{}});
+const DEF=()=>({v:1,ts:0,settings:{name:'',exam:'',theme:'auto',pet:true,tease:true,sound:true,petName:'Mochi',petKind:'cat',skin:'pop',hours:8,targets:{p1:60,p2:50,p3:55,p4:60,p5:50,p6:55}},blocks:[],items:[],syl:seedSyl(),prog:{},notes:[],tests:[],cards:[],sessions:[],doubts:[],timer:null,water:null,onboarded:false,answers:[],attempts:[],weak:[],reports:[],my:{},tprog:{},tauto:{},tmem:{},twr:{},csub:{}});
 const LS='caplanner.v1';
 /* Ready-made starter cards: core, stable points only. No rates, limits or section numbers that change by attempt. */
 const STARTER=[
@@ -1073,14 +1099,18 @@ function bindPlan(){
 }
 
 /* ---------- Syllabus ---------- */
-let sylP='p1',sylEdit=false,sylArm=null,sylArmT=0;
+let sylP='p1',sylEdit=false,sylArm=null,sylArmT=0,sylAdd='',sylDel=null,sylDelT=0,sylRT=0;
+/* which chapters have their subsections open, kept on this device */
+const sylOpen=new Set((()=>{try{const a=JSON.parse(localStorage.getItem('caplanner.sylopen')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})());
+const sylSaveOpen=()=>{try{localStorage.setItem('caplanner.sylopen',JSON.stringify([...sylOpen]))}catch(e){}};
 function vSyllabus(){
   const p=paper(sylP)||S.syl[0];sylP=p.id;
   const total=p.ch.length;const counts=ROUNDS.map(([k])=>p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id][k]).length);
-  return `<div class="head"><div><h1>Syllabus</h1><p class="sub">Every chapter, crossed off once per round. Tap a square when a round is done.</p></div><button class="btn sm" id="sylEd">${sylEdit?'Done editing':'Edit chapters'}</button></div>
+  const allOpen=p.ch.length>0&&p.ch.every(c=>sylOpen.has(c.id));
+  return `<div class="head"><div><h1>Syllabus</h1><p class="sub">Every chapter, crossed off once per round. Tap a square when a round is done. Open Subsections under a chapter to tick each topic, or add your own.</p></div><button class="btn sm" id="sylEd">${sylEdit?'Done editing':'Edit chapters'}</button></div>
   <div class="chips">${S.syl.map(x=>`<button class="chip" style="--pc:${pcol(x.id)}" aria-pressed="${x.id===p.id}" data-sylp="${x.id}"><i></i>${esc(x.short)} <span class="num">${paperPct(x)}%</span></button>`).join('')}</div>
   <section class="card" style="margin-top:16px;--pc:${pcol(p.id)}"><div class="row sp"><h2>${esc(p.name)}</h2><span class="sub">Group ${p.g===1?'I':'II'}</span></div>
-   <div class="row" style="margin:10px 0 6px;gap:16px">${ROUNDS.map(([k,l],i)=>`<span class="sub">${l} <span class="num">${counts[i]}/${total}</span></span>`).join('')}</div>
+   <div class="row sp sycnt"><div class="row" style="gap:16px">${ROUNDS.map(([k,l],i)=>`<span class="sub">${l} <span class="num">${counts[i]}/${total}</span></span>`).join('')}</div><button type="button" class="btn sm ghost" id="sylAll">${allOpen?'Hide all subsections':'Show all subsections'}</button></div>
    <div style="overflow-x:auto"><table class="sy"><thead><tr><th>Chapter</th>${ROUNDS.map(([k,l])=>`<th>${l}</th>`).join('')}${sylEdit?'<th></th>':''}</tr></thead><tbody>
    ${bookRows(p,sylRow,(t,k,b,no)=>k==='book'?`<tr class="bkrow"><th colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span>${esc(t)}</span><span class="sub num">${b.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].s).length}/${b.ch.length} studied</span></th></tr>`:`<tr class="par"><td colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span class="chn">${esc(String(no))}</span>${esc(t.replace(/^Ch \d+: /,''))}</td></tr>`)}
    </tbody></table></div>
@@ -1089,19 +1119,50 @@ function vSyllabus(){
 }
 function sylCells(id,label,units){return ROUNDS.map(([k,l])=>{if(units&&units.length){const n=units.filter(u=>S.prog[u.id]&&S.prog[u.id][k]).length,all=n===units.length;return `<td><button class="cell${n&&!all?' some':''}" role="checkbox" aria-checked="${all?'true':n?'mixed':'false'}" aria-label="${esc(l)} for ${esc(label)}: ${n} of ${units.length} standards done" title="${n} of ${units.length} standards done" data-cell="${id}|${k}">${n&&!all?`<span class="cnt num">${n}/${units.length}</span>`:tick}</button></td>`}
   const on=S.prog[id]&&S.prog[id][k];return `<td><button class="cell" role="checkbox" aria-checked="${!!on}" aria-label="${esc(l)} for ${esc(label)}" title="${on?'Done '+on:''}" data-cell="${id}|${k}">${tick}</button></td>`}).join('')}
-function sylRow(c,m){const us=c.units||[];let h=`<tr class="${m.unit?'unit':''}${us.length?' hasu':''}"><td class="cn">${sylEdit?`<input value="${esc(c.n)}" data-ren="${c.id}" aria-label="Chapter name" style="width:100%">`:`<span class="chn">${chBadge(m)}</span>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}`}</td>${sylCells(c.id,c.n,us)}${sylEdit?`<td><button class="x" data-delch="${c.id}" aria-label="Remove chapter">&times;</button></td>`:''}</tr>`;
-  us.forEach(u=>{const a=String(u.n).match(/^AS\s*(\d+)\s*:\s*(.+)$/);h+=`<tr class="asu"><td class="cn">${sylEdit?`<input value="${esc(u.n)}" data-ren="${u.id}" aria-label="Standard name" style="width:100%">`:`<span class="chn as">${a?'AS '+a[1]:'AS'}</span>${esc(a?a[2]:u.n)}`}</td>${sylCells(u.id,u.n)}${sylEdit?`<td><button class="x" data-delch="${u.id}" aria-label="Remove standard">&times;</button></td>`:''}</tr>`});
+function sylRow(c,m){const us=c.units||[],cols=ROUNDS.length+1+(sylEdit?1:0),op=sylOpen.has(c.id),st=op?sylState(c.id):'',all=op?tpAll(c.id):[];
+  let h=`<tr class="${m.unit?'unit':''}${us.length?' hasu':''}"><td class="cn">${sylEdit?`<input value="${esc(c.n)}" data-ren="${c.id}" aria-label="Chapter name" style="width:100%">`:`<span class="chn">${chBadge(m)}</span>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}`}${sylTog(c,op)}</td>${sylCells(c.id,c.n,us)}${sylEdit?`<td><button class="x" data-delch="${c.id}" aria-label="Remove chapter">&times;</button></td>`:''}</tr>`;
+  if(st)h+=`<tr class="tpr msg"><td class="cn" colspan="${cols}">${st==='err'?`Could not load the subsections. Check your connection. <button type="button" class="sya" data-sylretry="${c.id}">Try again</button>`:'Loading the subsections...'}</td></tr>`;
+  if(op&&!us.length)h+=all.map(t=>sylTp(t,0)).join('')+(st==='load'?'':sylAddRow(c.id,'','',cols));
+  if(op&&us.length){const ids=us.map(u=>u.id);h+=all.filter(t=>!ids.includes(t.unit)).map(t=>sylTp(t,0)).join('')}
+  us.forEach(u=>{const a=String(u.n).match(/^AS\s*(\d+)\s*:\s*(.+)$/);h+=`<tr class="asu"><td class="cn">${sylEdit?`<input value="${esc(u.n)}" data-ren="${u.id}" aria-label="Standard name" style="width:100%">`:`<span class="chn as">${a?'AS '+a[1]:'AS'}</span>${esc(a?a[2]:u.n)}`}</td>${sylCells(u.id,u.n)}${sylEdit?`<td><button class="x" data-delch="${u.id}" aria-label="Remove standard">&times;</button></td>`:''}</tr>`;
+    if(op)h+=sylUnitTps(all,u.id).map(t=>sylTp(t,1)).join('')+(st==='load'?'':sylAddRow(c.id,u.id,a?'AS '+a[1]:'',cols))});
   return h}
+/* subsections: the topics of the lesson notes, plus her own. A Standard with one topic is that topic, so it is not repeated */
+const sylState=id=>hasPack(id)&&!TPC[id]?(TPL[id]==='err'?'err':'load'):'';
+function sylUnitTps(all,uid){const bt=all.filter(t=>t.unit===uid&&!t.own);return (bt.length>1?bt:[]).concat(all.filter(t=>t.unit===uid&&t.own))}
+function sylShown(c){const all=tpAll(c.id),us=c.units||[];if(!us.length)return all;const ids=us.map(u=>u.id);return all.filter(t=>!ids.includes(t.unit)).concat(...us.map(u=>sylUnitTps(all,u.id)))}
+function sylTog(c,op){const L=TPC[c.id]||!hasPack(c.id)?sylShown(c):[],n=L.length,d=L.filter(t=>tpDone(t,'s')).length;
+  return `<button type="button" class="syx" data-sylx="${c.id}" aria-expanded="${op}"><span class="chev" aria-hidden="true">${op?'−':'+'}</span><span class="lb">${n?n+' subsection'+(n>1?'s':'')+(d?(d===n?' · all studied':' · '+d+' studied'):''):'Subsections'}</span></button>`}
+function sylTp(t,deep){const own=!!t.own;
+  return `<tr class="tpr${deep?' in2':''}${own?' mine':''}"><td class="cn"><div class="tpw">${own?'<span class="sytag">Yours</span>':`<span class="tpi num">${t.n}</span>`}${sylEdit&&own?`<input value="${esc(t.title)}" data-tren="${t.id}" aria-label="Subsection name" maxlength="80">`:`<span class="tpt">${esc(t.title)}</span>`}${own?`<button type="button" class="x${sylDel===t.id?' arm':''}" data-tdel="${t.id}" aria-label="Remove the subsection ${esc(t.title)}" title="Remove">&times;</button>`:''}</div></td>${ROUNDS.map(([k,l])=>`<td><button class="cell" role="checkbox" aria-checked="${tpDone(t,k)}" aria-label="${esc(l)} for ${esc(t.title)}" data-tcell="${t.id}|${k}">${tick}</button></td>`).join('')}${sylEdit?'<td></td>':''}</tr>`}
+function sylAddRow(ch,u,label,cols){const key=ch+'|'+u,open=sylAdd===key;
+  return `<tr class="tpr add${u?' in2':''}"><td class="cn" colspan="${cols}">${open?`<form class="syadd" data-taddf="${key}"><input name="t" maxlength="80" autocomplete="off" placeholder="Name, like RTP sums" aria-label="New subsection${label?' in '+esc(label):''}" required><button class="btn sm pri">Add</button><button type="button" class="btn sm ghost" data-taddx>Close</button></form>`:`<button type="button" class="sya" data-taddopen="${key}">+ Add a subsection${label?' to '+esc(label):''}</button>`}</td></tr>`}
+/* redraw once topics arrive; wait while she is typing a name */
+function sylRefresh(ms){clearTimeout(sylRT);sylRT=setTimeout(()=>{if(route()!=='syllabus')return;const a=document.activeElement,inp=a&&a.matches&&a.matches('#view input')?a:null;if(inp&&inp.value){sylRefresh(600);return}
+  const f=inp&&inp.closest('[data-taddf]'),key=f?f.dataset.taddf:'';myKeep();if(key){const i=$('[data-taddf="'+key+'"] input');if(i)i.focus({preventScroll:true})}},ms||60)}
 function bindSyllabus(){
   $$('[data-sylp]').forEach(b=>b.onclick=()=>{sylP=b.dataset.sylp;tipLast=null;render()});
   $('#sylEd').onclick=()=>{sylEdit=!sylEdit;render()};
-  $$('[data-cell]').forEach(b=>b.onclick=()=>{const [c,k]=b.dataset.cell.split('|');const f=findCh(c),grp=f&&!f.u&&f.c.units&&f.c.units.length?f.c.units:null;const on=grp?unitsDone(f.c,k)===grp.length:!!(S.prog[c]&&S.prog[c][k]);
-    if(on&&grp&&grp.length>1&&sylArm!==b.dataset.cell){$$('.cell.arm').forEach(x=>x.classList.remove('arm'));sylArm=b.dataset.cell;b.classList.add('arm');clearTimeout(sylArmT);sylArmT=setTimeout(()=>{sylArm=null;b.classList.remove('arm')},3500);toast('Tap again to untick '+({s:'Study',r1:'R1',r2:'R2',r3:'R3'}[k]||k)+' for all '+grp.length+' standards');return}
+  $$('[data-cell]').forEach(b=>b.onclick=async()=>{const [c,k]=b.dataset.cell.split('|');const f=findCh(c),grp=f&&!f.u&&f.c.units&&f.c.units.length?f.c.units:null;const on=grp?unitsDone(f.c,k)===grp.length:!!(S.prog[c]&&S.prog[c][k]);
+    const ts=on?await tpOf(c):[],tk=ts.filter(t=>S.tprog&&S.tprog[t.id]&&S.tprog[t.id][k]).length,many=!!(grp&&grp.length>1);
+    if(on&&(many||tk>1)&&sylArm!==b.dataset.cell){$$('.cell.arm').forEach(x=>x.classList.remove('arm'));sylArm=b.dataset.cell;b.classList.add('arm');clearTimeout(sylArmT);sylArmT=setTimeout(()=>{sylArm=null;b.classList.remove('arm')},3500);toast('Tap again to untick '+(RDN[k]||k)+' for all '+(many?grp.length+' standards':tk+' ticked subsections'));return}
     sylArm=null;clearTimeout(sylArmT);
-    setRound(c,k,on?null:ymd());lastPop='[data-cell="'+b.dataset.cell+'"]';save();render();if(!on){const pp=paper(sylP);const all=pp&&pp.ch.every(x=>S.prog[x.id]&&S.prog[x.id][k]);pet(all?'love':'yay')}});
+    setRound(c,k,on?null:ymd());await tpAfterRound(c,k,!on);lastPop='[data-cell="'+b.dataset.cell+'"]';save();render();if(!on){const pp=paper(sylP);const all=pp&&pp.ch.every(x=>S.prog[x.id]&&S.prog[x.id][k]);pet(all?'love':'yay')}});
   $$('[data-ren]').forEach(i=>i.onchange=()=>{const f=findCh(i.dataset.ren),c=f&&(f.u||f.c);if(c&&i.value.trim()){c.n=i.value.trim();save()}});
   $$('[data-delch]').forEach(b=>b.onclick=()=>{const f=findCh(b.dataset.delch);if(!f)return;if(f.u){f.c.units=f.c.units.filter(u=>u.id!==f.u.id);syncUnits(f.c)}else f.p.ch=f.p.ch.filter(c=>c.id!==f.c.id);save();render()});
   const f=$('#fCh');if(f)f.onsubmit=e=>{e.preventDefault();const n=new FormData(f).get('n').trim();if(n){paper(sylP).ch.push({id:sylP+'x'+uid(),n});save();render()}};
+  /* subsections */
+  const ab=$('#sylAll');if(ab)ab.onclick=()=>{const ids=paper(sylP).ch.map(c=>c.id),all=ids.every(id=>sylOpen.has(id));ids.forEach(id=>{if(all)sylOpen.delete(id);else{sylOpen.add(id);if(TPL[id]==='err')TPL[id]=''}});sylSaveOpen();myKeep()};
+  $$('[data-sylx]').forEach(b=>b.onclick=()=>{const id=b.dataset.sylx;if(sylOpen.has(id))sylOpen.delete(id);else{sylOpen.add(id);if(TPL[id]==='err')TPL[id]=''}sylSaveOpen();myKeep();const n=$('[data-sylx="'+id+'"]');if(n)n.focus({preventScroll:true})});
+  $$('[data-sylretry]').forEach(b=>b.onclick=()=>{TPL[b.dataset.sylretry]='';myKeep()});
+  (paper(sylP)||{ch:[]}).ch.forEach(c=>{if(sylOpen.has(c.id)&&sylState(c.id)==='load')tpLoad(sylP,c.id).then(()=>sylRefresh(),()=>sylRefresh())});
+  $$('[data-tcell]').forEach(b=>b.onclick=async()=>{const [tid,k]=b.dataset.tcell.split('|'),on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);await tpMark(tid,k,on);lastPop='[data-tcell="'+b.dataset.tcell+'"]';myKeep();if(on){const pp=paper(sylP);pet(pp&&pp.ch.every(x=>S.prog[x.id]&&S.prog[x.id][k])?'love':'yay')}});
+  $$('[data-taddopen]').forEach(b=>b.onclick=()=>{sylAdd=b.dataset.taddopen;myKeep();const i=$('[data-taddf="'+sylAdd+'"] input');if(i)i.focus({preventScroll:true})});
+  $$('[data-taddx]').forEach(b=>b.onclick=()=>{sylAdd='';myKeep()});
+  $$('[data-taddf]').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();const key=fm.dataset.taddf,[ch,u]=key.split('|'),t=fm.elements.t.value.trim().replace(/\s+/g,' ').slice(0,80);if(!t)return;S.csub=S.csub||{};(S.csub[ch]=S.csub[ch]||[]).push({id:ch+'~u-'+uid(),t,u:u||''});save();myKeep();const i=$('[data-taddf="'+key+'"] input');if(i)i.focus({preventScroll:true});toast('Added: '+t)});
+  $$('[data-tdel]').forEach(b=>b.onclick=()=>{const id=b.dataset.tdel;if(sylDel!==id){$$('.x.arm').forEach(x=>x.classList.remove('arm'));sylDel=id;b.classList.add('arm');clearTimeout(sylDelT);sylDelT=setTimeout(()=>{sylDel=null;b.classList.remove('arm')},3500);toast('Tap the cross again to remove it');return}
+    sylDel=null;clearTimeout(sylDelT);const o=tpOwnDel(id);if(o){save();myKeep();toast('Removed: '+o.t)}});
+  $$('[data-tren]').forEach(i=>i.onchange=()=>{const id=i.dataset.tren,ch=id.split('~')[0],o=((S.csub||{})[ch]||[]).find(x=>x.id===id),v=i.value.trim().replace(/\s+/g,' ').slice(0,80);if(o&&v){o.t=v;Object.values(S.my||{}).forEach(M=>(M.picks||[]).forEach(x=>{if(x.tid===id)x.t=v}));save()}});
 }
 
 /* ---------- Dartboard ---------- */
@@ -1374,7 +1435,7 @@ function asLessonTicks(){const root=$('#lessonBody');if(!root||stTab!=='notes'||
   root.querySelectorAll('h3').forEach(h=>{const m=h.textContent.match(/^\s*AS\s*(\d+)\b/);if(!m||h.querySelector('.astk'))return;const u=us.find(x=>x.id===f.c.id.slice(0,2)+'as'+m[1]);if(!u)return;
     const b=document.createElement('button');b.type='button';b.className='astk';b.setAttribute('role','checkbox');b.innerHTML=tick;
     const paint=()=>{const on=!!(S.prog[u.id]&&S.prog[u.id].s);b.setAttribute('aria-checked',on);b.setAttribute('aria-label',(on?'Studied: ':'Mark studied: ')+'AS '+m[1]);b.title=on?'Studied on '+S.prog[u.id].s:''};paint();
-    b.onclick=ev=>{ev.stopPropagation();const on=!!(S.prog[u.id]&&S.prog[u.id].s);setRound(u.id,'s',on?null:ymd());save();paint();if(!on)pet(unitsDone(f.c,'s')===us.length?'love':'yay')};
+    b.onclick=ev=>{ev.stopPropagation();const on=!!(S.prog[u.id]&&S.prog[u.id].s);setRound(u.id,'s',on?null:ymd());save();paint();tpAfterRound(u.id,'s',!on).then(save);if(!on)pet(unitsDone(f.c,'s')===us.length?'love':'yay')};
     h.appendChild(b)})}
 function bindStudy(){if(TP&&$('#tpBody')){bindMy();bindTopic();return}
   probePaper(stP);cloudify();bindStats();asLessonTicks();
@@ -2147,11 +2208,17 @@ syllabus:{title:'Syllabus',steps:[
  {t:'Pick a paper here. The number shows how much of it you have studied.',el:'[data-sylp]^.chips'},
  {t:'Every chapter is listed in ICAI book order, and each book starts again at chapter 1, just like the study material.',el:'table.sy'},
  {t:'Each chapter has a square for every round: Study, then revisions R1, R2 and R3. Tap a square when you finish that round. In Accounts, every Accounting Standard has its own row too.',el:'.cell^tr'},
+ {t:'Tap Subsections under a chapter to open it. Every topic in it gets its own squares, and you can add your own subsections too.',el:'.syx'},
  {t:'Edit chapters lets you rename or add a chapter if ICAI changes something.',el:'#sylEd'}]},
 asunits:{title:'Accounting Standards',steps:[
  {t:'Each Accounting Standard now has its own row, with its own Study, R1, R2 and R3 squares. Tick an AS when you finish it.',el:'.asu .cn'},
  {t:'The chapter square fills in by itself once every AS in it is done, and shows how many are done so far, like 3/7. Tap a chapter square to tick all its AS at once.',el:'.hasu .cell'},
  {t:'In the lesson notes for these chapters, every AS heading has a Studied button too. It ticks the same square as here.',emo:'party'}]},
+sylt:{title:'Subsections',pre:()=>{TIPS.sylt.auto=false;const p=paper(sylP)||S.syl[0];if(p.ch.some(c=>sylOpen.has(c.id)))return;const c=p.ch.find(c=>hasPack(c.id)&&!(c.units&&c.units.length));if(c){sylOpen.add(c.id);sylSaveOpen();TIPS.sylt.auto=true;render()}},steps:[
+ {t:()=>'New: every chapter has Subsections now, the same topics as in Make my own plan. Tap here to open or close them.'+(TIPS.sylt.auto?' I opened this one for you.':''),el:'.syx[aria-expanded=true]'},
+ {t:'Each subsection has its own Study, R1, R2 and R3 squares. Tick one when you have read it. When every subsection of a chapter is ticked, the chapter ticks itself.',el:'.tpr:not(.add):not(.msg) .cell^tr'},
+ {t:'Add your own subsection here, like class notes or RTP sums, and tick it the same way. The cross next to it removes it.',el:'.sya'},
+ {t:'Show all subsections opens every chapter of this paper at once.',el:'#sylAll',emo:'party'}]},
 board:{title:'Dartboard',steps:[
  {t:'This is your dartboard of targets. Tap the board to pin a sticky note. The centre is this week, the middle ring this month and the outer ring later.',el:'#boardWrap'},
  {t:'Drag a note to move it. Tap a note to mark it hit or remove it.',el:'#boardWrap'},
@@ -2220,12 +2287,12 @@ function tipKey(){const r=route();if(r==='study'&&$('#tpBody'))return 'topic';if
 function tipFind(s){let e=null;try{if(typeof s==='function')e=s();else if(s.slice(0,2)==='h:'){const t=s.slice(2).toLowerCase();const h=$$('#view h1,#view h2,#view h3,#view summary').find(x=>x.textContent.trim().toLowerCase().startsWith(t));e=h?(h.closest('.card,details')||h):null}else{const [a,up]=s.split('^');e=$(a);if(e&&up)e=e.closest(up)}}catch(x){e=null}return e&&e.getClientRects().length?e:null}
 const tipOk=s=>!s.need||(typeof s.need==='function'?s.need():!!tipFind(s.el));
 function tipBlocked(){if(!S.onboarded||$('#onb')||S.settings.pet===false||S.settings.tips===false)return 'off';const host=$('#pet'),sh=$('#sheet');if(tipSt||petMode||document.hidden||(sh&&sh.classList.contains('on'))||(host&&host.dataset.emo))return 'wait';return ''}
-function tipSoon(ms){clearTimeout(tipSoon.t);tipSoon.t=setTimeout(()=>{if(tipSt)return;const k=tipKey();if(k===tipLast)return;const b=tipBlocked();if(b==='wait'){tipSoon(1500);return}if(b)return;tipLast=k;const seen=tipSeen();if(!seen.pet)tipStart('pet');else if(TIPS[k]&&!seen[k])tipStart(k);else if(k==='syllabus'&&!seen.asunits&&$('tr.asu'))tipStart('asunits')},ms==null?700:ms)}
-function tipAfterRender(){if(typeof TIPS==='undefined'||!TIPS)return;if(tipSt){if(tipSt.key!=='pet'&&tipKey()!==(tipSt.key==='asunits'?'syllabus':tipSt.key))tipEnd(false,1);else tipSpot(false)}tipSoon()}
+function tipSoon(ms){clearTimeout(tipSoon.t);tipSoon.t=setTimeout(()=>{if(tipSt)return;const k=tipKey();if(k===tipLast)return;const b=tipBlocked();if(b==='wait'){tipSoon(1500);return}if(b)return;tipLast=k;const seen=tipSeen();if(!seen.pet)tipStart('pet');else if(TIPS[k]&&!seen[k])tipStart(k);else if(k==='syllabus'&&!seen.asunits&&$('tr.asu'))tipStart('asunits');else if(k==='syllabus'&&!seen.sylt&&$('.syx'))tipStart('sylt')},ms==null?700:ms)}
+function tipAfterRender(){if(typeof TIPS==='undefined'||!TIPS)return;if(tipSt){if(tipSt.key!=='pet'&&tipKey()!==({asunits:'syllabus',sylt:'syllabus'}[tipSt.key]||tipSt.key))tipEnd(false,1);else tipSpot(false)}tipSoon()}
 function tipHelp(){const k=tipKey();const key=TIPS[k]?k:(TIPS[route()]?route():'');if(key)tipStart(key)}
 function tipStart(key){const g=TIPS[key];if(!g)return;if(S.settings.pet===false){toast('Turn on Show the pet in Settings to see the guides.');return}
   if(tipSt)tipEnd(false,1);petMenuClose();sceneStop();emoStop();clearTimeout(petT);
-  tipSt={key,title:g.title,i:0,steps:[]};tipSeen()[key]=1;if(key==='syllabus')tipSeen().asunits=1;save();
+  tipSt={key,title:g.title,i:0,steps:[]};tipSeen()[key]=1;if(key==='syllabus'){tipSeen().asunits=1;tipSeen().sylt=1}save();
   if(g.pre)g.pre();
   if(!tipSt)return;tipSt.steps=g.steps.filter(tipOk);if(!tipSt.steps.length){tipSt=null;return}
   tipShow()}
@@ -2320,9 +2387,11 @@ function tpPoints(t){return tpTree(t).kids.filter(k=>!k.more).map(k=>{const sub=
 function tpCovered(p,ans){if(!p.toks.length)return false;const a=new Set(tToks(ans));const hit=p.toks.filter(w=>a.has(w)).length;return hit/p.toks.length>=.45||(p.toks.length<=2&&hit===p.toks.length)}
 
 /* ---------- loading a chapter's topics with its MCQs, written questions and flashcards ---------- */
-const TPC={},TPL={},BKC={};
-async function bankOf(pid){if(BKC[pid])return BKC[pid];const out=[],fs=SEEDFILES[pid]||[];let done=0;await Promise.all(fs.map(async f=>{try{const r=await fetch('bank/'+f+'.json');if(!r.ok){if(r.status===404)done++;return}const j=await r.json();(j.items||[]).forEach(i=>{if(i&&i.id&&i.q)out.push(i)});done++}catch(e){}}));if(done===fs.length)BKC[pid]=out;return out}
-async function tpLoad(p,ch){if(TPC[ch])return TPC[ch];TPL[ch]='load';const [pk,bank]=await Promise.all([loadPack(p,ch),bankOf(p).catch(()=>[])]);
+const TPC={},TPL={},BKC={},BKP={},TPP={};
+function bankOf(pid){if(BKC[pid])return Promise.resolve(BKC[pid]);return BKP[pid]||(BKP[pid]=bankOf1(pid).finally(()=>{delete BKP[pid]}))}
+async function bankOf1(pid){if(BKC[pid])return BKC[pid];const out=[],fs=SEEDFILES[pid]||[];let done=0;await Promise.all(fs.map(async f=>{try{const r=await fetch('bank/'+f+'.json');if(!r.ok){if(r.status===404)done++;return}const j=await r.json();(j.items||[]).forEach(i=>{if(i&&i.id&&i.q)out.push(i)});done++}catch(e){}}));if(done===fs.length)BKC[pid]=out;return out}
+function tpLoad(p,ch){if(TPC[ch])return Promise.resolve(TPC[ch]);return TPP[ch]||(TPP[ch]=tpLoad1(p,ch).finally(()=>{delete TPP[ch]}))}
+async function tpLoad1(p,ch){if(TPC[ch])return TPC[ch];TPL[ch]='load';let pk,bank;try{[pk,bank]=await Promise.all([loadPack(p,ch),bankOf(p).catch(()=>[])])}catch(e){TPL[ch]='err';throw e}
   const topics=topicsOf(pk,p,ch),ix=topicIdx(topics),pa=paper(p),bk=pa?booksOf(pa).find(b=>b.ch.some(c=>c.id===ch)):null,prac=PRACT.includes(p)&&!(bk&&/strategic/i.test(bk.name))&&/###\s*Sum\b/i.test(pk.sec['sums']||'');
   const us=asUnits(ch);let cur='';topics.forEach(t=>{const m=t.title.match(/\bAS\s*(\d+)\b/);if(m){const u=us.find(u=>u.id===ch.slice(0,2)+'as'+m[1]);if(u)cur=u.id}t.unit=us.length?cur:'';t.prac=prac;t.mcq=[];t.wr=[];t.cards=[]});
   const put=(ids,k,x)=>ids.forEach(id=>{const t=topics.find(t=>t.id===id);if(t)t[k].push(x)});
@@ -2334,7 +2403,28 @@ async function tpLoad(p,ch){if(TPC[ch])return TPC[ch];TPL[ch]='load';const [pk,b
   writtenOf(pk).forEach(w=>put(topicOfText(w.title+' '+w.title+' '+w.q+' '+w.a,ix),'wr',Object.assign({id:'L-'+ch+'-'+w.key},w)));
   pk.cards.forEach((c,i)=>put(topicOfText(c.front+' '+c.back,ix),'cards',Object.assign({id:'c-'+ch+'-f'+(i+1)},c)));
   TPL[ch]='';return TPC[ch]={pk,topics,ix}}
-const tpFind=tid=>{const C=TPC[String(tid).split('~')[0]];return C?C.topics.find(t=>t.id===tid):null};
+/* her own subsections (S.csub) look like topics without notes; ids are chapter~u-xxxx */
+const hasPack=ch=>/^p\dc\d+$/.test(ch);
+const tpOwn=ch=>{const C=TPC[ch],b=C?C.topics.length:0;return ((S.csub||{})[ch]||[]).map((o,i)=>({id:o.id,p:ch.slice(0,2),ch,unit:o.u||'',n:b+i+1,title:o.t,md:'',words:0,prac:false,mcq:[],wr:[],cards:[],own:1}))};
+const tpAll=ch=>{const C=TPC[ch];return (C?C.topics:[]).concat(tpOwn(ch))};
+const tpFind=tid=>{const ch=String(tid).split('~')[0];return tpAll(ch).find(t=>t.id===tid)||null};
+const RDN={s:'Study',r1:'R1',r2:'R2',r3:'R3'};
+const tpShort=id=>{const f=findCh(id);if(!f)return chapName(id);if(f.u)return f.u.n.replace(/:.*/,'');const m=chMeta(f.c);return m.tag||tpCut(m.title,32)};
+/* the topics under a chapter or one Accounting Standard; loads the chapter only when some topic has its own tick */
+async function tpOf(id){const f=findCh(id);if(!f)return [];const ch=f.c.id,pre=ch+'~',keys=Object.keys(S.tprog||{}).filter(x=>x.startsWith(pre));
+  if(!TPC[ch]&&hasPack(ch)&&keys.length){try{await tpLoad(f.p.id,ch)}catch(e){}}
+  let all=tpAll(ch);if(!TPC[ch]&&hasPack(ch)&&!f.u)all=all.concat(keys.filter(x=>!all.some(t=>t.id===x)).map(x=>({id:x,ch})));
+  return f.u?all.filter(t=>t.unit===f.u.id):all}
+/* after a chapter square changes: ticking clears the topics she had unticked, unticking clears every topic tick */
+function tpReset(ts,k,on){const ids=new Set(ts.map(t=>t.id));ts.forEach(t=>{const q=S.tprog&&S.tprog[t.id];if(q&&(on?q[k]===0:q[k]!=null))delete q[k]});
+  Object.values(S.my||{}).forEach(M=>(M.picks||[]).forEach(x=>{if(x.k===k&&ids.has(x.tid))x.done=tpDone(x,k)}))}
+async function tpAfterRound(id,k,on){tpReset(await tpOf(id),k,on)}
+/* a group (a chapter, or one Standard) is done when all of its topics are */
+function tpRecheck(ch,u){if(hasPack(ch)&&!TPC[ch])return;const f=findCh(ch),hasU=!!(f&&!f.u&&f.c.units&&f.c.units.length);if(hasU&&!u)return;const tg=u||ch,g=tpAll(ch).filter(x=>(x.unit||'')===(u||''));if(!g.length)return;
+  ROUNDS.forEach(([k])=>{if(!(S.prog[tg]&&S.prog[tg][k])&&g.every(x=>tpDone(x,k))){setRound(tg,k,ymd());S.tauto=S.tauto||{};S.tauto[tg+'|'+k]=1}})}
+function tpOwnDel(id){const ch=String(id).split('~')[0],L=(S.csub||{})[ch]||[],o=L.find(x=>x.id===id);if(!o)return null;S.csub[ch]=L.filter(x=>x!==o);if(!S.csub[ch].length)delete S.csub[ch];if(S.tprog)delete S.tprog[id];
+  Object.values(S.my||{}).forEach(M=>{const gone=(M.picks||[]).filter(x=>x.tid===id).map(x=>x.id);if(gone.length){M.picks=M.picks.filter(x=>x.tid!==id);M.order=(M.order||[]).filter(x=>!gone.includes(x));if(!M.picks.length)M.start=''}});
+  tpRecheck(ch,o.u);return o}
 /* suggested minutes: reading time from the size of the notes, plus practice; revisions are shorter */
 function tpEst(t,k){const read=Math.min(60,Math.max(8,Math.round(t.words*.25))),prac=Math.min(8,t.mcq.length)*1.5+(t.wr.length?(t.prac?15:10):0);const s=Math.min(100,Math.max(25,Math.round((10+read+prac)/5)*5));
   if(k==='r1')return Math.min(45,Math.max(15,Math.round(s*.4/5)*5));if(k==='r2')return Math.min(30,Math.max(10,Math.round(s*.25/5)*5));return s}
@@ -2342,12 +2432,17 @@ function tpEst(t,k){const read=Math.min(60,Math.max(8,Math.round(t.words*.25))),
 /* ---------- topic progress: a topic is done when ticked, or when its chapter (or Accounting Standard) is ticked ---------- */
 function tpDone(t,k){const id=t.tid||t.id,v=S.tprog&&S.tprog[id]&&S.tprog[id][k];if(v!==undefined&&v!==null)return !!v;const tg=t.unit||t.u||t.ch;return !!(S.prog[tg]&&S.prog[tg][k])}
 const unitName=id=>{const f=findCh(id);return f&&f.u?f.u.n.replace(/:.*/,''):chapName(id)};
-async function tpMark(tid,k,on){S.tprog=S.tprog||{};const pr=S.tprog[tid]=S.tprog[tid]||{};pr[k]=on?ymd():0;
-  Object.values(S.my||{}).forEach(M=>(M.picks||[]).forEach(x=>{if(x.tid===tid&&x.k===k)x.done=on}));save();
-  const ch=String(tid).split('~')[0];let C=TPC[ch];if(!C){try{C=await tpLoad(ch.slice(0,2),ch)}catch(e){return}}
-  const t=C.topics.find(x=>x.id===tid);if(!t)return;const tg=t.unit||ch,grp=t.unit?C.topics.filter(x=>x.unit===t.unit):C.topics,key=tg+'|'+k;S.tauto=S.tauto||{};
-  if(on){if(grp.every(x=>tpDone(x,k))&&!(S.prog[tg]&&S.prog[tg][k])){setRound(tg,k,ymd());S.tauto[key]=1;toast(unitName(tg)+': '+KIND[k]+' is ticked in Syllabus too')}}
-  else if(S.tauto[key]){setRound(tg,k,null);delete S.tauto[key]}
+async function tpMark(tid,k,on){S.tprog=S.tprog||{};S.tauto=S.tauto||{};const ch=String(tid).split('~')[0];
+  if(!TPC[ch]&&hasPack(ch)){try{await tpLoad(ch.slice(0,2),ch)}catch(e){}}
+  const all=tpAll(ch),t=all.find(x=>x.id===tid),f=findCh(ch),hasU=!!(f&&!f.u&&f.c.units&&f.c.units.length);
+  /* topics roll up into their Standard, or into the chapter; never when the chapter's topics could not load */
+  const roll=!!t&&!(hasU&&!t.unit)&&(!!TPC[ch]||!hasPack(ch)),tg=t&&t.unit||ch,grp=roll?all.filter(x=>(x.unit||'')===(t.unit||'')):[],key=tg+'|'+k,was=!!(S.prog[tg]&&S.prog[tg][k]);
+  if(roll&&!on&&was)grp.forEach(x=>{if(x.id===tid)return;const q=S.tprog[x.id]=S.tprog[x.id]||{};if(q[k]==null)q[k]=S.prog[tg][k]});
+  const pr=S.tprog[tid]=S.tprog[tid]||{};pr[k]=on?ymd():0;
+  Object.values(S.my||{}).forEach(M=>(M.picks||[]).forEach(x=>{if(x.tid===tid&&x.k===k)x.done=on}));
+  const sy=route()==='syllabus',nm=roll?(sy?tpShort(tg):unitName(tg)):'';
+  if(roll&&on&&!was&&grp.every(x=>tpDone(x,k))){setRound(tg,k,ymd());S.tauto[key]=1;toast(sy?'Every subsection is done, so '+RDN[k]+' is ticked for '+nm:nm+': '+KIND[k]+' is ticked in Syllabus too')}
+  else if(roll&&!on&&was){setRound(tg,k,null);delete S.tauto[key];toast(sy?RDN[k]+' unticked for '+nm+', since not every subsection is done':nm+': '+KIND[k]+' unticked in Syllabus, since not every topic is done')}
   save()}
 
 /* ---------- my own plan for a day: picks, an order and times ---------- */
@@ -2401,11 +2496,11 @@ function myReason(M,rows){const s=M.picks.filter(x=>x.k==='s'),pr=s.some(x=>x.pr
 async function mySuggest(d){const M=myDay(d),budget=myBudget(d);let used=M.picks.reduce((a,x)=>a+myMin(x),0),n=0;
   const add=(t,k)=>{if(M.picks.some(x=>x.tid===t.id))return true;const e=tpEst(t,k);if(used+e>budget+10)return false;myPickToggle(d,t,k);used+=e;n++;return true};
   const items=S.items.filter(i=>i.date===d&&!i.done&&i.ch&&KIND[i.kind]&&!['test','other'].includes(i.kind));
-  for(const i of items){const cap=used+Math.max(30,budget/items.length);try{const C=await tpLoad(i.p,i.ch),k=i.kind==='r3'?'r2':i.kind;for(const t of C.topics){if(used>=cap)break;if(!tpDone(t,k)&&!add(t,k))break}}catch(e){}}
+  for(const i of items){const cap=used+Math.max(30,budget/items.length);try{if(hasPack(i.ch))await tpLoad(i.p,i.ch);const k=i.kind==='r3'?'r2':i.kind;for(const t of tpAll(i.ch)){if(used>=cap)break;if(!tpDone(t,k)&&!add(t,k))break}}catch(e){}}
   if(used<budget*.6){const next=[];[true,false].forEach(pr=>{const ps=S.syl.filter(p=>PRACT.includes(p.id)===pr).sort((a,b)=>paperPct(a)-paperPct(b));for(const p of ps){const c=p.ch.find(c=>!(S.prog[c.id]&&S.prog[c.id].s));if(c){next.push([p.id,c.id]);break}}});
-    for(const [p,ch] of next){const cap=used+Math.max(30,(budget-used)/2);try{const C=await tpLoad(p,ch);for(const t of C.topics){if(used>=cap)break;if(!tpDone(t,'s')&&!add(t,'s'))break}}catch(e){}}}
+    for(const [p,ch] of next){const cap=used+Math.max(30,(budget-used)/2);try{if(hasPack(ch))await tpLoad(p,ch);for(const t of tpAll(ch)){if(used>=cap)break;if(!tpDone(t,'s')&&!add(t,'s'))break}}catch(e){}}}
   const due=Object.entries(S.tprog||{}).filter(([id,v])=>v&&v.s&&!v.r1&&v.s<=addDays(d,-3)).sort((a,b)=>a[1].s.localeCompare(b[1].s)).slice(0,2);
-  for(const [id] of due){if(used>=budget)break;const ch=id.split('~')[0];try{const C=await tpLoad(ch.slice(0,2),ch),t=C.topics.find(x=>x.id===id);if(t)add(t,'r1')}catch(e){}}
+  for(const [id] of due){if(used>=budget)break;const ch=id.split('~')[0];try{if(hasPack(ch))await tpLoad(ch.slice(0,2),ch);const t=tpFind(id);if(t)add(t,'r1')}catch(e){}}
   save();return n}
 /* unfinished topics from a recent day */
 function myLeft(t){for(let k=1;k<=7;k++){const d=addDays(t,-k),M=myGet(d);if(!M||M.carried)continue;const xs=(M.picks||[]).filter(x=>!x.done&&!tpDone(x,x.k));if(xs.length)return {d,xs}}return null}
@@ -2413,14 +2508,14 @@ function myLeft(t){for(let k=1;k<=7;k++){const d=addDays(t,-k),M=myGet(d);if(!M|
 /* ---------- Plan page: Make my own plan ---------- */
 function myChCard(pa,c,b){const m=chMeta(c),C=TPC[c.id],M=myGet(myD()),picked=M?M.picks.filter(x=>x.ch===c.id).length:0;
   const rd=['s','r1','r2'].map(k=>{const on=c.units&&c.units.length?unitsDone(c,k)===c.units.length:!!(S.prog[c.id]&&S.prog[c.id][k]);return `<span class="rd ${on?'on':''}">${k==='s'?'Studied':k.toUpperCase()}</span>`}).join('');
-  const some=C&&!(S.prog[c.id]&&S.prog[c.id].s)?C.topics.filter(t=>tpDone(t,'s')).length:0;
-  return `<button class="lesson mych" style="--pc:${pcol(pa.id)}" data-mych="${c.id}"><span class="chn">${chBadge(m)}</span><strong>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}</strong><small class="rds">${rd}</small><small>${C?C.topics.length+' topics'+(some?', '+some+' studied':''):'Tap to see its topics'}${picked?' · <b class="pk">'+picked+' picked</b>':''}</small></button>`}
+  const A=C?tpAll(c.id):null,some=A&&!(S.prog[c.id]&&S.prog[c.id].s)?A.filter(t=>tpDone(t,'s')).length:0;
+  return `<button class="lesson mych" style="--pc:${pcol(pa.id)}" data-mych="${c.id}"><span class="chn">${chBadge(m)}</span><strong>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}</strong><small class="rds">${rd}</small><small>${A?A.length+' topics'+(some?', '+some+' studied':''):'Tap to see its topics'}${picked?' · <b class="pk">'+picked+' picked</b>':''}</small></button>`}
 function myTopicRow(t,picks,dl){const x=picks.find(x=>x.tid===t.id),open=myV.open===t.id;
   const rd=['s','r1','r2'].map(k=>`<span class="rd ${tpDone(t,k)?'on':''}">${k==='s'?'Studied':k.toUpperCase()}</span>`).join('');
-  const meta=['about '+fmtMin(tpEst(t,'s'))+' to study',t.mcq.length?t.mcq.length+' MCQ'+(t.mcq.length>1?'s':''):'',t.wr.length?t.wr.length+' written':''].filter(Boolean).join(' · ');
-  return `<div class="tprow ${x?'picked':''} ${open?'open':''}" style="--pc:${pcol(t.p)}"><button class="tph" data-mytp="${t.id}" aria-expanded="${open}"><span class="tpn num">${t.n}</span><span class="tpt"><strong>${esc(t.title)}</strong><small>${meta}</small><span class="rds">${rd}</span></span>${x?`<span class="pill ok">${esc(KIND[x.k])}</span>`:''}<span class="chev" aria-hidden="true">${open?'−':'+'}</span></button>
+  const meta=[t.own?'Your subsection':'','about '+fmtMin(tpEst(t,'s'))+' to study',t.mcq.length?t.mcq.length+' MCQ'+(t.mcq.length>1?'s':''):'',t.wr.length?t.wr.length+' written':''].filter(Boolean).join(' · ');
+  return `<div class="tprow ${x?'picked':''} ${open?'open':''}" style="--pc:${pcol(t.p)}"><button class="tph" data-mytp="${t.id}" aria-expanded="${open}"><span class="tpn num">${t.n}</span><span class="tpt"><strong>${esc(t.title)}${t.own?' <span class="sytag">Yours</span>':''}</strong><small>${meta}</small><span class="rds">${rd}</span></span>${x?`<span class="pill ok">${esc(KIND[x.k])}</span>`:''}<span class="chev" aria-hidden="true">${open?'−':'+'}</span></button>
    ${open?`<div class="tpx"><p class="lbl">Add to ${dl} as</p><div class="pills">${['s','r1','r2'].map(k=>`<button type="button" aria-pressed="${!!(x&&x.k===k)}" data-mypick="${t.id}" data-k="${k}">${KIND[k]} · ${fmtMin(tpEst(t,k))}</button>`).join('')}</div>
-     <div class="row" style="margin-top:14px"><button class="btn pri" data-tpopen="${t.id}">Learn this topic alone</button></div>
+     <div class="row" style="margin-top:14px">${t.own?`<button class="btn pri" data-learn="${t.p}|${t.ch}">Open the chapter notes</button>`:`<button class="btn pri" data-tpopen="${t.id}">Learn this topic alone</button>`}</div>
      <p class="lbl">Already done?</p><div class="row tpticks">${['s','r1','r2'].map(k=>`<button class="tptk" role="checkbox" aria-checked="${tpDone(t,k)}" data-tptk="${k}" data-tid="${t.id}"><span class="ck" aria-hidden="true">${tpDone(t,k)?tick:''}</span>${k==='s'?'Studied':KIND[k]}</button>`).join('')}</div></div>`:''}</div>`}
 function vMine(){const t=ymd(),d=myD(),M=myGet(d),n=M?M.picks.length:0,tot=M?M.picks.reduce((a,x)=>a+myMin(x),0):0,dl=d===t?'today':'tomorrow';
   const days=`<div class="chips myday" role="group" aria-label="Plan for which day">${[[t,'Today'],[addDays(t,1),'Tomorrow']].map(([x,l])=>`<button class="chip" aria-pressed="${d===x}" data-myd="${x}">${l} · ${esc(nice(x))}</button>`).join('')}</div>`;
@@ -2428,11 +2523,11 @@ function vMine(){const t=ymd(),d=myD(),M=myGet(d),n=M?M.picks.length:0,tot=M?M.p
   if(myV.view==='plan'&&n&&M.start)return days+myPlanView(d,M);
   const pa=paper(myV.p)||S.syl[0];myV.p=pa.id;const c=myV.ch&&pa.ch.find(x=>x.id===myV.ch);
   if(c){const m=chMeta(c),C=TPC[c.id],picks=M?M.picks:[],hint=myV.k&&KIND[myV.k]&&d===t?`<p class="sub">Your default plan has this chapter today as ${esc(KIND[myV.k])}.</p>`:'';
-    const ak=C?((myV.k&&myV.k!=='r3'&&KIND[myV.k]&&C.topics.some(x=>!tpDone(x,myV.k)))?myV.k:['s','r1','r2'].find(k=>C.topics.some(x=>!tpDone(x,k)))):'';
-    const left=C&&ak?C.topics.filter(x=>!tpDone(x,ak)&&!picks.some(y=>y.tid===x.id)).length:0;
+    const A=C?tpAll(c.id):[],ak=C?((myV.k&&myV.k!=='r3'&&KIND[myV.k]&&A.some(x=>!tpDone(x,myV.k)))?myV.k:['s','r1','r2'].find(k=>A.some(x=>!tpDone(x,k)))):'';
+    const left=C&&ak?A.filter(x=>!tpDone(x,ak)&&!picks.some(y=>y.tid===x.id)).length:0;
     return days+tray+`<div class="row sp" style="margin-top:14px"><button class="btn sm" id="myBackCh">‹ All chapters</button><button class="btn sm ghost" data-learn="${pa.id}|${c.id}">Open the whole lesson</button></div>
      <h2 style="margin:14px 0 2px"><span class="chn" style="--pc:${pcol(pa.id)}">${chBadge(m)}</span>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}</h2>${hint}
-     ${C?`<p class="sub">${C.topics.length} topics. Tap one to add it to ${dl}, or to learn it on its own.</p>${left?`<div class="row" style="margin:10px 0 0"><button class="btn sm" id="myAddAll" data-k="${ak}">Add ${left===1?'the 1 topic':'all '+left+' topics'} not yet done as ${esc(KIND[ak])}</button></div>`:''}<div class="tplist">${C.topics.map(x=>myTopicRow(x,picks,dl)).join('')}</div>`
+     ${C?`<p class="sub">${A.length} topics. Tap one to add it to ${dl}, or to learn it on its own.</p>${left?`<div class="row" style="margin:10px 0 0"><button class="btn sm" id="myAddAll" data-k="${ak}">Add ${left===1?'the 1 topic':'all '+left+' topics'} not yet done as ${esc(KIND[ak])}</button></div>`:''}<div class="tplist">${A.map(x=>myTopicRow(x,picks,dl)).join('')}</div>`
        :`<p class="empty">${TPL[c.id]==='err'?'Could not load this chapter. Check your connection, then tap the chapter again.':'Loading the topics...'}</p>`}`}
   return days+tray+`<div class="chips" style="margin-top:14px">${S.syl.map(x=>`<button class="chip" style="--pc:${pcol(x.id)}" aria-pressed="${x.id===pa.id}" data-myp="${x.id}"><i></i>${esc(x.short)}</button>`).join('')}</div>
    ${booksOf(pa).map((b,bi,bs)=>`${bs.length>1?`<h3 class="book-h">${esc(b.name)}</h3>`:''}<div class="lessons">${b.ch.map(c=>myChCard(pa,c,b)).join('')}</div>`).join('')}`}
@@ -2462,7 +2557,7 @@ function myCard(t){const M=myGet(t);
 /* ---------- one topic on its own: notes, mind map, MCQs, writing, flashcards ---------- */
 let TP=null;
 const tpQuiz=t=>t.mcq.map(q=>Object.assign({},q,{pick:null}));
-async function openTopic(p,ch,tid,from,tab){try{const C=await tpLoad(p,ch),t=C.topics.find(x=>x.id===tid)||C.topics[0];if(!t)throw 0;lsStop();TP={p,ch,tid:t.id,tab:tab||'notes',from:from||route(),quiz:tpQuiz(t),wo:{},flip:{}};stP=p;go('study');render();window.scrollTo(0,0)}catch(e){toast('Could not open this topic. Check your connection.')}}
+async function openTopic(p,ch,tid,from,tab){if(String(tid).includes('~u-')){openLesson(p,ch);return}try{const C=await tpLoad(p,ch),t=C.topics.find(x=>x.id===tid)||C.topics[0];if(!t)throw 0;lsStop();TP={p,ch,tid:t.id,tab:tab||'notes',from:from||route(),quiz:tpQuiz(t),wo:{},flip:{}};stP=p;go('study');render();window.scrollTo(0,0)}catch(e){toast('Could not open this topic. Check your connection.')}}
 const tmLim=T=>T?(T.pomo?25:+T.min||0):0;
 const tmText=T=>{const lim=tmLim(T);return lim?fmtDur(Math.max(0,lim*60000-(Date.now()-T.start))):fmtDur(Date.now()-T.start)};
 function blockCheck(){const T=S.timer;if(!T||T.pomo||!T.min||Date.now()-T.start<T.min*60000)return;S.sessions.push({date:ymd(),min:+T.min,p:T.p});S.timer=null;save();try{sfx('water')}catch(e){}
@@ -2508,7 +2603,7 @@ function bindMy(){
   const bc=$('#myBackCh');if(bc)bc.onclick=()=>{myV.ch='';myV.open='';myV.k='';render();window.scrollTo(0,0)};
   $$('[data-mytp]').forEach(b=>b.onclick=()=>{myV.open=myV.open===b.dataset.mytp?'':b.dataset.mytp;myKeep()});
   $$('[data-mypick]').forEach(b=>b.onclick=()=>{const t=tpFind(b.dataset.mypick);if(!t)return;const k=b.dataset.k,res=myPickToggle(myD(),t,k);save();myKeep();toast(res==='removed'?'Removed from your plan':res==='changed'?'Changed to '+KIND[k]:'Added: '+t.title);if(res==='added')pet('yay')});
-  const aa=$('#myAddAll');if(aa)aa.onclick=()=>{const C=TPC[myV.ch];if(!C)return;const k=aa.dataset.k,d=myD(),M=myDay(d);let n=0;C.topics.forEach(t=>{if(!tpDone(t,k)&&!M.picks.some(x=>x.tid===t.id)){myPickToggle(d,t,k);n++}});save();myKeep();toast(n+' topic'+(n>1?'s':'')+' added');pet('yay')};
+  const aa=$('#myAddAll');if(aa)aa.onclick=()=>{const C=TPC[myV.ch];if(!C)return;const k=aa.dataset.k,d=myD(),M=myDay(d);let n=0;tpAll(myV.ch).forEach(t=>{if(!tpDone(t,k)&&!M.picks.some(x=>x.tid===t.id)){myPickToggle(d,t,k);n++}});save();myKeep();toast(n+' topic'+(n>1?'s':'')+' added');pet('yay')};
   $$('[data-tpopen]').forEach(b=>b.onclick=()=>{const t=tpFind(b.dataset.tpopen);if(t)openTopic(t.p,t.ch,t.id,route())});
   $$('[data-tptk]').forEach(b=>b.onclick=async()=>{const tid=b.dataset.tid,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);await tpMark(tid,b.dataset.tptk,on);if(on)pet('yay');myKeep()});
   const gv=$('#myGive');if(gv)gv.onclick=()=>{const d=myD(),M=myDay(d);if(!M.start){M.start=clkS(myStartDefault(d));mySort(M);pet('love')}myV.view='plan';save();render();window.scrollTo(0,0)};
