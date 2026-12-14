@@ -5,6 +5,8 @@
 //
 // spec: { type:"tanks", tanks:[{key, label, row?:0|1, max?}], pipes:[[from,to],...],
 //   steps:[{label, note, levels:{key:value}, start?:{key:value}, flow:[[from,to],...]}] }
+// A step's levels name only the tanks that change; the others keep their level. A step's start, if
+// given, replaces the whole state first (tanks it leaves out are empty).
 // A tank with r < 1 is narrower: its level still shows volume, so a small loss reads clearly in a slim tank.
 // A pipe carries flow either way.
 import { k, W, H, S, L, D, clamp, lerp, smooth, halo, plate, poly, ubox, driveSteps } from "./engine.js";
@@ -23,8 +25,13 @@ export function tanks(spec) {
     list.forEach((t, i) => { pos[t.key] = { x: n === 1 ? 0 : lerp(-spread, spread, i / (n - 1)), y: YR[r], row: r, n: T.indexOf(t) + 1 }; });
   });
   const PL = two ? { x: -152, y: -66, w: 304, d: 128, r: 9 } : { x: -152, y: -46, w: 304, d: 100, r: 9 };
-  const all = [];
-  for (const s of steps) { all.push(s.levels); if (s.start) all.push(s.start); }
+  const zero = Object.fromEntries(T.map((t) => [t.key, 0]));
+  const froms = [], tos = [];
+  steps.forEach((s, i) => {
+    const base = s.start ? { ...zero, ...s.start } : i ? tos[i - 1] : { ...zero, ...s.levels };
+    froms.push(base); tos.push({ ...base, ...s.levels });
+  });
+  const all = [...froms, ...tos];
   const rf = (key) => (T.find((t) => t.key === key) || {}).r || 1;
   const gmax = Math.max(...all.flatMap((l) => Object.entries(l).map(([key, v]) => v / (rf(key) * rf(key))))) || 1;
   const maxOf = (t) => t.max || gmax * (t.r || 1) * (t.r || 1);
@@ -116,7 +123,7 @@ export function tanks(spec) {
     { mark: "lit", label: "Lit pipe: what moves in this step." },
   ];
   const svg = k.figureSvg({ width: W, height: H, label: spec.label || spec.title, body });
-  const levelsAt = (i) => steps[i].levels;
+  const levelsAt = (i) => tos[i];
   return {
     svg, readout: `1/${steps.length} · ${steps[0].label}`, note: steps[0].note, role: "button", label: (spec.label || spec.title) + ". Tap for the next step.",
     mount(ui) {
@@ -124,13 +131,13 @@ export function tanks(spec) {
       const slots = Object.fromEntries(T.map((t) => [t.key, el.querySelector(`[data-tank="${t.key}"]`)]));
       const flows = [el.querySelector('[data-flow="0"]'), el.querySelector('[data-flow="1"]')];
       const shown = {};
-      let from = steps[0].start || levelsAt(0), lastI = -1, flowKey = "";
+      let from = froms[0], lastI = -1, flowKey = "";
       driveSteps(ui, {
         count: steps.length, dur: spec.dur || 4.8,
         onFrame(i, t) {
           if (i !== lastI) {
-            const prev = lastI < 0 || (i === 0 && lastI === steps.length - 1) ? null : levelsAt(lastI);
-            from = steps[i].start || prev || levelsAt(i);
+            const jump = lastI < 0 || (i === 0 && lastI === steps.length - 1);
+            from = steps[i].start ? froms[i] : jump ? (i === 0 ? froms[0] : tos[i]) : levelsAt(lastI);
             lastI = i; ui.readout(`${i + 1}/${steps.length} · ${steps[i].label}`); ui.note(steps[i].note);
           }
           const u = smooth((t - 0.08) / 0.6), to = levelsAt(i);

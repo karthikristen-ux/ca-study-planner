@@ -456,6 +456,40 @@ input,textarea{cursor:text}
 #pet.docked #petBtn{transform:scale(.45);transform-origin:100% 100%;animation:none!important;opacity:.95}
 #pet.docked{gap:0}
 #pet.docked .part{font-size:14px;bottom:30px}
+/* today's plan on the dashboard */
+.dplan{margin-top:16px}
+.dp-list{display:grid;gap:10px;margin-top:14px}
+.dp-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2.5px solid var(--edge);border-left:10px solid var(--pc);border-radius:18px;background:var(--card);box-shadow:0 3px 0 var(--edge)}
+.dp-row.done{opacity:.62}.dp-row.done strong{text-decoration:line-through}
+.dp-n{font-weight:700;font-size:13px;color:var(--mute);width:14px;text-align:center;flex:none}
+.dp-t{flex:1;min-width:0;display:grid;gap:4px}
+.dp-t strong{font-size:16px;line-height:1.25}
+.dp-t small{color:var(--mute);font-size:12.5px}
+.dp-tag{display:inline-flex;align-items:center;gap:6px;justify-self:start;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font:600 11.5px "IBM Plex Sans",sans-serif;padding:2px 9px;border-radius:99px;border:1.5px solid var(--edge);background:color-mix(in oklab,var(--pc) 20%,var(--card))}
+.dp-tag i{width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.dp-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dp-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.dp-day{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:7px 2px;border:2px solid var(--edge);border-radius:14px;background:var(--card);display:grid;gap:1px;transition:transform .15s var(--pop)}
+.dp-day:hover{transform:translateY(-2px)}
+.dp-day small,.dp-day em{font-size:11px;color:var(--mute);font-style:normal}
+.dp-day b{font-size:17px}
+.dp-day[aria-pressed="true"]{background:var(--lime);color:#111;box-shadow:0 3px 0 var(--edge)}
+.dp-day[aria-pressed="true"] small,.dp-day[aria-pressed="true"] em{color:#111}
+@media (max-width:760px){.dp-row{flex-wrap:wrap}.dp-a{width:100%;justify-content:flex-start;padding-left:64px}}
+.btn>svg{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+.btn.sm>svg:only-child{margin:0;vertical-align:-4px}
+/* ICAI book format in lists */
+.chn{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;margin-right:10px;border-radius:8px;border:2px solid var(--edge);font:700 12px "IBM Plex Sans",sans-serif;background:color-mix(in oklab,var(--pc,var(--soft)) 18%,var(--card));vertical-align:middle;flex:none}
+.sy td.cn{text-align:left}
+.sy tr.unit td.cn{padding-left:28px}
+.sy tr.par td{text-align:left;font-weight:600;padding-top:12px}
+.sy tr.bkrow th{text-align:left;font:700 13px "IBM Plex Sans",sans-serif;color:var(--ink);text-transform:none;padding:18px 4px 6px;border-bottom:2.5px solid var(--edge)}
+.sy tr.bkrow th span.sub{float:right;font-weight:500;color:var(--mute)}
+.book-h{margin:22px 0 0;font-size:16px;display:flex;align-items:center;gap:10px}
+.book-h::after{content:"";flex:1;height:2.5px;background:var(--edge);border-radius:2px}
+.lesson .chn{margin:0 0 8px}
+.lesson strong{display:block}
+.pills-h{flex-basis:100%;font:600 11px "IBM Plex Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -557,6 +591,23 @@ try{const raw=localStorage.getItem(LS);if(raw)adopt(JSON.parse(raw))}catch(e){}
 const paper=id=>S.syl.find(p=>p.id===id);
 const pcol=id=>id?'var(--'+id+')':'var(--mute)';
 const chapName=id=>{for(const p of S.syl){const c=p.ch.find(c=>c.id===id);if(c)return c.n}return ''};
+/* ICAI book format: each paper's books (parts, sections) in the order and numbering of the ICAI study material.
+   Chapter ids keep their running number (p3c14 is GST Ch 1), so progress, lessons and question banks stay put. */
+const BOOKS={p1:[{n:15}],
+  p2:[{name:'Part I: Company Law and Limited Liability Partnership Law',n:12},{name:'Part II: Other Laws',n:3}],
+  p3:[{name:'Section A: Income-tax Law',n:13,parent:{3:'Heads of Income'}},{name:'Section B: Goods and Services Tax',n:15}],
+  p4:[{n:15}],p5:[{n:11}],
+  p6:[{name:'Section A: Financial Management',n:9},{name:'Section B: Strategic Management',n:5}]};
+const CH_RE=/^(.*?\bCh\s*(\d+)(?:,\s*Unit\s*(\d+))?):\s*(.+)$/;
+// {tag:'GST Ch 8', no:8, unit:0, title:'Input Tax Credit'}; a chapter renamed without a number keeps its name as the title
+function chMeta(c){const n=String(c&&c.n||''),m=n.match(CH_RE);return m?{tag:m[1],no:+m[2],unit:m[3]?+m[3]:0,title:m[4]}:{tag:'',no:0,unit:0,title:n}}
+const chBadge=m=>m.no?(m.unit?m.no+'.'+m.unit:String(m.no)):'+';
+// a paper's chapters grouped by book, in order; chapters added later join the last book
+function booksOf(p){const def=BOOKS[p.id]||[{n:p.ch.length}],out=def.map(b=>({name:b.name||'',parent:b.parent||{},ch:[]})),lim=[];def.reduce((a,b)=>{lim.push(a+b.n);return a+b.n},0);
+  p.ch.forEach(c=>{const k=+((c.id.match(/^p\dc(\d+)$/)||[])[1]||0);let i=k?lim.findIndex(x=>k<=x):-1;if(i<0)i=out.length-1;out[i].ch.push(c)});return out.filter(b=>b.ch.length)}
+// chapter rows in book order with a heading per book and a parent line before a chapter's units:
+// calls row(c,m) for chapters and head(text,kind,book) for headings ('book' or 'parent')
+function bookRows(p,row,head){const bs=booksOf(p);return bs.map(b=>{let last=0;return (bs.length>1?head(b.name,'book',b):'')+b.ch.map(c=>{const m=chMeta(c);let pre='';if(m.unit&&m.no!==last&&b.parent[m.no])pre=head('Ch '+m.no+': '+b.parent[m.no],'parent',b,m.no);last=m.unit?m.no:0;return pre+row(c,m)}).join('')}).join('')}
 
 /* ---------- saving: this browser first, account when available ---------- */
 let ref=null,dbReady=false,pushT=null,pushing=false,dirty=false;
@@ -644,7 +695,8 @@ function applyTheme(){const t=S.settings.theme;if(t==='auto')document.documentEl
 
 /* ---------- shared bits ---------- */
 const paperOpts=(sel,any)=>(any?'<option value="">Any paper</option>':'')+S.syl.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.short)}</option>`).join('');
-const chapOpts=pid=>{const p=paper(pid);return '<option value="">Whole paper / other</option>'+(p?p.ch.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join(''):'')};
+const chapGroups=(p,sel)=>{const bs=booksOf(p),o=c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.n)}</option>`;return bs.length>1?bs.map(b=>`<optgroup label="${esc(b.name)}">${b.ch.map(o).join('')}</optgroup>`).join(''):p.ch.map(o).join('')};
+const chapOpts=pid=>{const p=paper(pid);return '<option value="">Whole paper / other</option>'+(p?chapGroups(p):'')};
 const KIND={s:'First study',r1:'Revision 1',r2:'Revision 2',r3:'Revision 3',test:'Test',other:'Other'};
 function itemTitle(i){return i.title||[paper(i.p)?paper(i.p).short:'',chapName(i.ch)].filter(Boolean).join(': ')||'Study'}
 let lastPop=null;
@@ -688,6 +740,7 @@ function vToday(){
    <div class="hero-stats"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${doneT} of ${todays.length} tasks done today"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="${(326.7*(1-frac)).toFixed(1)}"/><text x="60" y="58" text-anchor="middle" font-size="24" font-family="DM Sans,sans-serif" font-weight="700" fill="currentColor">${doneT}/${todays.length}</text><text x="60" y="76" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">today</text></svg>
    <div class="countdown">${left===null?'<button class="btn sm" data-go="prefs">Set your exam date</button>':`<div class="big">${Math.max(left,0)}</div><div class="sub">days to May 2027</div>`}${nextTest?`<p class="sub" style="margin-top:8px">Next test: ${esc(itemTitle(nextTest))}, ${nice(nextTest.date)}</p>`:''}</div></div></div>
    <div class="paper-dials">${S.syl.map(p=>{const pc=paperPct(p);const rv=p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].r1).length;const rp=p.ch.length?Math.round(rv/p.ch.length*100):0;return `<button class="dial" data-shelf="${p.id}" style="--pc:${pcol(p.id)}" aria-label="${esc(p.short)}: ${pc}% studied, ${rp}% revised once. Open in Syllabus"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="d-tr"/><circle cx="32" cy="32" r="27" class="d-s" stroke-dasharray="169.6" stroke-dashoffset="${(169.6*(1-pc/100)).toFixed(1)}"/><circle cx="32" cy="32" r="19" class="d-tr2"/><circle cx="32" cy="32" r="19" class="d-r" stroke-dasharray="119.4" stroke-dashoffset="${(119.4*(1-rp/100)).toFixed(1)}"/><text x="32" y="36" text-anchor="middle" font-size="12" font-weight="700" font-family="DM Sans,sans-serif">${pc}%</text></svg><span>${esc(p.short)}</span></button>`}).join('')}<p class="dial-key"><i class="k1"></i>studied <i class="k2"></i>revised once</p></div></section>
+  ${dailyPlanCard(t)}
   <div class="grid g2">
    <section class="card"><div class="row sp"><h2>Focus timer</h2><span class="sub num">${Math.floor(mins/60)}h ${mins%60}m today</span></div>
      <div class="row" style="margin-top:12px"><div class="big" id="clock">${running?(running.pomo?fmtDur(Math.max(0,25*60000-(Date.now()-running.start))):fmtDur(Date.now()-running.start)):'0:00'}</div></div>
@@ -699,13 +752,39 @@ function vToday(){
   ${(()=>{const fn=focusNext(),due=recallDue();if(!fn.length&&!due.length)return '';return `<div class="grid g2" style="margin-top:16px"><section class="card"><h2>Focus next<span class="hi">${ic('target')}</span></h2>${fn.length?`<div class="list">${fn.map(x=>`<div class="it"><span class="fi">${ic(x.icon)}</span><div class="t"><span>${esc(x.text)}</span></div>${x.study?`<button class="btn sm" data-stopen="${x.study}">Study</button>`:x.go&&x.go!=='today'?`<button class="btn sm" data-go="${x.go}">Go</button>`:''}</div>`).join('')}</div>`:'<p class="empty">Nothing urgent. Keep going with today\'s plan.</p>'}</section>
    <section class="card" id="recall"><div class="row sp"><h2>Quick recall<span class="hi">${ic('repeat')}</span></h2><span class="sub">${due.length} due</span></div><p class="sub">Chapters come back 1, 3, 7 and 21 days after you study or revise them. Ten minutes each: open the flashcards or quiz, then tick.</p>${due.length?`<div class="list">${due.slice(0,6).map(d=>`<div class="it"><button class="ck" role="checkbox" aria-checked="false" aria-label="Recall done" data-recall="${d.ch}"></button><div class="t"><span>${esc(d.n)}</span><small><span class="chip" style="--pc:${pcol(d.p)}"><i></i>${esc(paper(d.p).short)}</span> ${d.late?d.late+' day'+(d.late>1?'s':'')+' late':'due today'} · round ${d.step+1} of 4</small></div><button class="btn sm" data-stopen="${d.p}|${d.ch}">Quiz</button></div>`).join('')}</div>${due.length>6?`<p class="sub">and ${due.length-6} more.</p>`:''}`:'<p class="empty">No recalls due today.</p>'}</section></div>`})()}
   <div class="grid g2" style="margin-top:16px">
-   <section class="card"><div class="row sp"><h2>Planned for today</h2><button class="btn sm" data-go="plan">Edit plan</button></div>
-     ${todays.length?`<div class="list">${todays.map(i=>itemRow(i)).join('')}</div>`:'<p class="empty">Nothing dated for today yet. Add tasks in Plan.</p>'}</section>
+   ${weekAheadCard(t)}
    <section class="card"><h2>Your timetable, ${DAYS[dow]}</h2>
      ${blocks.length?blocks.map(b=>`<div class="blk" style="--pc:${pcol(b.p)};margin-top:8px"><span class="num">${esc(b.s)} to ${esc(b.e)}</span>${esc(b.label||(paper(b.p)?paper(b.p).short:'Study'))}</div>`).join(''):'<p class="empty">No blocks for today. Set your weekly timetable in Plan.</p>'}</section>
   </div>`;
 }
+/* ---------- today's plan on the dashboard ---------- */
+let dpDay=null;
+function planParts(i){const pa=paper(i.p),c=i.ch&&pa?pa.ch.find(x=>x.id===i.ch):null;if(c){const m=chMeta(c),par=m.unit&&(BOOKS[i.p]||[]).map(b=>b.parent&&b.parent[m.no]).find(Boolean);return {tag:m.tag,title:m.unit?(par?par+': ':'')+m.title:m.title}}return {tag:'',title:i.title||itemTitle(i)}}
+function fmtMin(m){const h=Math.floor(m/60),x=m%60;return [h?h+' h':'',x?x+' min':''].filter(Boolean).join(' ')||'0 min'}
+function dailyPlanCard(t){
+  const d=dpDay&&dpDay>=t&&dpDay<=addDays(t,6)?dpDay:t,isT=d===t,dow=parseYmd(d).getDay();
+  const its=S.items.filter(i=>i.date===d),blocks=S.blocks.filter(b=>b.d===dow).sort((a,b)=>a.s.localeCompare(b.s));
+  const hrs=+S.settings.hours||8,work=its.filter(i=>i.kind!=='other'),per=work.length?Math.max(15,Math.round(hrs*60/work.length/5)*5):0,done=its.filter(i=>i.done).length;
+  const row=(i,k)=>{const pp=planParts(i),pa=paper(i.p),b=blocks[k];const time=b?esc(b.s)+' to '+esc(b.e):per&&i.kind!=='other'?'about '+fmtMin(per):'';
+    const act=i.ch?`<button class="btn sm" data-learn="${i.p}|${i.ch}">Open lesson</button><button class="btn sm ghost" data-stopen="${i.p}|${i.ch}">Quiz</button>`:i.kind==='test'&&pa?`<button class="btn sm" data-prgo="${i.p}">Practise</button>`:'';
+    return `<div class="dp-row ${i.done?'done':''}" style="--pc:${pcol(i.p)}"><span class="dp-n num">${k+1}</span><button class="ck" role="checkbox" aria-checked="${!!i.done}" aria-label="Mark done" data-tick="${i.id}">${i.done?tick:''}</button><div class="dp-t">${pa?`<span class="dp-tag"><i></i>${esc([pa.short,pp.tag].filter(Boolean).join(' · '))}</span>`:''}<strong>${esc(pp.title)}</strong><small>${esc(KIND[i.kind]||'Study')}${time?' · '+time:''}</small></div><div class="dp-a">${act}${i.p&&!S.timer&&isT?`<button class="btn sm ghost" data-tgo="${i.p}" title="Start the focus timer" aria-label="Start the focus timer for ${esc(pa?pa.short:'this task')}">${ic('clock')}</button>`:''}</div></div>`};
+  let body='';
+  if(its.length)body=`<div class="dp-list">${its.map(row).join('')}</div>`;
+  else if(!isT)body='<p class="empty">Nothing planned for this day.</p>';
+  else{const nx=S.items.filter(i=>i.date>t).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    body=nx?`<p class="sub" style="margin-top:12px">Nothing is planned for today. Next up, ${esc(nice(nx.date))}:</p><div class="dp-list">${S.items.filter(i=>i.date===nx.date).map(row).join('')}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-pull="${nx.date}">Do these today</button></div>`
+      :`<p class="sub" style="margin-top:12px">No day-wise plan yet. It is built from your exam date and study hours, chapter by chapter in ICAI order, and you can change any day afterwards.</p><div class="row" style="margin-top:12px">${S.settings.exam?'<button class="btn pri" id="dpBuild">Build my day-wise plan</button>':'<button class="btn pri" data-go="prefs">Set your exam date</button>'}<button class="btn" data-go="plan">Add tasks myself</button></div>`}
+  const week=Array.from({length:7},(_,k)=>{const x=addDays(t,k),xi=S.items.filter(i=>i.date===x),xd=xi.filter(i=>i.done).length,dt=parseYmd(x);return `<button class="dp-day" aria-pressed="${x===d}" data-pday="${x}" aria-label="${esc(nice(x))}: ${xi.length} tasks"><small>${k===0?'Today':DAYS[dt.getDay()]}</small><b class="num">${dt.getDate()}</b><em class="num">${xi.length?xd+'/'+xi.length:'free'}</em></button>`}).join('');
+  return `<section class="card dplan" id="dplan"><div class="row sp" style="align-items:flex-start"><div><h2>${isT?"Today's plan":'Plan for '+esc(nice(d))}<span class="hi">${ic('today')}</span></h2><p class="sub" style="margin:2px 0 0">${esc(nice(d))}${its.length?' · '+done+' of '+its.length+' done':''}${per?' · '+hrs+' h of study':''}</p></div><button class="btn sm" data-go="plan">Full plan</button></div>${body}<div class="dp-week">${week}</div></section>`}
+function weekAheadCard(t){const days=[];for(let k=1;k<=6;k++){const x=addDays(t,k),xi=S.items.filter(i=>i.date===x);if(xi.length)days.push([x,xi])}
+  return `<section class="card"><div class="row sp"><h2>Coming up</h2><button class="btn sm" data-go="plan">Edit plan</button></div>${days.length?`<div class="list">${days.map(([x,xi])=>`<div class="it"><div class="t"><span>${esc(nice(x))}</span><small>${xi.map(i=>{const pp=planParts(i),pa=paper(i.p);return esc([pa?pa.short:'',pp.tag].filter(Boolean).join(' ')+(pp.tag?': ':'')+pp.title)}).join(' · ')}</small></div></div>`).join('')}</div>`:'<p class="empty">Nothing planned for the next six days.</p>'}</section>`}
 function bindToday(){
+  $$('[data-learn]').forEach(b=>b.onclick=async()=>{const [p,ch]=b.dataset.learn.split('|');stP=p;try{const pk=await loadPack(p,ch);stCh=ch;stPack=pk;stTab='notes';stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));stRes=null;go('study');render();window.scrollTo(0,0)}catch(e){stCh='';go('study')}});
+  $$('[data-prgo]').forEach(b=>b.onclick=()=>{prP=b.dataset.prgo;prCh='';prView='home';go('practice')});
+  $$('[data-tgo]').forEach(b=>b.onclick=()=>{S.timer={start:Date.now(),p:b.dataset.tgo};save();render();toast('Focus timer started')});
+  $$('[data-pull]').forEach(b=>b.onclick=()=>{const t=ymd();let n=0;S.items.forEach(i=>{if(i.date===b.dataset.pull&&!i.done){i.date=t;n++}});save();render();toast(n+' task'+(n>1?'s':'')+' moved to today')});
+  $$('[data-pday]').forEach(b=>b.onclick=()=>{dpDay=b.dataset.pday===ymd()?null:b.dataset.pday;const y=window.scrollY,v=$('#view'),vy=v?v.scrollTop:0;render();window.scrollTo(0,y);if(v)v.scrollTop=vy});
+  const dpb=$('#dpBuild');if(dpb)dpb.onclick=()=>{const r=buildPlan();save();render();toast(r&&r.msg||'Plan ready');pet('love')};
   clearInterval(tick1);if(S.timer)tick1=setInterval(()=>{const c=$('#clock');if(c&&S.timer)c.textContent=S.timer.pomo?fmtDur(Math.max(0,25*60000-(Date.now()-S.timer.start))):fmtDur(Date.now()-S.timer.start);else clearInterval(tick1)},1000);
     $$('[data-shelf]').forEach(b=>b.onclick=()=>{sylP=b.dataset.shelf;go('syllabus')});
   $$('[data-recall]').forEach(b=>b.onclick=()=>{recallDone(b.dataset.recall);save();render();pet('yay')});
@@ -744,7 +823,7 @@ function vPlan(){
     body=`<section class="card"><h2>Add to your plan</h2>
       <p class="lbl">When</p><div class="strip" id="pDates">${Array.from({length:28},(_,i)=>{const d=addDays(t,i),dt=parseYmd(d);return `<button type="button" class="dt" aria-pressed="${pA.date===d}" data-pd="${d}"><small>${i===0?'Today':DAYS[dt.getDay()]}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-IN',{month:'short'})}</small></button>`}).join('')}<label class="dt other"><small>Another date</small><input type="date" id="pOther" value="${esc(pA.date)}"></label></div>
       <p class="lbl">Paper</p><div class="tiles">${S.syl.map(x=>`<button type="button" class="tile" style="--pc:${pcol(x.id)}" aria-pressed="${pA.p===x.id}" data-pp="${x.id}">${esc(x.short)}</button>`).join('')}</div>
-      ${paper(pA.p)?`<p class="lbl">Chapter</p><div class="pills reveal" id="pChs"><button type="button" aria-pressed="${!pA.ch}" data-pc="">Whole paper</button>${paper(pA.p).ch.map(c=>`<button type="button" aria-pressed="${pA.ch===c.id}" data-pc="${c.id}">${esc(c.n)}</button>`).join('')}</div>`:''}
+      ${paper(pA.p)?`<p class="lbl">Chapter</p><div class="pills reveal" id="pChs"><button type="button" aria-pressed="${!pA.ch}" data-pc="">Whole paper</button>${bookRows(paper(pA.p),c=>`<button type="button" aria-pressed="${pA.ch===c.id}" data-pc="${c.id}">${esc(c.n)}</button>`,(t,k)=>k==='book'?`<span class="pills-h">${esc(t)}</span>`:'')}</div>`:''}
       <p class="lbl">What</p><div class="pills" id="pKinds">${Object.entries(KIND).map(([k,l])=>`<button type="button" aria-pressed="${pA.kind===k}" data-pk="${k}">${l}</button>`).join('')}</div>
       <div class="row" style="margin-top:16px"><input id="pTitle" placeholder="Add a note in your own words (optional)" value="${esc(pA.title)}" style="flex:1 1 220px"><button class="btn pri" id="pAdd">Add to plan</button></div>
       <details style="margin-top:14px"><summary>Paste a plan you already wrote</summary><p class="sub">One task per line, starting with the date. Examples: <span class="num">15/12 Audit ch 3 first study</span> or <span class="num">2026-12-16 Costing standard costing</span></p><textarea id="paste" placeholder="15/12 Audit chapter 3&#10;16/12 Costing: Standard Costing"></textarea><button class="btn" id="pasteGo" style="margin-top:8px">Add these lines</button></details></section>
@@ -791,7 +870,7 @@ function vSyllabus(){
   <section class="card" style="margin-top:16px;--pc:${pcol(p.id)}"><div class="row sp"><h2>${esc(p.name)}</h2><span class="sub">Group ${p.g===1?'I':'II'}</span></div>
    <div class="row" style="margin:10px 0 6px;gap:16px">${ROUNDS.map(([k,l],i)=>`<span class="sub">${l} <span class="num">${counts[i]}/${total}</span></span>`).join('')}</div>
    <div style="overflow-x:auto"><table class="sy"><thead><tr><th>Chapter</th>${ROUNDS.map(([k,l])=>`<th>${l}</th>`).join('')}${sylEdit?'<th></th>':''}</tr></thead><tbody>
-   ${p.ch.map((c,i)=>`<tr><td>${sylEdit?`<input value="${esc(c.n)}" data-ren="${c.id}" aria-label="Chapter name" style="width:100%">`:esc(c.n)}</td>${ROUNDS.map(([k,l])=>{const on=S.prog[c.id]&&S.prog[c.id][k];return `<td><button class="cell" role="checkbox" aria-checked="${!!on}" aria-label="${esc(l)} for ${esc(c.n)}" title="${on?'Done '+on:''}" data-cell="${c.id}|${k}">${tick}</button></td>`}).join('')}${sylEdit?`<td><button class="x" data-delch="${c.id}" aria-label="Remove chapter">&times;</button></td>`:''}</tr>`).join('')}
+   ${bookRows(p,(c,m)=>`<tr class="${m.unit?'unit':''}"><td class="cn">${sylEdit?`<input value="${esc(c.n)}" data-ren="${c.id}" aria-label="Chapter name" style="width:100%">`:`<span class="chn">${chBadge(m)}</span>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}`}</td>${ROUNDS.map(([k,l])=>{const on=S.prog[c.id]&&S.prog[c.id][k];return `<td><button class="cell" role="checkbox" aria-checked="${!!on}" aria-label="${esc(l)} for ${esc(c.n)}" title="${on?'Done '+on:''}" data-cell="${c.id}|${k}">${tick}</button></td>`}).join('')}${sylEdit?`<td><button class="x" data-delch="${c.id}" aria-label="Remove chapter">&times;</button></td>`:''}</tr>`,(t,k,b,no)=>k==='book'?`<tr class="bkrow"><th colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span>${esc(t)}</span><span class="sub num">${b.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].s).length}/${b.ch.length} studied</span></th></tr>`:`<tr class="par"><td colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span class="chn">${esc(String(no))}</span>${esc(t.replace(/^Ch \d+: /,''))}</td></tr>`)}
    </tbody></table></div>
    ${sylEdit?`<form id="fCh" class="row" style="margin-top:12px"><input name="n" placeholder="New chapter name" required style="flex:1"><button class="btn">Add chapter</button></form>`:''}
    <p class="note-ai">Chapter names follow ICAI's study material pages for the May 2027 attempt, as read on 13 December 2026. If ICAI revises a paper, use Edit chapters.</p></section>`;
@@ -967,7 +1046,7 @@ function vPractice(){
   const bank=mq(prCh),wbank=wq(prCh);const att=S.attempts.filter(a=>a.ch===prCh);const last=att[att.length-1];const weak=openWeak();
   return `<div class="head"><div><h1>Practice</h1><p class="sub">A separate MCQ session and written test for every chapter. Results feed your "What to work on" list.</p></div></div>
   <div class="chips">${S.syl.map(x=>`<button class="chip" style="--pc:${pcol(x.id)}" aria-pressed="${x.id===p.id}" data-prp="${x.id}"><i></i>${esc(x.short)}</button>`).join('')}</div>
-  <section class="card" style="margin-top:16px;--pc:${pcol(p.id)}"><label class="f">Chapter<select id="prChap">${p.ch.map(c=>`<option value="${c.id}" ${c.id===prCh?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label>
+  <section class="card" style="margin-top:16px;--pc:${pcol(p.id)}"><label class="f">Chapter<select id="prChap">${chapGroups(p,prCh)}</select></label>
     <div class="row" style="margin-top:12px;gap:18px"><span class="sub">MCQ bank <span class="num">${bank.length}</span></span><span class="sub">Written bank <span class="num">${wbank.length}</span></span><span class="sub">Sessions taken <span class="num">${att.length}</span></span>${last?`<span class="sub">Last score <span class="num">${last.got}/${last.of}</span></span>`:''}</div>
     <div class="row" style="margin-top:14px"><button class="btn pri" id="prMcq" ${prBusy||(!sample&&bank.length<5)?'disabled':''}>${prBusy==='mcq'?'Preparing questions...':'Start MCQ session'}</button><button class="btn" id="prMore" ${prBusy||!sample?'disabled':''}>${prBusy==='more'?'Writing 10 more...':'Add 10 new questions'}</button><button class="btn" id="prWr" ${prBusy||!sample?'disabled':''}>${prBusy==='wr'?'Setting the paper...':wt&&wt.ch===prCh?'Continue written test':'Take a written test'}</button></div>
     ${off}${prMsg?`<p class="sub" style="color:var(--warn)">${esc(prMsg)}</p>`:''}
@@ -1039,7 +1118,7 @@ function vStudy(){
   ${stRes?`<section class="card" style="margin-top:12px"><div class="row sp"><h2>Results for "${esc(stQ)}"</h2><button class="btn sm ghost" id="stClear">Clear</button></div>${stRes.length?stRes.map(r=>`<div class="res" data-stopen="${r.p}|${r.ch}"><strong>${esc(r.title)}</strong> <span class="chip" style="--pc:${pcol(r.p)}"><i></i>${esc(paper(r.p).short)}</span><br><small>${esc(r.text.replace(/[*#>|]/g,'').slice(0,180))}...</small></div>`).join(''):'<p class="empty">Nothing found. Try fewer or different words.</p>'}</section>`:''}
   <div class="row" style="margin-top:12px"><button class="btn" id="stSheet">${ic('pencil')} ${esc(p.short)} formula sheet</button></div>
   ${bms.length?`<section class="card" style="margin-top:12px"><h2>Saved<span class="hi">${ic('pin')}</span></h2><div class="list">${bms.slice(0,8).map(b=>`<div class="it"><div class="t"><span>${esc(chapName(b.ch))}</span><small>${esc(paper(b.p).short)} · ${esc((STABS.find(s=>s[0]===b.tab)||['','Notes'])[1])}</small></div><button class="btn sm" data-bm="${b.p}|${b.ch}|${b.tab}">Open</button><button class="x" data-bmdel="${b.ch}|${b.tab}" aria-label="Remove">&times;</button></div>`).join('')}</div></section>`:''}
-  <div class="lessons">${p.ch.map(c=>{const ok=have[c.id];return `<button class="lesson ${ok===false?'off':''}" data-stc="${c.id}" ${ok===false?'aria-disabled="true"':''}><strong>${esc(c.n)}</strong><small>${ok===false?'Coming soon':ok?'Open lesson':'...'}</small></button>`}).join('')}</div>`;
+  ${booksOf(p).map((b,bi,bs)=>`${bs.length>1?`<h3 class="book-h">${esc(b.name)}</h3>`:''}<div class="lessons">${b.ch.map(c=>{const ok=have[c.id],m=chMeta(c),par=m.unit&&b.parent[m.no];return `<button class="lesson ${ok===false?'off':''}" style="--pc:${pcol(p.id)}" data-stc="${c.id}" ${ok===false?'aria-disabled="true"':''}><span class="chn">${chBadge(m)}</span><strong>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}</strong><small>${esc(m.tag?m.tag+(par?', '+par:''):'Added by you')} · ${ok===false?'Coming soon':ok?'Open lesson':'...'}</small></button>`}).join('')}</div>`).join('')}`;
 }
 /* ---------- listen mode: built-in speech, offline ---------- */
 let LS_ON=false,LS_I=0,LS_EL=[],LS_RATE=+(localStorage.getItem('caplanner.rate')||1);
