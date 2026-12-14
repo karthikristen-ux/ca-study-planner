@@ -545,7 +545,7 @@ function aiErr(e){return e&&e.code==='rate_limited'?'Too many requests just now.
 
 /* ---------- study material: kept in this browser ---------- */
 let idb=null;
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('caplanner-files',2);r.onupgradeneeded=()=>{const d=r.result;['m','q'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})})};r.onsuccess=()=>{idb=r.result;res(idb)};r.onerror=()=>res(null)}catch(e){res(null)}});
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('caplanner-files',3);r.onupgradeneeded=()=>{const d=r.result;['m','q','a'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})})};r.onsuccess=()=>{idb=r.result;idb.onversionchange=()=>{try{idb.close()}catch(e){}idb=null};res(idb)};r.onerror=()=>res(null);r.onblocked=()=>{try{toast('Close other open tabs of this app, then reload')}catch(e){}}}catch(e){res(null)}});
 const tx=(mode,fn)=>new Promise((res,rej)=>{if(!idb)return res(null);const t=idb.transaction('m',mode);const q=fn(t.objectStore('m'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)});
 const txs=(st,mode,fn)=>new Promise((res,rej)=>{if(!idb)return res(null);const t=idb.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)});
 let MATS=[],BANK=[];
@@ -1203,6 +1203,8 @@ function vPrefs(){
   ${remote?`<section class="card" style="margin-top:16px"><h2>Tutor access code</h2><p class="sub">Only needed if the site owner set one.</p><input id="sCode" type="password" autocomplete="off" placeholder="Access code" style="margin-top:8px;width:min(320px,100%)"></section>`:''}
   <section class="card" style="margin-top:16px"><h2>Setup</h2><p class="sub">Answer the first-day questions again and rebuild your plan. Tasks you added yourself are kept.</p><button class="btn" id="sRedo" style="margin-top:8px">Redo setup and plan</button></section>
   <section class="card" style="margin-top:16px"><h2>Your study buddy</h2><p class="sub">A pixel pet you can drag anywhere. It cheers when you finish things, brings water every 45 minutes, and laughs when you get one wrong.</p><div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Name<input id="sPetName" maxlength="14" value="${esc(s.petName||'Mochi')}"></label><label class="f">Show the pet<select id="sPet"><option value="1" ${s.pet!==false?'selected':''}>Yes</option><option value="0" ${s.pet===false?'selected':''}>No</option></select></label><label class="f">Sounds<select id="sSound"><option value="1" ${s.sound!==false?'selected':''}>On</option><option value="0" ${s.sound===false?'selected':''}>Off</option></select></label><label class="f">Laugh at wrong answers<select id="sTease"><option value="1" ${s.tease!==false?'selected':''}>Yes, roast me</option><option value="0" ${s.tease===false?'selected':''}>No, be gentle</option></select></label></div></section>
+  <section class="card" style="margin-top:16px"><h2>Your own pet and sounds</h2><p class="sub">Pick a picture or sound files saved on this device to replace the built-in pet and sounds. They stay on this device only.</p>
+    <div class="list" style="margin-top:8px">${ASSET_KINDS.map(([k,l,acc])=>`<div class="it"><div class="t"><span>${l}</span><small>${ASSET[k]?'Using your file':'Using the built-in one'}</small></div>${ASSET[k]&&k!=='pet'?`<button class="btn sm" data-aplay="${k}">Play</button>`:''}<label class="btn sm" style="cursor:pointer">Choose<input type="file" accept="${acc}" data-aset="${k}" hidden></label>${ASSET[k]?`<button class="x" data-adel="${k}" aria-label="Remove">&times;</button>`:''}</div>`).join('')}</div></section>
   <section class="card" style="margin-top:16px"><h2>Your data</h2><p class="sub" id="where">${dbReady?'Your plan and progress are saved to your own account and follow you across devices. Uploaded files stay on the device you added them from.':'Your plan and progress are saved in this browser on this device.'}</p>
     <div class="row" style="margin-top:10px"><button class="btn" id="sCopy">Copy a backup</button>${askReset?'<span>Erase everything?</span><button class="btn" id="sYes">Yes, erase</button><button class="btn ghost" id="sNo">Keep it</button>':'<button class="btn ghost" id="sReset">Erase everything</button>'}</div></section>`;
 }
@@ -1210,6 +1212,9 @@ function bindPrefs(){
   $('#sName').onchange=e=>{S.settings.name=e.target.value.trim();save()};
   const sc=$('#sCode');if(sc){try{sc.value=localStorage.getItem('caplanner.code')||''}catch(e){}sc.onchange=()=>{try{localStorage.setItem('caplanner.code',sc.value.trim())}catch(e){}toast('Saved')}}
   $('#sRedo').onclick=()=>openOnb();
+  $$('[data-aset]').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;if(f.size>15*1048576)return toast('That file is over 15 MB');await txs('a','readwrite',s=>s.put({id:i.dataset.aset,blob:f,name:f.name}));await loadAssets();toast('Saved');render();if(i.dataset.aset==='pet')pet('yay');else sfx(i.dataset.aset==='tap'?'pop':i.dataset.aset)});
+  $$('[data-adel]').forEach(b=>b.onclick=async()=>{await txs('a','readwrite',s=>s.delete(b.dataset.adel));await loadAssets();render()});
+  $$('[data-aplay]').forEach(b=>b.onclick=()=>sfx(b.dataset.aplay==='tap'?'pop':b.dataset.aplay));
   $('#sPetName').onchange=e=>{S.settings.petName=e.target.value.trim()||'Mochi';save()};
   $('#sPet').onchange=e=>{S.settings.pet=e.target.value==='1';save();$('#pet').style.display=S.settings.pet?'':'none'};
   $('#sSound').onchange=e=>{S.settings.sound=e.target.value==='1';save();if(S.settings.sound)sfx('happy')};
@@ -1237,12 +1242,14 @@ const lastWater=()=>{try{localStorage.setItem('caplanner.water',Date.now())}catc
 const PETS={cat:{name:'Mochi',label:'Pixel cat',pal:{}},puppy:{name:'Biscuit',label:'Pixel puppy',pal:{t:'#e0a25e',d:'#8a5a2b',i:'#8a5a2b'}},bunny:{name:'Cotton',label:'Pixel bunny',pal:{t:'#e6e1ea',d:'#e6e1ea',i:'#f4b6b6'}}};
 const EARS={cat:null,puppy:['................','...kkkkkkkkkk...','..kwwwwwwwwwwk..','.kdkwwwwwwwwkdk.','kddkwwwwwwwwkddk','kddwwwwwwwwwwddk'],bunny:['..kk........kk..','.kik........kik.','.kik........kik.','.kik........kik.','.kikkkkkkkkkkik.','kwwwwwwwwwwwwwwk']};
 function petRows(m){const r=dogRows(m);const e=EARS[S.settings.petKind||'cat'];if(e)for(let i=0;i<6;i++)r[i]=e[i];return r}
-function petDraw(m){const b=$('#petBtn');if(!b)return;const kind=(PETS[S.settings.petKind]||PETS.cat);b.innerHTML=px(petRows(m==='water'?'idle':m),5,'',kind.pal)+(m==='water'?'<span class="glass">'+px(GLASS,5)+'</span>':'');b.className=m}
+const ASSET={};const ASSET_KINDS=[['pet','Pet picture (PNG, GIF or WebP)','image/*'],['happy','Happy sound (right answer, done task)','audio/*'],['laugh','Laugh sound (wrong answer)','audio/*'],['cry','Sad sound (missed flashcard)','audio/*'],['water','Water reminder sound','audio/*'],['tap','Tap sound','audio/*']];
+async function loadAssets(){if(!idb)await openDB();const all=(await txs('a','readonly',s=>s.getAll()))||[];Object.keys(ASSET).forEach(k=>{URL.revokeObjectURL(ASSET[k]);delete ASSET[k]});all.forEach(a=>{if(a&&a.blob)ASSET[a.id]=URL.createObjectURL(a.blob)});petIdle()}
+function petDraw(m){const b=$('#petBtn');if(!b)return;if(ASSET.pet){b.innerHTML='<img src="'+ASSET.pet+'" alt="" draggable="false" style="width:96px;height:96px;object-fit:contain;display:block;pointer-events:none">'+(m==='water'?'<span class="glass">'+px(GLASS,5)+'</span>':'');b.className=m;return}const kind=(PETS[S.settings.petKind]||PETS.cat);b.innerHTML=px(petRows(m==='water'?'idle':m),5,'',kind.pal)+(m==='water'?'<span class="glass">'+px(GLASS,5)+'</span>':'');b.className=m}
 function petSay(t,html){const u=$('#petBub');if(!u)return;if(!t){u.hidden=true;u.textContent='';return}u.hidden=false;u.textContent=t;if(html){const d=document.createElement('div');d.className='row';d.style.marginTop='8px';d.innerHTML=html;u.appendChild(d)}}
 function petPart(sym,n){const host=$('#pet');for(let i=0;i<n;i++){const s=document.createElement('span');s.className='part';s.style.setProperty('--dx',(Math.random()*110-75).toFixed(0)+'px');s.style.animationDelay=(i*.13)+'s';s.textContent=sym;host.appendChild(s);setTimeout(()=>s.remove(),2300)}}
 let actx=null;
 function tone(f0,f1,t0,dur,type,vol){const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t0);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.12,t0+.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+.02)}
-function sfx(kind){if(S.settings.sound===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime+.01;
+function sfx(kind){if(S.settings.sound===false)return;const own=ASSET[kind==='pop'?'tap':kind];if(own){try{const a=new Audio(own);a.volume=.8;a.play().catch(()=>{})}catch(e){}return}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime+.01;
   if(kind==='happy'){[[784,988],[784,988],[784,1175]].forEach((n,i)=>{tone(n[0],n[0],t+i*.26,.1,'square',.09);tone(n[1],n[1],t+i*.26+.11,.12,'square',.09)})}
   else if(kind==='laugh'){[880,740,880,740,880,660].forEach((f,i)=>tone(f,f*.86,t+i*.085,.07,'square',.09))}
   else if(kind==='cry'){[0,.42,.84].forEach((d,i)=>tone(620-i*60,300-i*30,t+d,.36,'triangle',.14))}
@@ -1305,7 +1312,7 @@ function enter(){const v=$('#view');v.classList.add('enter');clearTimeout(enter.
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 applyTheme();applySkin();render();enter();initPet();if(!S.onboarded)setTimeout(openOnb,300);
 setTimeout(()=>{try{if(S.onboarded&&llmAllowed()&&!sample&&!LLM&&llmState==='off'&&localStorage.getItem('caplanner.llm'))llmLoad()}catch(e){}},2500);
-loadMats().then(()=>loadBank()).then(()=>{if(['library','practice'].includes(route()))render()});
+loadMats().then(()=>loadBank()).then(()=>loadAssets()).then(()=>{if(['library','practice'].includes(route()))render()});
 initSync(0);
 </script>
 </body>
