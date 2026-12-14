@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>CA Inter Study Planner</title>
-<meta name="claude:search" content="A personal study planner for the ICAI CA Intermediate exam. The dashboard shows today's plan; you keep a timetable and date-wise plan, tick chapters of all six papers in ICAI book order, and open lessons with interactive isometric explainer figures, notes, mind maps and quizzes. It also has a tutor chat, mock-test log, focus timer, flashcards and a dartboard of targets. Bold pastel look with black pill buttons, a sidebar and a pixel pet. Also called a CA prep tracker or exam planner.">
+<meta name="claude:search" content="A personal study planner for the ICAI CA Intermediate exam. The dashboard shows today's plan; you keep a timetable and date-wise plan, tick chapters of all six papers in ICAI book order, and open lessons with interactive isometric explainer figures, notes, mind maps and quizzes. A study-buddy chat answers everyday messages and builds or adjusts the plan, even offline. It also has a mock-test log, focus timer, flashcards and a dartboard of targets. Bold pastel look with black pill buttons, a sidebar and a pixel pet. Also called a CA prep tracker or exam planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -402,6 +402,8 @@ body.skin-midnight nav#rail{background:#0f0b1c}
 .aichat .msgs{flex:1;max-height:none;min-height:280px;height:calc(100vh - 360px);overflow:auto}
 .ai-empty{display:grid;gap:12px;place-content:center;text-align:center;height:100%;min-height:240px}
 .ai-empty .chips{justify-content:center}
+.msg-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
+.msg-acts .chip{font-weight:600}
 #aiPill{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:45;background:var(--card);border:2.5px solid var(--edge);border-radius:16px;box-shadow:0 4px 0 var(--edge);padding:8px 14px;font-size:13px;min-width:230px}
 #aiPill .bar{height:8px;margin-top:6px}
 h2 .hi,h1 .hi{display:inline-flex;vertical-align:-3px;margin-left:8px}h2 .hi svg{width:22px;height:22px}h1 .hi svg{width:28px;height:28px}
@@ -780,7 +782,7 @@ function dailyPlanCard(t){
 function weekAheadCard(t){const days=[];for(let k=1;k<=6;k++){const x=addDays(t,k),xi=S.items.filter(i=>i.date===x);if(xi.length)days.push([x,xi])}
   return `<section class="card"><div class="row sp"><h2>Coming up</h2><button class="btn sm" data-go="plan">Edit plan</button></div>${days.length?`<div class="list">${days.map(([x,xi])=>`<div class="it"><div class="t"><span>${esc(nice(x))}</span><small>${xi.map(i=>{const pp=planParts(i),pa=paper(i.p);return esc([pa?pa.short:'',pp.tag].filter(Boolean).join(' ')+(pp.tag?': ':'')+pp.title)}).join(' · ')}</small></div></div>`).join('')}</div>`:'<p class="empty">Nothing planned for the next six days.</p>'}</section>`}
 function bindToday(){
-  $$('[data-learn]').forEach(b=>b.onclick=async()=>{const [p,ch]=b.dataset.learn.split('|');stP=p;try{const pk=await loadPack(p,ch);stCh=ch;stPack=pk;stTab=exOf(ch)?'explain':'notes';stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));stRes=null;go('study');render();window.scrollTo(0,0)}catch(e){stCh='';go('study')}});
+  $$('[data-learn]').forEach(b=>b.onclick=()=>{const [p,ch]=b.dataset.learn.split('|');openLesson(p,ch)});
   $$('[data-prgo]').forEach(b=>b.onclick=()=>{prP=b.dataset.prgo;prCh='';prView='home';go('practice')});
   $$('[data-tgo]').forEach(b=>b.onclick=()=>{S.timer={start:Date.now(),p:b.dataset.tgo};save();render();toast('Focus timer started')});
   $$('[data-pull]').forEach(b=>b.onclick=()=>{const t=ymd();let n=0;S.items.forEach(i=>{if(i.date===b.dataset.pull&&!i.done){i.date=t;n++}});save();render();toast(n+' task'+(n>1?'s':'')+' moved to today')});
@@ -791,7 +793,7 @@ function bindToday(){
   $$('[data-recall]').forEach(b=>b.onclick=()=>{recallDone(b.dataset.recall);save();render();pet('yay')});
   bindStats();
   const st=$('#tStart');if(st)st.onclick=()=>{S.timer={start:Date.now(),p:$('#tPaper').value};save();render()};
-  const d5=$('#daily5');if(d5)d5.onclick=async()=>{const studied=[];S.syl.forEach(p=>p.ch.forEach(c=>{if(S.prog[c.id]&&S.prog[c.id].s)studied.push({p:p.id,ch:c.id})}));if(!studied.length){toast('Tick a chapter as studied first, then Daily 5 can quiz you on it');return}d5.disabled=true;d5.textContent='Picking questions...';const pick=shuffle(studied).slice(0,5);const qs=[];for(const s of pick){try{const pk=await loadPack(s.p,s.ch);const q=shuffle(pk.mcq)[0];if(q)qs.push(Object.assign({id:'d-'+s.ch,p:s.p,ch:s.ch,seen:0},q,{pick:null}))}catch(e){}}if(!qs.length){toast('Could not load questions');render();return}mcq={p:'',ch:'',qs,saved:false,daily:true};prView='mcq';S.daily=ymd();save();go('practice')};
+  const d5=$('#daily5');if(d5)d5.onclick=()=>startDaily5(d5);
   const pm=$('#tPomo');if(pm)pm.onclick=()=>{S.timer={start:Date.now(),p:$('#tPaper').value,pomo:true};save();render()};
   const sp=$('#tStop');if(sp)sp.onclick=()=>{const min=Math.max(1,Math.round((Date.now()-S.timer.start)/60000));S.sessions.push({date:ymd(),min,p:S.timer.p});S.timer=null;save();toast('Logged '+min+' min');render();pet('water')};
   const cn=$('#tCancel');if(cn)cn.onclick=()=>{S.timer=null;save();render()};
@@ -1228,7 +1230,7 @@ function buildPlan(){const s=S.settings,start=ymd(),exam=s.exam;S.items=S.items.
 /* ---------- offline coach (no AI model, no internet needed for answers) ---------- */
 let COACH=null;
 async function coachLoad(){if(COACH)return COACH;const docs=[];await Promise.all(S.syl.flatMap(p=>p.ch.map(async c=>{try{const r=await fetch('content/'+p.id+'/'+c.id+'.md');if(!r.ok)return;const pk=parsePack(await r.text());['summary','formulas and key rules','most asked'].forEach(k=>{const txt=pk.sec[k];if(txt)txt.split(/\n(?=### |\n)/).forEach(part=>{const clean=part.replace(/```[\s\S]*?```/g,'').trim();if(clean.length>60)docs.push({p:p.id,ch:c.id,title:c.n,sec:k,text:clean})})});pk.cards.forEach(cd=>docs.push({p:p.id,ch:c.id,title:c.n,sec:'flashcard',text:cd.front+' — '+cd.back}))}catch(e){}})));COACH=docs;return docs}
-const STOP=new Set('what is the of and a an to in for on how does do why are with under which when can be by or as at it this that from shall should explain meaning define difference between'.split(' '));
+const STOP=new Set('what is the of and a an to in for on how does do why are with under which when can be by or as at it this that from shall should explain meaning define difference between formula formulas notes note concept concepts example examples tell about please give simple words detail details brief summary you your yours mine our they she her his him them was were had has have did will would could just really very much many some any also not but then than there here now get got know want need like ate eat'.split(' '));
 function coachTerms(q){return [...new Set((q.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2&&!STOP.has(w)))]}
 async function coachAnswer(q){const l=q.toLowerCase();
   if(/today|what should i (do|study)|plan for/.test(l)){const t=ymd();const its=S.items.filter(i=>i.date===t&&!i.done);const late=S.items.filter(i=>i.date<t&&!i.done).length;return its.length?'Today\'s plan:\n'+its.map(i=>'• '+itemTitle(i)+' ('+(KIND[i.kind]||'')+')').join('\n')+(late?'\n\nYou also have '+late+' overdue task(s). Move them from the Today screen.':''):'Nothing is planned for today'+(late?', but '+late+' task(s) are overdue.':'. Good day for a flashcard round or a chapter quiz.')}
@@ -1280,14 +1282,16 @@ async function llmLoad(){if(LLM||llmState==='loading')return LLM;llmState='loadi
     gen._T=T;LLM=gen;llmState='ready';llmMsg='';try{localStorage.setItem('caplanner.llm','1')}catch(e){}llmPaint();toast('On-device AI ready');pet('yay')}
   catch(e){LLM=null;llmState='off';llmMsg=/fetch|network|Failed|CSP|blocked/i.test(String(e&&e.message||e))?'Could not download the model here. It works on the website version of the app (not inside claude.ai). Check your connection and try again.':'The on-device AI could not start on this device: '+String(e&&e.message||e).slice(0,140);try{localStorage.removeItem('caplanner.llm')}catch(x){}llmPaint()}
   return LLM}
-async function coachSearch(q,k){const terms=coachTerms(q);if(!terms.length)return [];const docs=await coachLoad();return docs.map(d=>{const t=(d.title+' '+d.text).toLowerCase();let sc=0;terms.forEach(w=>{const n=t.split(w).length-1;if(n)sc+=1+Math.min(n,4)*.3});if(d.title.toLowerCase().includes(terms[0]))sc+=1;return {d,sc}}).filter(x=>x.sc>=Math.min(2,terms.length)).sort((a,b)=>b.sc-a.sc).slice(0,k||3).map(x=>x.d)}
-const PWORD=[['p1',/account|adv(anced)? ?acc/],['p2',/\blaw|company law|corporate/],['p4',/cost/],['p5',/audit/],['p6',/\bfm\b|financial man|\bsm\b|strateg/],['p3',/tax|gst|income/]];
-async function quickAnswer(q){const l=q.toLowerCase();
-  if(/today|what should i (do|study)|plan for|weak|improve|work on|mistake|days left|how many days|exam date/.test(l))return coachAnswer(q);
-  const num=l.match(/(?:ch(?:apter)?|unit|lesson|chap)\s*\.?\s*(\d{1,2})|(\d{1,2})(?:st|nd|rd|th)\s*(?:ch(?:apter)?|unit|lesson)/);if(!num)return null;
-  const n=+(num[1]||num[2]);const pw=PWORD.find(([,re])=>re.test(l));if(!pw)return null;let pid=pw[0],idx=n;
-  if(pid==='p3'&&/gst/.test(l))idx=13+n;if(pid==='p6'&&/\bsm\b|strateg/.test(l))idx=9+n;
-  const pp=paper(pid);const c=pp&&pp.ch[idx-1];if(!c)return null;
+async function coachSearch(q,k){const terms=coachTerms(q);if(!terms.length)return [];const docs=await coachLoad();const need=terms.length<3?terms.length:Math.ceil(terms.length*.6),res=terms.map(w=>new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'));return docs.map(d=>{const t=(d.title+' '+d.text).toLowerCase();let sc=0,hit=0;res.forEach(re=>{const n=(t.match(re)||[]).length;if(n){sc+=1+Math.min(n,4)*.3;hit++}});if(d.title.toLowerCase().includes(terms[0]))sc+=1;return {d,sc,hit}}).filter(x=>x.sc>=Math.min(2,terms.length)&&x.hit>=need).sort((a,b)=>b.sc-a.sc).slice(0,k||3).map(x=>x.d)}
+async function quickAnswer(q){const l=chatNorm(q);
+  // "<paper> chapter N [unit U]" in ICAI book numbering: Law Part I and II, Income-tax and GST, FM and SM each start again at 1
+  const num=l.match(/(?:\bch(?:apter|ap)?|\blesson)\s*\.?\s*(\d{1,2})\b|\b(\d{1,2})(?:st|nd|rd|th)\s*(?:ch(?:apter)?|lesson)\b/);if(!num)return null;
+  const n=+(num[1]||num[2]),um=l.match(/\bunit\s*\.?\s*(\d)\b/),unit=um?+um[1]:0,pid=paperOf(l),pp=pid&&paper(pid);if(!pp)return null;
+  const bs=booksOf(pp),bi=(pid==='p2'&&/\bpart\s*(ii|2|two)\b|other laws?|general clauses|interpretation of statutes|foreign exchange|fema/.test(l))||(pid==='p3'&&/gst|goods and services/.test(l))||(pid==='p6'&&/\bsm\b|strateg/.test(l))?1:0,b=bs[Math.min(bi,bs.length-1)];
+  const found=b.ch.filter(x=>{const m=chMeta(x);return m.no===n&&(!unit||m.unit===unit)});
+  if(!found.length){const mx=Math.max(0,...b.ch.map(x=>chMeta(x).no));return pp.short+(b.name?' ('+b.name.replace(/:.*$/,'')+')':'')+' has no chapter '+n+(unit?', unit '+unit:'')+'. Its chapters run from 1 to '+mx+'.'}
+  if(found.length>1)return {text:pp.short+' · '+chMeta(found[0]).tag.replace(/,\s*Unit.*$/,'')+(b.parent&&b.parent[n]?' ('+b.parent[n]+')':'')+' has '+found.length+' units. Which one?',acts:found.map(x=>{const m=chMeta(x);return {l:'Unit '+m.unit+': '+m.title,a:'say:'+(pid==='p3'?'Income-tax':pp.short)+' chapter '+m.no+' unit '+m.unit+' key points'}})};
+  const c=found[0];
   try{const pk=await loadPack(pid,c.id);const strip=s=>(s||'').replace(/```[\s\S]*?```/g,'').replace(/\*+/g,'').replace(/^#+ /gm,'').trim();
     const rem=(pk.sec['summary']||'').split('\n').filter(x=>x.startsWith('>')).map(x=>x.replace(/^>\s?/,'').replace(/\*+/g,'').trim()).filter(x=>x&&!/^remember:?$/i.test(x)).join('\n');
     const asked=strip(pk.sec['most asked']).split('\n').filter(x=>/^\d+\./.test(x)).map(x=>'• '+x.replace(/^\d+\.\s*/,'').slice(0,160)).slice(0,6).join('\n');
@@ -1336,40 +1340,252 @@ function bindExam(){
   $$('[data-unpack]').forEach(b=>b.onclick=()=>{const [type,id]=b.dataset.unpack.split('|');togglePack({type,id});render()});
   bindStats()}
 
+/* ---------- chat brain: normal messages, plans and app actions; works with no AI at all ---------- */
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+const chatNorm=q=>String(q||'').toLowerCase().replace(/[‘’'`]/g,'').replace(/[^a-z0-9.\s]/g,' ').replace(/\s+/g,' ').trim();
+const firstName=()=>String(S.settings.name||'').trim().split(/\s+/)[0]||'';
+const PAPER_RE=[['p6',/\bfm\b|financial management|\bsm\b|strateg/],['p4',/costing|\bcost\b(?! of capital)|\bcma\b/],['p5',/audit/],['p2',/\blaws?\b|company law|corporate law|\bllp\b/],['p3',/\btax|gst|income tax/],['p1',/account|\badv(anced)? ?acc/]];
+const paperOf=l=>{const m=PAPER_RE.find(([,re])=>re.test(l));return m?m[0]:''};
+const dayWord=d=>{const t=ymd();return d===t?'today':d===addDays(t,1)?'tomorrow':nice(d)};
+const daysLeft=()=>S.settings.exam?daysBetween(ymd(),S.settings.exam):null;
+const studiedN=()=>S.syl.reduce((a,p)=>a+p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].s).length,0);
+const GREET='h+i+|h+e+y+|h+e+l+o+|hel+o+|hlo+|y+o+|hola|namaste|namaskar|vanakkam|hai|heya|hiya|sup|wass?up|whats ?up|good (?:morning|afternoon|evening|night)|gm|gn|morning|evening';
+const YES_RE=/^(yes|yeah|yea|yep|yup|ya|yah|sure|ok|okay|okie|k|do it|go ahead|please|pls|plz|haan|han|ha|sari|seri|ofc|of course|why not|lets go|lets do it|yes please|ok do it|alright|go)( please| pls| plz)?$/;
+const NO_RE=/^(no|nope|nah|not now|later|no thanks|no thank you|leave it|skip|cancel|nahi|venda)$/;
+const CRISIS=/suicid|kill myself|want to die|wanna die|end my life|self.?harm|hurt myself|no reason to live|better off dead/;
+const JOKES=['Why don\'t CA students play hide and seek? Because a good auditor always finds you.','My debits and credits finally balanced today. Best relationship I\'ve had all week.','Why did the balance sheet go to therapy? Too many unresolved liabilities.','Why was the accountant calm before her exam? She had already made a provision for it.','What\'s a CA student\'s favourite exercise? Carry forward.'];
+function greetTail(){return ['there','buddy','bro','sis','dear','friend','again','all','ai','bot','da','di','yaar','ji','everyone','guys',chatNorm(S.settings.petName||'mochi'),chatNorm(firstName())].filter(Boolean).join('|')}
+function taskLine(i){if(!i.ch)return (i.title||itemTitle(i))+(i.kind==='test'?'':' ('+(KIND[i.kind]||'Study')+')');const pp=planParts(i),pa=paper(i.p);return (pa?pa.short+' · ':'')+(pp.tag?pp.tag+': ':'')+pp.title+' ('+(KIND[i.kind]||'Study')+')'}
+function taskShort(i){if(!i.ch)return (i.title||itemTitle(i)).replace(/: weekly chapter test$/,' weekly test').replace(/: full 3-hour mock paper.*$/,' mock paper');const pp=planParts(i),pa=paper(i.p);return (i.p==='p3'||i.p==='p6'||!pa?'':pa.short+' ')+(pp.tag||pp.title)+(i.kind&&i.kind!=='s'?' ('+String(i.kind).toUpperCase()+')':'')}
+function todayLine(){const t=ymd(),its=S.items.filter(i=>i.date===t),left=its.filter(i=>!i.done);
+  if(its.length&&!left.length)return 'You have finished all of today\'s tasks. Brilliant!';
+  if(left.length)return 'You have '+left.length+' task'+(left.length>1?'s':'')+' left today, starting with '+taskLine(left[0])+'.';
+  if(S.items.some(i=>i.date>t&&!i.done))return 'Nothing is planned for today.';
+  return 'You don\'t have a day-wise plan yet. Want me to make one?'}
+// the next chapters to do, in ICAI order, practical and theory papers taking turns (same order as buildPlan)
+function nextTasks(n,pid){const busy=new Set(S.items.filter(i=>!i.done&&i.ch).map(i=>i.ch+'|'+i.kind)),ps=S.syl.filter(p=>!pid||p.id===pid),pre={r1:'s',r2:'r1'};
+  const need=k=>ps.map(p=>p.ch.filter(c=>{const pr=S.prog[c.id]||{};return !pr[k]&&!busy.has(c.id+'|'+k)&&(!pre[k]||pr[pre[k]])}).map(c=>({p:p.id,ch:c.id,kind:k})));
+  const order=lists=>{const pr=lists.filter((_,i)=>PRACT.includes(ps[i].id)),th=lists.filter((_,i)=>!PRACT.includes(ps[i].id));return interleave([interleave(pr),interleave(th)])};
+  return [...order(need('s')),...order(need('r1')),...order(need('r2'))].slice(0,n)}
+
+/* what kind of plan a message asks for: {scope:'today'|'tomorrow'|'week'|'full'|'ask', hours, pid} or null */
+function planIntent(l){
+  if(/\b(audit|business|tax|financial|strategic|capital|marketing|succession|production|corporate|action|disaster|contingency|recovery|investment|pension|incentive|resolution|annual|budget) plan/.test(l)&&!/\bstudy plan/.test(l))return null;
+  if(/\bschedules? (i{1,3}|iv|vi{0,3}|ix|x|\d+)\b|\bschedule of\b/.test(l))return null;
+  const mine=/\b(i|im|me|my|mine)\b/.test(l),when=/\b(today|tonight|tomorrow|week)\b/.test(l);
+  if(/\b(what is|define|definition|meaning|explain|difference|types of|features of|objectives? of|steps in|advantages|importance)\b/.test(l)&&!mine&&!when)return null;
+  const P=/\b(plan|plans|planner|planning|schedule|timetable|time table|routine|roadmap)\b/.test(l);
+  const verb=/\b(make|create|build|prepare|give|set|draw|do|need|want|help|new|redo|rebuild|change|update|show|fix|adjust|my|me|for|today|tonight|tomorrow|week|day|daily|study|exam|revision|full|whole|fresh)\b/.test(l)||l.split(' ').length<=2;
+  const what=/\bwhat (should|shall|do|can|must) i (do|study|read|learn|start|cover)\b|\bwhat (to|do i) (do|study|read) (now|today|next|tomorrow)\b|\bwhat to (study|read)\b|\bwhat next\b|\bwhere (do|should) i start\b/.test(l);
+  const hm=l.match(/\b(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)\b/)||l.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*(?:hr|hrs|hour|hours)\b/);
+  const hours=hm?(+hm[1]||NUMW[hm[1]]||0):0,hoursAsk=hours>0&&/\b(i have|i got|ive got|only|free|available|can study|study for|can give|got)\b/.test(l);
+  if(!(P&&verb)&&!what&&!hoursAsk)return null;
+  const tom=/\b(tomorrow|tmrw|tmr|tomo|tommorow|tomorow|tommorrow|next day)\b/.test(l),week=/\b(week|weekly|7 days|seven days|next few days)\b/.test(l);
+  const today=/\b(today|todays|tonight|my day|this (morning|evening|afternoon)|rest of (the|my) day)\b|\bdaily (plan|schedule|timetable|routine)\b/.test(l);
+  const perDay=hours>0&&/\b(a day|per day|daily|every day|each day|everyday)\b/.test(l),strong=/\b(full|whole|complete|entire|new|fresh|rebuild|redo|from scratch|long term)\b/.test(l),full=strong||/\b(overall|exam|month|months|again|all chapters|syllabus|till|until)\b/.test(l);
+  const scope=tom?'tomorrow':week?'week':perDay||strong?'full':today||what?'today':hours&&!P?'today':hours||full?'full':'ask';
+  return {scope,hours:hours>0&&hours<=16?hours:0,pid:paperOf(l)}}
+
+function planReply(it){const t=ymd(),hasPlan=S.items.some(i=>i.auto===true&&i.date>=t&&!i.done);
+  if(it.scope==='full')return it.hours?planBuild(it.hours):planAskHours();
+  if(it.scope==='week')return hasPlan?planWeek():planAskHours();
+  if(it.scope==='today'||it.scope==='tomorrow')return planDay(it.scope==='today'?t:addDays(t,1),it.hours,it.pid);
+  if(it.pid)return planPaper(it.pid);
+  if(!hasPlan)return planAskHours();
+  return {text:'Sure! Which plan do you want?',acts:[{l:'Today',a:'say:Plan my day'},{l:'Tomorrow',a:'say:Plan for tomorrow'},{l:'This week',a:'say:Show my plan for this week'},{l:'A fresh plan to the exam',a:'say:Make a fresh full plan'}]}}
+function planAskHours(){const s=S.settings;
+  if(!s.exam)return {text:'Let\'s make your plan! First I need your exam date. Set it in Settings, then ask me again.',acts:[{l:'Open Settings',a:'go:prefs'}]};
+  const left=daysLeft(),cur=+s.hours||8,has=S.items.some(i=>i.auto===true&&i.date>=ymd()&&!i.done);
+  if(left<10)return {text:'Your exam is only '+left+' days away, too close for a full plan. Let\'s plan day by day instead.',acts:[{l:'Plan my day',a:'say:Plan my day'}]};
+  const hs=[...new Set([4,6,8,10,12,cur])].sort((a,b)=>a-b);
+  return {text:(has?'I\'ll make a fresh plan from today. Your ticks and progress stay the same; only the day-by-day schedule is redone. ':'Let\'s make your plan! ')+'You have '+left+' days until your exam on '+nice(s.exam)+'. How many hours can you study on a normal day?',acts:hs.map(h=>({l:h+' hours'+(h===cur?' (current)':''),a:'plan:full:'+h})),yes:'plan:full:'+cur}}
+function planBuild(h){const s=S.settings;if(!s.exam)return planAskHours();
+  s.hours=h;const r=buildPlan()||{};save();const msg=String(r.msg||'');
+  if(!/^Plan ready/.test(msg))return {text:msg||'I could not build the plan.',acts:[{l:'Open Plan',a:'go:plan'}]};
+  const t=ymd(),auto=S.items.filter(i=>i.auto===true),its=S.items.filter(i=>i.date===t),mocks=auto.filter(i=>i.kind==='test'&&/mock/i.test(i.title||'')).length,tests=auto.filter(i=>i.kind==='test').length-mocks,note=msg.replace(/^Plan ready: [^.]*\.\s*/,'');
+  return {text:'Done! Your plan is ready: '+auto.length+' tasks from today to '+nice(s.exam)+', at '+h+' hours a day.\n\n• Every chapter in ICAI book order: first study, then revisions\n• '+tests+' Sunday chapter tests\n• '+mocks+' full 3-hour mock papers in the last days'+(note?'\n• '+note:'')+(its.length?'\n\nToday:\n'+its.map((i,k)=>(k+1)+'. '+taskLine(i)).join('\n'):'\n\nToday is free.')+'\n\nIt\'s on your Today screen. Tell me if any day needs to be lighter.',acts:[{l:'Open today\'s plan',a:'go:today'},{l:'See the full plan',a:'go:plan'}]}}
+function planDay(d,hours,pid){const t=ymd(),dw=dayWord(d),hrs=hours||(+S.settings.hours||8),cap=tasksPerDay(hrs),on=dw==='today'||dw==='tomorrow'?dw:'on '+dw;
+  let its=S.items.filter(i=>i.date===d);
+  if(pid){const pa=paper(pid),mine=its.filter(i=>i.p===pid);
+    if(mine.length)its=mine;
+    else{const nx=S.items.filter(i=>i.p===pid&&!i.done&&i.date>d).sort((a,b)=>a.date.localeCompare(b.date))[0];
+      return {text:'No '+pa.short+' tasks '+on+'.'+(nx?' The next one is on '+nice(nx.date)+': '+taskLine(nx)+'.':''),acts:[{l:'Add the next '+pa.short+' chapter to '+(dw==='today'||dw==='tomorrow'?dw:'that day'),a:'plan:addp:'+pid+':'+d}],yes:'plan:addp:'+pid+':'+d}}}
+  if(!its.length){const nx=S.items.filter(i=>i.date>d&&!i.done).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    if(nx){const list=S.items.filter(i=>i.date===nx.date&&!i.done);
+      return {text:'Nothing is planned for '+dw+'. Next up, '+nice(nx.date)+':\n'+list.map((i,k)=>(k+1)+'. '+taskLine(i)).join('\n')+'\n\nWant to do these '+dw+' instead?',acts:[{l:'Yes, move them to '+dw,a:'plan:pull:'+nx.date+':'+d},{l:'Open the full plan',a:'go:plan'}],yes:'plan:pull:'+nx.date+':'+d}}
+    const picks=nextTasks(cap,'');
+    if(!picks.length)return {text:'Every chapter is studied and revised. Amazing! Time for full mock papers.',acts:[{l:'Open Tests',a:'go:tests'}]};
+    picks.forEach(x=>S.items.push(Object.assign({id:uid(),date:d,done:false,auto:true},x)));save();
+    return {text:'Here\'s your plan for '+dw+' ('+hrs+' hours of study):\n'+picks.map((x,k)=>(k+1)+'. '+taskLine(x)).join('\n')+'\n\nI\'ve put these on your Today screen. Want a full plan up to the exam as well?',acts:[{l:'Yes, plan up to the exam',a:'say:Make a fresh full plan'},{l:'Open Today',a:'go:today'}],yes:'say:Make a fresh full plan'}}
+  const left=its.filter(i=>!i.done),work=left.filter(i=>i.kind!=='other'),per=work.length?Math.max(15,Math.round(hrs*60/(hours?cap:work.length)/5)*5):0,fits=new Set(work.slice(0,hours?cap:work.length));
+  if(!left.length){const nx=S.items.filter(i=>i.date>d&&!i.done&&i.ch).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    return {text:'All of '+(dw==='today'?'today\'s':dw==='tomorrow'?'tomorrow\'s':'that day\'s')+' tasks are done. Brilliant work!'+(nx?' Want to get ahead with '+taskLine(nx)+'?':''),acts:(nx?[{l:'Yes, add it',a:'plan:more:'+d+':1'}]:[]).concat([{l:'Quiz me',a:'say:Quiz me'}]),yes:nx?'plan:more:'+d+':1':''}}
+  let tx=(d===t?'Here\'s your plan for today':'Your plan for '+dw)+' ('+nice(d)+(hours?', '+hrs+' hours':'')+'):\n'+its.map((i,k)=>(k+1)+'. '+taskLine(i)+(i.done?' · done':per&&fits.has(i)?' · about '+fmtMin(per):'')).join('\n');
+  const acts=[];
+  if(hours&&work.length>cap){const extra=work.length-cap;tx+='\n\nWith '+hrs+' hours, do the first '+(cap>1?cap:'one')+'. I can move the other '+extra+' to the next day.';acts.push({l:'Move '+extra+' to the next day',a:'plan:defer:'+d+':'+cap})}
+  else if(hours&&work.length<cap){const more=cap-work.length;tx+='\n\nYou have time for '+more+' more. Want me to add '+(more>1?'the next ones':'the next one')+' from your plan?';acts.push({l:'Yes, add '+more+' more',a:'plan:more:'+d+':'+more})}
+  else if(d===t)tx+='\n\nTip: start with the hardest one while your mind is fresh.';
+  const first=left.find(i=>i.ch);
+  if(first&&d===t)acts.push({l:'Open the first lesson',a:'learn:'+first.p+'|'+first.ch},{l:'Start 25-min focus',a:'timer:'+first.p});
+  acts.push({l:d===t?'Open Today':'Open the plan',a:d===t?'go:today':'go:plan'});
+  return {text:tx,acts,yes:acts[0].a.startsWith('plan:')?acts[0].a:''}}
+function planWeek(){const t=ymd(),rows=[];for(let k=0;k<7;k++){const d=addDays(t,k),its=S.items.filter(i=>i.date===d);rows.push((k===0?'Today':k===1?'Tomorrow':nice(d))+': '+(its.length?its.map(i=>(i.done?'(done) ':'')+taskShort(i)).join(' · '):'free'))}
+  return {text:'Your next 7 days:\n\n'+rows.join('\n'),acts:[{l:'Open the full plan',a:'go:plan'},{l:'Make a fresh plan',a:'say:Make a fresh full plan'}]}}
+function planPaper(pid){const pa=paper(pid),t=ymd(),tot=pa.ch.length,st=pa.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].s).length,up=S.items.filter(i=>i.p===pid&&!i.done&&i.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
+  let tx=pa.short+': '+st+' of '+tot+' chapters studied.';
+  if(up.length)tx+='\n\nComing up in your plan:\n'+up.slice(0,6).map(i=>nice(i.date)+': '+taskShort(i)).join('\n')+(up.length>6?'\n...and '+(up.length-6)+' more.':'');
+  else tx+=' Nothing for '+pa.short+' is in your plan yet.';
+  return {text:tx,acts:[{l:'Add the next '+pa.short+' chapter to today',a:'plan:addp:'+pid+':'+t},{l:'Practise '+pa.short,a:'prgo:'+pid}],yes:'plan:addp:'+pid+':'+t}}
+// plan buttons: full:<hours>, pull:<from>:<to>, defer:<day>:<keep>, more:<day>:<n>, addp:<paper>:<day>
+function planAct(v){const [k,a,b]=v.split(':'),t=ymd(),open=d=>({l:d===t?'Open Today':'Open the plan',a:d===t?'go:today':'go:plan'});
+  if(k==='full')return planBuild(+a||8);
+  if(k==='pull'){const to=b||t;let n=0;S.items.forEach(i=>{if(i.date===a&&!i.done){i.date=to;n++}});save();
+    return {text:n?'Done! Moved '+n+' task'+(n>1?'s':'')+' to '+dayWord(to)+':\n'+S.items.filter(i=>i.date===to&&!i.done).map((i,j)=>(j+1)+'. '+taskLine(i)).join('\n'):'Those tasks were already moved.',acts:[open(to)]}}
+  if(k==='defer'){const keep=+b||1,nd=addDays(a,1),work=S.items.filter(i=>i.date===a&&!i.done&&i.kind!=='other'),mv=work.slice(keep);mv.forEach(i=>{i.date=nd});save();const dw=dayWord(a),kept=Math.min(keep,work.length);
+    return {text:'Done! '+dw[0].toUpperCase()+dw.slice(1)+' now has '+kept+' task'+(kept>1?'s':'')+' left. I moved '+mv.length+' to '+dayWord(nd)+'.',acts:[open(a)]}}
+  if(k==='more'){const n=+b||1,added=[];S.items.filter(i=>i.date>a&&!i.done&&i.ch).sort((x,y)=>x.date.localeCompare(y.date)).slice(0,n).forEach(i=>{i.date=a;added.push(i)});
+    if(added.length<n)nextTasks(n-added.length,'').forEach(x=>{const it=Object.assign({id:uid(),date:a,done:false,auto:true},x);S.items.push(it);added.push(it)});save();
+    return {text:added.length?'Added to '+dayWord(a)+':\n'+added.map((i,j)=>(j+1)+'. '+taskLine(i)).join('\n'):'There\'s nothing left to add. Everything is planned or done!',acts:[open(a)]}}
+  if(k==='addp'){const pid=a,d=b||t,pa=paper(pid);let it=S.items.filter(i=>i.p===pid&&!i.done&&i.date>d&&i.ch).sort((x,y)=>x.date.localeCompare(y.date))[0];
+    if(it)it.date=d;else{const x=nextTasks(1,pid)[0];if(x){it=Object.assign({id:uid(),date:d,done:false,auto:true},x);S.items.push(it)}}save();
+    return {text:it?'Added to '+dayWord(d)+': '+taskLine(it)+'.':'Every '+(pa?pa.short:'')+' chapter is already planned or done.',acts:it&&it.ch&&d===t?[{l:'Open the lesson',a:'learn:'+it.p+'|'+it.ch},open(d)]:[open(d)]}}
+  return {text:'Okay.'}}
+function quizReply(pid){const st=studiedN();
+  if(pid){const pa=paper(pid);return {text:'Let\'s practise '+pa.short+'! Pick a chapter and take its quiz.',acts:[{l:'Practise '+pa.short,a:'prgo:'+pid}],yes:'prgo:'+pid}}
+  if(!st)return {text:'Quick quizzes use the chapters you\'ve ticked as studied, and none are ticked yet. You can still practise any chapter in Practice.',acts:[{l:'Open Practice',a:'go:practice'}],yes:'go:practice'};
+  return {text:'Let\'s go! 5 quick questions from the chapters you\'ve studied.',acts:[{l:'Start 5 questions',a:'daily5'},{l:'Pick a chapter',a:'go:practice'}],yes:'daily5'}}
+function progressReply(){const t=ymd(),tot=S.syl.reduce((a,p)=>a+p.ch.length,0)||1,st=studiedN(),r1=S.syl.reduce((a,p)=>a+p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].r1).length,0),A=S.answers||[],ok=A.filter(a=>a.ok).length,left=daysLeft();
+  const days=new Set([...A.map(a=>a.d),...(S.sessions||[]).map(s=>s.date)]);let streak=0;for(let d=t;days.has(d);d=addDays(d,-1))streak++;
+  let tx='You\'ve studied '+st+' of '+tot+' chapters ('+Math.round(st/tot*100)+'%). Revision 1 is done for '+r1+'.\n'+S.syl.map(p=>p.short+' '+paperPct(p)+'%').join(' · ');
+  if(A.length)tx+='\nQuiz accuracy: '+Math.round(ok/A.length*100)+'% over '+A.length+' questions.';
+  if(streak)tx+='\nStudy streak: '+streak+' day'+(streak>1?'s':'')+'.';
+  if(left!==null&&left>0){const rest=tot-st,weeks=Math.max(1,(left-20)/7);tx+='\n\n'+left+' days to go.'+(rest?' To finish first study and still leave time to revise, aim for about '+Math.ceil(rest/weeks)+' chapters a week.':' First study is done, so now it\'s all revision and mock papers.')}
+  return {text:tx,acts:[{l:'Open Analytics',a:'go:stats'},{l:'My weak spots',a:'say:My weak spots'}]}}
+async function appReply(l){const pi=planIntent(l);if(pi)return planReply(pi);
+  const w=l.split(' ').length;
+  if(w<=7&&/\b(quiz|test) me\b|^quiz\b|\bquiz (on|for|from)\b|\bmcqs?\b|\bask me (some )?questions\b|^practi[cs]e\b/.test(l))return quizReply(paperOf(l));
+  if(/\b(how am i doing|how i am doing|my progress|show (my )?progress|progress report|how much (have|did) i (study|studied|done|cover|covered)|how many chapters (have|did) i|my stats|am i on track)\b/.test(l)||l==='progress'||l==='stats')return progressReply();
+  if(/\b(weak spots?|weak areas?|weak points?|weakness(es)?|my mistakes|where (am i|i am) weak|what should i improve|what to improve)\b/.test(l))return {text:await coachAnswer('weak'),acts:[{l:'Open Practice',a:'go:practice'}]};
+  if(/\b(days left|how many days|exam date|when is (my|the) exam|countdown)\b/.test(l))return {text:await coachAnswer('days left')};
+  return null}
+
+function nightReply(){const nm=firstName(),nx=S.items.filter(i=>i.date===addDays(ymd(),1)&&!i.done);
+  return {text:'Good night'+(nm?' '+nm:'')+'! Sleep well: sleep is when your brain stores what you studied today.'+(nx.length?' Tomorrow starts with '+taskLine(nx[0])+'.':'')}}
+function helpReply(){return {text:'Here\'s what I can do:\n• Make your study plan: "make a plan", "plan my day", "I have 4 hours today"\n• Tell you what to study today, tomorrow or this week\n• Chapter key points in ICAI numbering: "GST chapter 8 key points"\n• Find answers in your lesson notes: "cost of capital formula"\n• Quiz you: "quiz me"\n• Your progress, weak spots and days left\n• Cheer you on when it gets hard',acts:[{l:'Make a plan',a:'say:Make a plan for me'},{l:'Today\'s plan',a:'say:What should I study today?'},{l:'Quiz me',a:'say:Quiz me'},{l:'How am I doing?',a:'say:How am I doing?'}]}}
+function feel(k){const t=ymd(),nm=firstName(),hi=nm?', '+nm:'',left=daysLeft(),todo=S.items.filter(i=>i.date===t&&!i.done),st=studiedN(),first=todo.find(i=>i.p),focus={l:'Start a 25-min focus round',a:'timer:'+(first?first.p:'')};
+  if(k==='tired')return {text:'You\'ve been working hard'+hi+'. Quick reset: drink some water and step away from screens for 15 minutes (a short walk or a power nap). Then do one 25-minute round of something light, like flashcards. Small rounds still count.',acts:[focus,{l:'Flashcards',a:'go:cards'},{l:'Lighter day: 2 hours',a:'say:I have 2 hours today'}]};
+  if(k==='stress')return {text:'That\'s completely normal'+(left!==null&&left>0?' with '+left+' days to go':'')+'. Let\'s shrink it: you don\'t have to finish the syllabus today, only '+(todo.length?'today\'s '+todo.length+' task'+(todo.length>1?'s':''):'one small task')+'. First, breathe in for 4 counts, hold for 4 and breathe out for 6. Do that three times, then start with just 25 minutes.',acts:[{l:'Show today\'s plan',a:'say:What should I study today?'},focus]};
+  if(k==='fail')return {text:(st?'You\'ve already studied '+st+' chapter'+(st>1?'s':'')+', and that counts. ':'You\'ve started, and starting is the hardest part. ')+(left!==null&&left>0?left+' days is enough time if you keep a steady pace. ':'')+'Lots of people who pass felt exactly like this at some point. If you feel behind, I can redo your plan from today so it fits the time you have.',acts:[{l:'Redo my plan from today',a:'say:Make a fresh full plan'},{l:'How am I doing?',a:'say:How am I doing?'}]};
+  if(k==='meh')return {text:pickOne(['Start tiny: open the first task and do just 10 minutes. Once you start, it gets much easier to keep going.','Motivation usually shows up after you start, not before. Do 5 quick questions, then decide.','Future you, holding the CA Inter result, says thank you for the next 25 minutes.'])+(first?'\n\nYour next task: '+taskLine(first)+'.':''),acts:[focus,{l:'5 quick questions',a:'daily5'}]};
+  return {text:'I\'m sorry you\'re feeling low'+hi+'. It\'s okay to take a break: talk to someone you trust, eat something, rest a little. Your plan can wait an hour. When you\'re ready, we\'ll start small.',acts:[{l:'Start small: 5 quick questions',a:'daily5'}]}}
+// replies to everyday messages when no AI is connected; null when the message is not small talk
+function smallTalk(l){const nm=firstName(),hi=nm?' '+nm:'',pet=S.settings.petName||'Mochi',left=daysLeft(),R=re=>new RegExp('^(?:'+re+')(?: (?:'+greetTail()+'))*$'),w=l.split(' ').length;
+  const studyActs=[{l:'Today\'s plan',a:'say:What should I study today?'},{l:'Quiz me',a:'say:Quiz me'},{l:'Make a plan',a:'say:Make a plan for me'}];
+  const nmm=l.match(/^(?:my name is|my names|call me|you can call me|i am called)\s+([a-z]{2,20})$/);
+  if(nmm){S.settings.name=nmm[1][0].toUpperCase()+nmm[1].slice(1);save();return {text:'Nice to meet you, '+S.settings.name+'! I\'ll remember that.'}}
+  if(R(GREET).test(l)||new RegExp('^(?:'+GREET+') [a-z]{2,15}$').test(l)){if(/night|^gn\b/.test(l))return nightReply();const h=new Date().getHours(),part=h<12?'Good morning':h<17?'Good afternoon':'Good evening',tl=todayLine();
+    return {text:pickOne(['Hi','Hey','Hello'])+hi+'! '+part+'. '+tl,acts:[{l:'Today\'s plan',a:'say:What should I study today?'},{l:'Make a plan',a:'say:Make a plan for me'},{l:'Quiz me',a:'say:Quiz me'}],yes:/Want me to make one/.test(tl)?'say:Make a plan for me':''}}
+  if(R('how are (?:you|u)(?: doing)?(?: today)?|how r (?:u|you)|hru|how (?:is|s) it going|hows it going|how do you do|how have you been|how is your day|hows your day').test(l))return {text:pickOne(['I\'m great, thanks for asking! ','Doing well and ready to help! '])+'How are you feeling about studies today?',acts:[{l:'Good, let\'s study',a:'say:What should I study today?'},{l:'A bit tired',a:'say:I am tired'},{l:'Stressed',a:'say:I am stressed'}]};
+  if(/^(im|i am|i m) (good|fine|great|ok|okay|alright|well|doing (good|well|great|fine))( thanks?( you)?| thank u)?$/.test(l))return {text:pickOne(['Glad to hear it! ','Nice! '])+todayLine(),acts:studyActs};
+  if(/\b(who (made|created|built) (you|u))\b/.test(l))return {text:'Someone who really wants you to clear CA Inter made me, just for you. So let\'s not let them down!',acts:studyActs};
+  if(/\b(who are (you|u)|what are (you|u)|your name|whats your name|are (you|u) (an? )?(ai|bot|robot|human|real|chatgpt|claude))\b/.test(l))return {text:'I\'m '+pet+', your study buddy in this app. On this device I work without the internet: I make and change your study plan, tell you what to study, give chapter key points, find answers in your lesson notes, quiz you and cheer you on. I\'m not a full AI here, so I can\'t chat about everything yet.',acts:[{l:'What can you do?',a:'say:What can you do?'}]};
+  if(/^(help|help me|help pls|what can (you|u) do( for me)?|what do (you|u) do|how (do i|to) use (you|this|this app|the app)|commands|menu|options|features)$/.test(l))return helpReply();
+  if(R('thanks?(?: (?:you|u|a lot|so much|a ton|again))*|thx|thanku|thankyou|ty|tysm|tq|thnx|thanx|tnx').test(l))return {text:pickOne(['You\'re welcome! Keep going.','Anytime! One chapter at a time.','Happy to help'+hi+'!'])};
+  if(R('bye+|good ?bye|see (?:you|ya|u)(?: later| tomorrow| soon)?|cya|ttyl|gtg|good night|gn|nyt|going to (?:sleep|bed)|sleeping now|time to sleep').test(l))return /night|^gn|nyt|sleep|bed/.test(l)?nightReply():{text:pickOne(['Bye'+hi+'! See you at your next study session.','See you soon! Don\'t forget your water and breaks.'])};
+  if(/^(i love (you|u)|ily|love (you|u)|luv (you|u))\b/.test(l)||/\b(you are|youre|ur|u r) (the best|great|awesome|cute|smart|amazing|sweet|so helpful|helpful)\b/.test(l)||/^(good (bot|job)|well done|you rock|nice work)$/.test(l))return {text:pickOne(['Aww, thank you! You\'re doing great too.','That made my day! Now let\'s make '+(left!==null&&left>0?'these '+left+' days count':'today count')+'.'])};
+  const fp=/\b(i|im|me|my|feel|feeling|feels|so|very|too)\b/.test(l)||w<=3;
+  if(fp&&w<=14){
+    if(/\b(tired|exhausted|sleepy|drained|no energy|burnt? ?out|burned out|fatigued?|worn out|so done)\b/.test(l))return feel('tired');
+    if(/\b(stress|stressed|stressing|anxious|anxiety|panic|panicking|scared|afraid|nervous|worried|worry|overwhelm|overwhelmed|pressure|tension|tensed|freaking out)\b/.test(l))return feel('stress');
+    if(/\b(fail|failing|wont pass|cant pass|not going to pass|give up|giving up|quit|hopeless|useless|dumb|stupid|not smart|im behind|so behind|too late|cant finish|wont finish|cant do it|cant do this)\b/.test(l))return feel('fail');
+    if(/\b(lazy|bored|boring|unmotivated|no motivation|demotivated|procrastinat\w*|dont feel like|dont want to study|not in the mood|cant focus|cant concentrate|distracted|motivate me|motivation)\b/.test(l))return feel('meh');
+    if(/\b(sad|upset|lonely|alone|crying|cry|depressed|bad day|feel bad|feeling bad|not ok|not okay|heartbroken|low)\b/.test(l))return feel('sad');
+    if(/\b(happy|excited|great day|good day|motivated|pumped|confident|ready)\b/.test(l)&&/\b(i|im|feel|feeling)\b/.test(l))return {text:'Love that energy'+hi+'! Let\'s use it. '+todayLine(),acts:studyActs};
+  }
+  if(/\b(joke|jokes|make me laugh|something funny)\b/.test(l))return {text:pickOne(JOKES),acts:[{l:'Another one',a:'say:Tell me a joke'},{l:'Back to study',a:'say:What should I study today?'}]};
+  if(/\b(what (day|date) is (it|today)|todays date|what is the date|what time is it|time now|whats the time|what is the time)\b/.test(l))return {text:'It\'s '+new Date().toLocaleString('en-IN',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'.'+(left!==null&&left>0?' '+left+' days to your exam.':'')};
+  if(NO_RE.test(l))return {text:'No problem! Tell me what you\'d like to do.',acts:studyActs};
+  if(/^(ok+|okay+|okie|k+|cool|nice|great|good|fine|alright|got it|done|hm+|mm+|ah+|oh+|lol+|haha+|hehe+|yes|yeah|yep|yup|sure|wow|awesome|super|perfect|right|true|same)$/.test(l))return {text:pickOne(['Okay! What would you like to do next?','Got it. What next?','Cool! Shall we get some study done?']),acts:studyActs};
+  return null}
+async function localReply(q,aiOn){const l=chatNorm(q);if(!l)return null;
+  if(CRISIS.test(l))return {text:'I\'m really sorry you\'re feeling this way. You matter far more than any exam. Please talk to someone you trust right now, or call Tele-MANAS, India\'s free 24x7 mental health helpline: 14416 or 1-800-891-4416. If you are in danger, call 112.'};
+  const a=await appReply(l);if(a)return a;
+  return aiOn?null:smallTalk(l)}
+function fallbackReply(q){const ask=/\?|^(what|why|how|when|where|which|who|is|are|can|does|do|explain|define)\b/.test(String(q||'').toLowerCase().trim()),acts=[{l:'Make a plan',a:'say:Make a plan for me'},{l:'Today\'s plan',a:'say:What should I study today?'},{l:'Quiz me',a:'say:Quiz me'},{l:'What can you do?',a:'say:What can you do?'}];
+  if(llmAllowed()&&llmState==='off')acts.push({l:'Turn on the full AI (350 MB, once)',a:'llm'});
+  return {text:ask?'I couldn\'t find that in your lesson notes, and full AI answers aren\'t switched on here yet. Try the key words, like "cost of capital formula", or ask for a chapter\'s key points, like "GST chapter 8 key points".':pickOne(['I\'m listening! I\'m best with study things, though: plans, chapter key points, doubts from your notes and quizzes.','Tell me more! I\'m happiest helping with study: your plan, chapter key points, doubts and quizzes.']),acts}}
+async function llmChat(q,onText){const sys='You are '+(S.settings.petName||'Mochi')+', a warm and friendly study buddy for a student preparing for the ICAI CA Intermediate exam (May 2027). Reply in one to three short sentences. Be kind and encouraging. If asked a factual CA question, say you are not sure and suggest opening the lesson in Study. Never invent section numbers, rates or dates.';
+  let out='';const T=LLM._T;const streamer=new T.TextStreamer(LLM.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:t=>{out+=t;onText&&onText(out)}});
+  await LLM([{role:'system',content:sys},{role:'user',content:q}],{max_new_tokens:110,do_sample:false,repetition_penalty:1.2,streamer});return out.trim()}
+async function openLesson(p,ch){stP=p;try{const pk=await loadPack(p,ch);stCh=ch;stPack=pk;stTab=exOf(ch)?'explain':'notes';stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));stRes=null;go('study');render();window.scrollTo(0,0)}catch(e){stCh='';go('study')}}
+async function startDaily5(btn){const studied=[];S.syl.forEach(p=>p.ch.forEach(c=>{if(S.prog[c.id]&&S.prog[c.id].s)studied.push({p:p.id,ch:c.id})}));if(!studied.length){toast('Tick a chapter as studied first, then Daily 5 can quiz you on it');return}if(btn){btn.disabled=true;btn.textContent='Picking questions...'}const pick=shuffle(studied).slice(0,5);const qs=[];for(const s of pick){try{const pk=await loadPack(s.p,s.ch);const q=shuffle(pk.mcq)[0];if(q)qs.push(Object.assign({id:'d-'+s.ch,p:s.p,ch:s.ch,seen:0},q,{pick:null}))}catch(e){}}if(!qs.length){toast('Could not load questions');render();return}mcq={p:'',ch:'',qs,saved:false,daily:true};prView='mcq';S.daily=ymd();save();go('practice')}
+// chat buttons: say:<text>, go:<route>, learn:<p>|<ch>, timer:<p>, daily5, prgo:<p>, llm, plan:<...>
+function doAct(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
+  if(k==='go')return go(v);
+  if(k==='learn'){const [p,ch]=v.split('|');return openLesson(p,ch)}
+  if(k==='timer'){if(!S.timer){S.timer={start:Date.now(),p:v||(S.syl[0]&&S.syl[0].id)||'p1',pomo:true};save();toast('25-minute focus round started');try{pet('yay')}catch(e){}}else toast('A focus timer is already running');return go('today')}
+  if(k==='daily5')return startDaily5();
+  if(k==='prgo'){prP=v;prCh='';prView='home';return go('practice')}
+  if(k==='llm'){llmLoad();toast('Downloading the AI in the background. Keep the app open.')}}
+function botSay(r){r=typeof r==='string'?{text:r}:r;chat.push(Object.assign({role:'assistant',content:r.text},r.acts&&r.acts.length?{acts:r.acts}:{},r.yes?{yes:r.yes}:{}));render()}
+async function chatAct(a,label){if(chatBusy)return;const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
+  if(k==='say')return sendChat(v);
+  if(k==='plan'){const u=/^full:/.test(v)?v.split(':')[1]+' hours a day':String(label||'').replace(/\s*\(current\)$/,'').trim()||'Okay';chat.forEach(m=>{delete m.acts;delete m.yes});chat.push({role:'user',content:u,show:u});botSay(planAct(v));return}
+  doAct(a)}
+async function yesReply(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
+  if(k==='say')return (await localReply(v,!!sample))||undefined;
+  if(k==='plan')return planAct(v);
+  setTimeout(()=>doAct(a),400);return {text:'On it!'}}
+
+
 /* ---------- Tutor ---------- */
 let chat=[],chatBusy=false;
 function aiChipWrap(){return '<span id="aiChipSlot">'+aiChip()+'</span>'}
-function aiChip(){if(sample)return '<span class="chip"><i style="background:var(--ok)"></i>Claude tutor</span>';if(llmState==='ready')return '<span class="chip"><i style="background:var(--ok)"></i>On-device AI · '+esc(llmDev)+'</span>';if(llmState==='loading')return '<span class="chip"><i style="background:var(--p3)"></i>Downloading AI '+llmPct+'%</span>';return '<span class="chip"><i></i>Notes search</span>'}
+function aiChip(){if(sample)return '<span class="chip"><i style="background:var(--ok)"></i>Claude tutor</span>';if(llmState==='ready')return '<span class="chip"><i style="background:var(--ok)"></i>On-device AI · '+esc(llmDev)+'</span>';if(llmState==='loading')return '<span class="chip"><i style="background:var(--p3)"></i>Downloading AI '+llmPct+'%</span>';return '<span class="chip"><i></i>Offline helper</span>'}
 function vTutor(){
   const open=S.doubts.filter(d=>!d.done);
-  const sugg=['What should I study today?','Law chapter 3 key points','Explain cost of capital','My weak spots','Difference between AS 2 and AS 10'];
-  return `<div class="aipage"><div class="head" style="margin-bottom:12px"><div><h1>Ask AI<span class="hi">${ic('spark')}</span></h1><p class="sub">Your study buddy for doubts, chapter key points, today's plan and weak spots.</p></div><div class="row">${aiChipWrap()}${chat.length?'<button class="btn sm" id="chatNew">New chat</button>':''}</div></div>
+  const sugg=['Make a plan for me','What should I study today?','Quiz me','How am I doing?','Law chapter 3 key points','Explain cost of capital'];
+  return `<div class="aipage"><div class="head" style="margin-bottom:12px"><div><h1>Ask AI<span class="hi">${ic('spark')}</span></h1><p class="sub">Your study buddy: say hi, ask a doubt, get chapter key points or ask for a plan.</p></div><div class="row">${aiChipWrap()}${chat.length?'<button class="btn sm" id="chatNew">New chat</button>':''}</div></div>
   ${sample||llmState==='ready'?'':`<section class="card" id="llmBox" style="margin-bottom:12px">${llmBoxHtml()}</section>`}
-  <section class="card aichat"><div class="msgs" id="msgs">${chat.length?chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.show||m.content)}</div>`).join(''):`<div class="ai-empty"><p><strong>Ask anything from your syllabus.</strong></p><div class="chips" style="flex-wrap:wrap">${sugg.map(s=>`<button class="chip" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}</div>
-   <form id="fChat" class="row" style="margin-top:12px;align-items:flex-end"><textarea name="q" rows="2" placeholder="Type your doubt" style="flex:1;min-height:52px" required></textarea><button class="btn pri" ${chatBusy?'disabled':''}>${chatBusy?'...':'Ask'}</button></form>
+  <section class="card aichat"><div class="msgs" id="msgs">${chat.length?chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.show||m.content)}${m.acts&&m.acts.length?`<div class="msg-acts">${m.acts.map(a=>`<button class="chip" data-cact="${esc(a.a)}">${esc(a.l)}</button>`).join('')}</div>`:''}</div>`).join(''):`<div class="ai-empty"><p><strong>Say hi, ask a doubt, or ask me to make your plan.</strong></p><div class="chips" style="flex-wrap:wrap">${sugg.map(s=>`<button class="chip" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}</div>
+   <form id="fChat" class="row" style="margin-top:12px;align-items:flex-end"><textarea name="q" rows="2" placeholder="Type a message" style="flex:1;min-height:52px" required></textarea><button class="btn pri" ${chatBusy?'disabled':''}>${chatBusy?'...':'Ask'}</button></form>
    <p class="note-ai">AI answers can be wrong, especially section numbers, rates and limits. Check the lesson in Study.</p></section>
   <details class="card" style="margin-top:12px"><summary><strong>Parked doubts</strong> <span class="sub">(${open.length})</span></summary>
    <form id="fDoubt" class="row" style="margin-top:10px"><input name="t" placeholder="e.g. Why is AS 22 deferred tax reversed here?" style="flex:1" required><button class="btn">Park it</button></form>
    ${open.length?`<div class="list" style="margin-top:6px">${open.map(d=>`<div class="it"><button class="ck" role="checkbox" aria-checked="false" aria-label="Resolved" data-dd="${d.id}"></button><div class="t"><span>${esc(d.t)}</span><small>${nice(d.date)}</small></div><button class="btn sm" data-da="${d.id}">Ask</button></div>`).join('')}</div>`:'<p class="empty">No open doubts.</p>'}</details></div>`;
 }
 async function sendChat(q){
-  if(!sample){if(chatBusy||!q.trim())return;chat.push({role:'user',content:q,show:q});chat.push({role:'assistant',content:'Looking through your notes...'});chatBusy=true;render();const me=chat[chat.length-1];
-    const live=(m,t)=>{m.content=t;const el=$('#msgs .msg:last-child');if(el){el.textContent=t;$('#msgs').scrollTop=1e9}};
-    try{const quick=await quickAnswer(q);if(quick!==null){me.content=quick}else{const hits=await coachSearch(q,2);
-        if(!hits.length){me.content='I did not find that in your notes. Try other words, or open the chapter in Study.'}
-        else{me.content='From your notes:\n\n'+hits.map(d=>'【'+(paper(d.p)?paper(d.p).short:'')+' · '+d.title+'】\n'+d.text.replace(/\*\*/g,'').replace(/^#+ /gm,'').slice(0,600)).join('\n\n');render();
-          if(LLM){const ai={role:'assistant',content:'Explaining simply...'};chat.push(ai);render();ai.content=await llmExplain(q,hits,t=>live(ai,'In simple words: '+t));ai.content='In simple words: '+ai.content}}}}
-    catch(e){me.content='Something went wrong: '+String(e&&e.message||e).slice(0,120)}chatBusy=false;render();return}
-  if(chatBusy||!q.trim())return;const hits=relevant(q);
-  let content=q;if(hits.length)content='Notes from my own study material that may help:\n'+hits.map(h=>'['+h.n+'] '+h.c).join('\n---\n')+'\n\nMy question: '+q;
-  if(!chat.length)content=PERSONA+(S.weak.some(w=>!w.done)?'\nAreas she has been weak in recently: '+S.weak.filter(w=>!w.done).slice(-8).map(w=>w.text).join('; ')+'.':'')+'\n\n'+content;
-  chat.push({role:'user',content,show:q});chat.push({role:'assistant',content:'Thinking...'});chatBusy=true;render();
-  const me=chat[chat.length-1];
-  try{const input=chat.slice(0,-1).slice(-13).map(m=>({role:m.role,content:m.content}));if(input[0].role!=='user')input.shift();
-    me.content=await ask(input,t=>{me.content=t;const el=$('#msgs .msg:last-child');if(el){el.textContent=t;$('#msgs').scrollTop=1e9}})}
-  catch(e){me.content=aiErr(e)}
-  chatBusy=false;render();
-}
+  q=String(q||'').trim();if(chatBusy||!q)return;
+  const last=[...chat].reverse().find(m=>m.role==='assistant'),yes=last&&last.yes,hadActs=!!(last&&last.acts&&last.acts.length);
+  chat.forEach(m=>{delete m.acts;delete m.yes});
+  chat.push({role:'user',content:q,show:q});
+  // "hi, make a plan" is handled as "make a plan"; a greeting on its own is small talk
+  const l=chatNorm(q),aiOn=!!sample,tail=greetTail(),gm=l.match(new RegExp('^(?:'+GREET+')(?: (?:'+tail+'))*[ .]+(.+)$')),rest=gm&&!new RegExp('^(?:'+tail+')(?: (?:'+tail+'))*$').test(gm[1])&&(gm[1].includes(' ')||/^(plan|quiz|help|progress|stats|joke|schedule|timetable|motivate|motivation)$/.test(gm[1]))?gm[1]:'';
+  try{
+    if(yes&&YES_RE.test(l)){const r=await yesReply(yes);if(r){botSay(r);return}}
+    if(hadActs&&NO_RE.test(l)){botSay({text:pickOne(['No problem!','Okay, no worries.'])+' Tell me what you\'d like to do instead.'});return}
+    const r=await localReply(rest||q,aiOn);
+    if(r){if(rest&&!aiOn&&!/^(Hi|Hey|Hello|Good)\b/.test(r.text))r.text=pickOne(['Hi! ','Hey! '])+r.text;botSay(r);return}
+  }catch(e){botSay({text:'Something went wrong: '+String(e&&e.message||e).slice(0,120)});return}
+  if(aiOn){const hits=relevant(q);let content=q;if(hits.length)content='Notes from my own study material that may help:\n'+hits.map(h=>'['+h.n+'] '+h.c).join('\n---\n')+'\n\nMy question: '+q;
+    chat[chat.length-1].content=content;chat.push({role:'assistant',content:'Thinking...'});chatBusy=true;render();const me=chat[chat.length-1];
+    try{const input=chat.slice(0,-1).slice(-13).map(m=>({role:m.role,content:m.content}));while(input.length&&input[0].role!=='user')input.shift();
+      const wk=S.weak.some(w=>!w.done)?'\nAreas she has been weak in recently: '+S.weak.filter(w=>!w.done).slice(-8).map(w=>w.text).join('; ')+'.':'';
+      input[0]={role:'user',content:PERSONA+wk+'\n\n'+input[0].content};
+      me.content=await ask(input,t=>{me.content=t;const el=$('#msgs .msg:last-child');if(el){el.textContent=t;$('#msgs').scrollTop=1e9}})}
+    catch(e){me.content=aiErr(e)}
+    chatBusy=false;render();return}
+  const qq=rest||q;chat.push({role:'assistant',content:'Looking through your notes...'});chatBusy=true;render();const me=chat[chat.length-1];
+  const live=(m,t)=>{m.content=t;const el=$('#msgs .msg:last-child');if(el){el.textContent=t;$('#msgs').scrollTop=1e9}};
+  try{const quick=await quickAnswer(qq);
+    if(quick){const r=typeof quick==='string'?{text:quick}:quick;me.content=r.text;if(r.acts)me.acts=r.acts}
+    else{const hits=await coachSearch(qq,2);
+      if(!hits.length){let out='';if(LLM){live(me,'...');out=await llmChat(qq,t=>live(me,t))}if(out)me.content=out;else{const fb=fallbackReply(qq);me.content=fb.text;me.acts=fb.acts}}
+      else{const top=hits[0];me.content='From your notes:\n\n'+hits.map(d=>'【'+(paper(d.p)?paper(d.p).short:'')+' · '+d.title+'】\n'+d.text.replace(/\*\*/g,'').replace(/^#+ /gm,'').slice(0,600)).join('\n\n');me.acts=[{l:'Open this lesson',a:'learn:'+top.p+'|'+top.ch}];render();
+        if(LLM){const ai={role:'assistant',content:'Explaining simply...'};chat.push(ai);render();ai.content=await llmExplain(qq,hits,t=>live(ai,'In simple words: '+t));ai.content='In simple words: '+ai.content}}}}
+  catch(e){me.content='Something went wrong: '+String(e&&e.message||e).slice(0,120)}
+  chatBusy=false;render()}
 function bindTutor(){
   bindLlmBox();
   const ms=$('#msgs');ms.scrollTop=1e9;
@@ -1380,6 +1596,7 @@ function bindTutor(){
   $$('[data-dd]').forEach(b=>b.onclick=()=>{S.doubts.find(d=>d.id===b.dataset.dd).done=true;save();render()});
   $$('[data-da]').forEach(b=>b.onclick=()=>{const d=S.doubts.find(d=>d.id===b.dataset.da);sendChat(d.t)});
   $$('[data-sugg]').forEach(b=>b.onclick=()=>sendChat(b.dataset.sugg));
+  $$('[data-cact]').forEach(b=>b.onclick=()=>chatAct(b.dataset.cact,b.textContent));
 }
 
 /* ---------- Tests ---------- */
