@@ -599,6 +599,23 @@ function toggleItem(id){const i=S.items.find(x=>x.id===id);if(!i)return;lastPop=
 function itemRow(i,extra){return `<div class="it ${i.done?'done':''}"><button class="ck" role="checkbox" aria-checked="${!!i.done}" aria-label="Mark done" data-tick="${i.id}">${i.done?tick:''}</button><div class="t"><span>${esc(itemTitle(i))}</span><small><span class="chip" style="--pc:${pcol(i.p)}"><i></i>${esc(KIND[i.kind]||'Study')}</span> ${extra||''}</small></div><button class="x" data-del-item="${i.id}" aria-label="Remove">&times;</button></div>`}
 function paperPct(p){let d=0;p.ch.forEach(c=>{if(S.prog[c.id]&&S.prog[c.id].s)d++});return p.ch.length?Math.round(d/p.ch.length*100):0}
 
+/* ---------- smart revision + focus next ---------- */
+const LADDER=[1,3,7,21];
+function recallDue(){const t=ymd(),out=[];S.recall=S.recall||{};
+  S.syl.forEach(p=>p.ch.forEach(c=>{const pr=S.prog[c.id];if(!pr)return;const dates=['s','r1','r2','r3'].map(k=>pr[k]).filter(Boolean).sort();if(!dates.length)return;
+    const base=dates[dates.length-1];const rc=S.recall[c.id];const step=rc&&rc.base===base?rc.step:0;if(step>=LADDER.length)return;
+    const due=addDays(step&&rc.last?rc.last:base,LADDER[step]-(step?LADDER[step-1]:0));if(due<=t)out.push({p:p.id,ch:c.id,n:c.n,due,late:daysBetween(due,t),step})}));
+  return out.sort((a,b)=>b.late-a.late)}
+function recallDone(ch){const pr=S.prog[ch]||{};const dates=['s','r1','r2','r3'].map(k=>pr[k]).filter(Boolean).sort();const base=dates[dates.length-1];S.recall=S.recall||{};const rc=S.recall[ch];const step=rc&&rc.base===base?rc.step:0;S.recall[ch]={base,step:step+1,last:ymd()}}
+function focusNext(){const t=ymd(),f=[];
+  const late=S.items.filter(i=>i.date<t&&!i.done).sort((a,b)=>a.date.localeCompare(b.date));if(late.length)f.push({icon:'⏰',text:'Clear '+late.length+' overdue task'+(late.length>1?'s':'')+', starting with '+itemTitle(late[0]),go:'today'});
+  const A=S.answers||[];const byCh={};A.slice(-600).forEach(a=>{if(!a.ch)return;const k=byCh[a.ch]=byCh[a.ch]||{n:0,ok:0,p:a.p};k.n++;if(a.ok)k.ok++});
+  Object.entries(byCh).filter(([,v])=>v.n>=3&&v.ok/v.n<.6).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).slice(0,2).forEach(([ch,v])=>f.push({icon:'🎯',text:'Fix '+chapName(ch)+' ('+Math.round(v.ok/v.n*100)+'% right): read the notes, then retake the quiz',study:v.p+'|'+ch}));
+  const touched={};S.sessions.forEach(s=>{if(s.p)touched[s.p]=s.date>(touched[s.p]||'')?s.date:touched[s.p]});A.forEach(a=>{if(a.p&&a.d>(touched[a.p]||''))touched[a.p]=a.d});S.items.forEach(i=>{if(i.done&&i.p&&i.doneOn&&i.doneOn>(touched[i.p]||''))touched[i.p]=i.doneOn});
+  const cold=S.syl.filter(p=>{const d=touched[p.id];return !d||daysBetween(d,t)>=5}).map(p=>p.short);if(cold.length&&(A.length||S.sessions.length))f.push({icon:'🧊',text:'You have not touched '+cold.slice(0,3).join(', ')+' in 5+ days: do one short quiz each',go:'practice'});
+  const due=recallDue();if(due.length)f.push({icon:'🔁',text:due.length+' chapter'+(due.length>1?'s are':' is')+' due for a quick recall',anchor:'recall'});
+  return f.slice(0,3)}
+
 /* ---------- Today ---------- */
 let tick1=null;
 function fmtDur(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')}
@@ -623,6 +640,8 @@ function vToday(){
    <section class="card"><h2>${late.length?'Behind by '+late.length+(late.length>1?' tasks':' task'):'On track'}</h2>
      ${late.length?`<p class="sub">Oldest is from ${nice(late[0].date)}. Move each one, or drop it. Nothing changes unless you choose.</p><div class="list">${late.slice(0,6).map(i=>`<div class="it"><div class="t"><span>${esc(itemTitle(i))}</span><small>${nice(i.date)}</small></div><button class="btn sm" data-move="${i.id}" data-to="${t}">Today</button><button class="btn sm" data-move="${i.id}" data-to="${addDays(t,1)}">Tomorrow</button><button class="x" data-del-item="${i.id}" aria-label="Drop">&times;</button></div>`).join('')}</div>${late.length>6?`<p class="sub">and ${late.length-6} more in Plan.</p>`:''}`:'<p class="sub">No overdue tasks. Anything you miss shows up here with a way to move it.</p>'}</section>
   </div>
+  ${(()=>{const fn=focusNext(),due=recallDue();if(!fn.length&&!due.length)return '';return `<div class="grid g2" style="margin-top:16px"><section class="card"><h2>Focus next 🎯</h2>${fn.length?`<div class="list">${fn.map(x=>`<div class="it"><span style="font-size:22px">${x.icon}</span><div class="t"><span>${esc(x.text)}</span></div>${x.study?`<button class="btn sm" data-stopen="${x.study}">Study</button>`:x.go&&x.go!=='today'?`<button class="btn sm" data-go="${x.go}">Go</button>`:''}</div>`).join('')}</div>`:'<p class="empty">Nothing urgent. Keep going with today\'s plan.</p>'}</section>
+   <section class="card" id="recall"><div class="row sp"><h2>Quick recall 🔁</h2><span class="sub">${due.length} due</span></div><p class="sub">Chapters come back 1, 3, 7 and 21 days after you study or revise them. Ten minutes each: open the flashcards or quiz, then tick.</p>${due.length?`<div class="list">${due.slice(0,6).map(d=>`<div class="it"><button class="ck" role="checkbox" aria-checked="false" aria-label="Recall done" data-recall="${d.ch}"></button><div class="t"><span>${esc(d.n)}</span><small><span class="chip" style="--pc:${pcol(d.p)}"><i></i>${esc(paper(d.p).short)}</span> ${d.late?d.late+' day'+(d.late>1?'s':'')+' late':'due today'} · round ${d.step+1} of 4</small></div><button class="btn sm" data-stopen="${d.p}|${d.ch}">Quiz</button></div>`).join('')}</div>${due.length>6?`<p class="sub">and ${due.length-6} more.</p>`:''}`:'<p class="empty">No recalls due today.</p>'}</section></div>`})()}
   <div class="grid g2" style="margin-top:16px">
    <section class="card"><div class="row sp"><h2>Planned for today</h2><button class="btn sm" data-go="plan">Edit plan</button></div>
      ${todays.length?`<div class="list">${todays.map(i=>itemRow(i)).join('')}</div>`:'<p class="empty">Nothing dated for today yet. Add tasks in Plan.</p>'}</section>
@@ -633,6 +652,8 @@ function vToday(){
 function bindToday(){
   clearInterval(tick1);if(S.timer)tick1=setInterval(()=>{const c=$('#clock');if(c&&S.timer)c.textContent=fmtDur(Date.now()-S.timer.start);else clearInterval(tick1)},1000);
     $$('[data-shelf]').forEach(b=>b.onclick=()=>{sylP=b.dataset.shelf;go('syllabus')});
+  $$('[data-recall]').forEach(b=>b.onclick=()=>{recallDone(b.dataset.recall);save();render();pet('yay')});
+  bindStats();
   const st=$('#tStart');if(st)st.onclick=()=>{S.timer={start:Date.now(),p:$('#tPaper').value};save();render()};
   const sp=$('#tStop');if(sp)sp.onclick=()=>{const min=Math.max(1,Math.round((Date.now()-S.timer.start)/60000));S.sessions.push({date:ymd(),min,p:S.timer.p});S.timer=null;save();toast('Logged '+min+' min');render();pet('water')};
   const cn=$('#tCancel');if(cn)cn.onclick=()=>{S.timer=null;save();render()};
