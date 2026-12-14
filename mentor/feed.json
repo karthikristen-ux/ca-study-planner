@@ -1,0 +1,405 @@
+{
+ "v": 1,
+ "from": "Kristen",
+ "updated": "2026-12-15T00:30:00+05:30",
+ "goals": [
+  {
+   "title": "This week: Ch 1 of Accounts, Law and Tax with their book-back questions, and a start on Costing, Audit and FM",
+   "by": "2026-12-20"
+  },
+  {
+   "title": "By 31 December: Accounts Ch 1 to 3, Law Part I Ch 1 to 3, Income-tax Ch 1 to 3, Costing Ch 1 and 2, Audit Ch 1 and 2, FM Ch 1 and 2",
+   "by": "2026-12-31"
+  },
+  {
+   "title": "Book-back questions: never skip them. Tick each chapter in Papers, Book-back questions",
+   "by": ""
+  }
+ ],
+ "days": {
+  "2026-12-15": {
+   "msg": "Good morning! Day 1 of 140.\n\nToday you start three papers: Accounts Ch 1 (what Accounting Standards are and how they are made), Law Ch 1 (what a company is and its types) and Tax Ch 1 (basic concepts under the new Income-tax Act, 2025).\n\nGo topic by topic: read it, close the notes, say or write three lines from memory, then tick it. Take the breaks, they are part of the plan. At 3:45 write the three written answers on paper, and at 4:45 take today's test.\n\nIf you have already done any of these topics, tick them and tell me in your remarks tonight. I will move you ahead tomorrow.",
+   "start": "06:30",
+   "ts": 1797300000000,
+   "slots": [
+    {
+     "s": "06:30",
+     "e": "07:00",
+     "k": "warm",
+     "title": "Warm up: look through today's timetable and open Accounts Ch 1",
+     "note": "Glass of water first."
+    },
+    {
+     "s": "07:00",
+     "e": "09:30",
+     "k": "study",
+     "p": "p1",
+     "tids": [
+      "p1c1~what-an-accounting-standard-is",
+      "p1c1~objectives",
+      "p1c1~benefits",
+      "p1c1~limitations",
+      "p1c1~standard-setting-bodies-in-india",
+      "p1c1~standard-setting-process-icai"
+     ],
+     "note": "Learn the four aspects of an AS: recognition, measurement, presentation, disclosure. Write the 9 steps of the standard-setting process from memory at the end."
+    },
+    {
+     "s": "09:30",
+     "e": "10:00",
+     "k": "brk",
+     "title": "Breakfast break"
+    },
+    {
+     "s": "10:00",
+     "e": "12:00",
+     "k": "study",
+     "p": "p2",
+     "tids": [
+      "p2c1~nature-of-a-company",
+      "p2c1~lifting-the-corporate-veil",
+      "p2c1~classes-by-liability",
+      "p2c1~classes-by-members-and-capital"
+     ],
+     "note": "Make a table: type of company, section number, minimum and maximum members. Learn the case names for lifting the veil."
+    },
+    {
+     "s": "12:00",
+     "e": "13:00",
+     "k": "brk",
+     "title": "Lunch"
+    },
+    {
+     "s": "13:00",
+     "e": "15:30",
+     "k": "study",
+     "p": "p3",
+     "tids": [
+      "p3c1~framework-of-income-tax-law",
+      "p3c1~charge-of-tax-section-4",
+      "p3c1~tax-year-section-3",
+      "p3c1~person-section-2-77",
+      "p3c1~assessee-section-2-11",
+      "p3c1~income-section-2-49",
+      "p3c1~agricultural-income-section-2-5"
+     ],
+     "note": "This is the new Income-tax Act, 2025, so learn the new section numbers: 2(77) person, 2(11) assessee, 2(49) income, 2(5) agricultural income, 3 tax year, 4 charge of tax."
+    },
+    {
+     "s": "15:30",
+     "e": "15:45",
+     "k": "brk",
+     "title": "Tea break"
+    },
+    {
+     "s": "15:45",
+     "e": "16:45",
+     "k": "prac",
+     "title": "Written answers: the three questions under Written questions",
+     "note": "Write on paper as in the exam, then open the model answer and mark yourself."
+    },
+    {
+     "s": "16:45",
+     "e": "17:30",
+     "k": "test",
+     "title": "Today's test: 22 MCQs on today's topics",
+     "note": "Press Start today's test. Read the explanation for every wrong answer."
+    },
+    {
+     "s": "17:30",
+     "e": "18:00",
+     "k": "wrap",
+     "title": "Revise the day and send remarks to Kristen",
+     "note": "Which topic was hardest? Anything you want to change tomorrow?"
+    }
+   ],
+   "mcq": [
+    {
+     "p": "p1",
+     "q": "An Accounting Standard covers four aspects of a transaction or event. Which of these is NOT one of them?",
+     "options": [
+      "Recognition",
+      "Measurement",
+      "Taxation",
+      "Disclosure"
+     ],
+     "answer": 2,
+     "why": "The four aspects are recognition, measurement, presentation and disclosure. Tax is not one of them."
+    },
+    {
+     "p": "p1",
+     "q": "Under AS 2, which cost formula for inventories is NOT allowed?",
+     "options": [
+      "FIFO",
+      "Weighted average",
+      "LIFO",
+      "Specific identification, for items that are not interchangeable"
+     ],
+     "answer": 2,
+     "why": "AS 2 removes LIFO as an option. This is a standard example of how AS reduce alternatives."
+    },
+    {
+     "p": "p1",
+     "q": "A statute requires an accounting treatment that differs from an Accounting Standard. Which one prevails?",
+     "options": [
+      "The Accounting Standard",
+      "The statute",
+      "Whichever shows higher profit",
+      "The auditor decides"
+     ],
+     "answer": 1,
+     "why": "A standard cannot override the law. This is one of the limitations of Accounting Standards."
+    },
+    {
+     "p": "p1",
+     "q": "Under section 133 of the Companies Act, 2013, who prescribes the accounting standards for companies?",
+     "options": [
+      "The Council of the ICAI",
+      "The NFRA, on its own",
+      "The Central Government, as recommended by the ICAI after consulting the NFRA",
+      "SEBI"
+     ],
+     "answer": 2,
+     "why": "The Central Government prescribes the standards recommended by the ICAI, after consulting the National Financial Reporting Authority."
+    },
+    {
+     "p": "p1",
+     "q": "In which year did the ICAI set up its Accounting Standards Board?",
+     "options": [
+      "1949",
+      "1977",
+      "2013",
+      "2021"
+     ],
+     "answer": 1,
+     "why": "The ASB was set up in 1977 to formulate Accounting Standards."
+    },
+    {
+     "p": "p1",
+     "q": "In the ICAI standard-setting process, which document is issued for public comment?",
+     "options": [
+      "The preliminary draft",
+      "The Exposure Draft",
+      "The final standard",
+      "The study group report"
+     ],
+     "answer": 1,
+     "why": "The ASB finalises an Exposure Draft and issues it for public comment before the Council issues the standard."
+    },
+    {
+     "p": "p1",
+     "q": "How many standards do the Companies (Accounting Standards) Rules, 2021 notify?",
+     "options": [
+      "29",
+      "27",
+      "32",
+      "25"
+     ],
+     "answer": 1,
+     "why": "They notify 27 standards, numbered AS 1 to AS 29. AS 6 and AS 8 were withdrawn and merged into AS 10 and AS 26."
+    },
+    {
+     "p": "p2",
+     "q": "A company carries on even after all its first members have died. Which feature is this?",
+     "options": [
+      "Limited liability",
+      "Perpetual succession",
+      "Transferable shares",
+      "Common seal"
+     ],
+     "answer": 1,
+     "why": "Perpetual succession: the company continues despite changes in its membership."
+    },
+    {
+     "p": "p2",
+     "q": "Why was the corporate veil lifted in Gilford Motor Co v Horne?",
+     "options": [
+      "Enemy character",
+      "The company was a sham formed to break a non-compete promise",
+      "Tax evasion",
+      "A misstatement in the prospectus"
+     ],
+     "answer": 1,
+     "why": "Horne formed a company to get around his non-compete covenant. The court treated it as a sham."
+    },
+    {
+     "p": "p2",
+     "q": "Under section 3A, members fall below the minimum and the business carries on. After how long does every member who knows of it become severally liable for debts contracted after that period?",
+     "options": [
+      "3 months",
+      "6 months",
+      "1 year",
+      "30 days"
+     ],
+     "answer": 1,
+     "why": "Section 3A: more than six months. Liability is for debts contracted after those six months."
+    },
+    {
+     "p": "p2",
+     "q": "What is the maximum number of members of a private company, leaving out employee members and ex-employees who joined while employed?",
+     "options": [
+      "50",
+      "100",
+      "200",
+      "There is no limit"
+     ],
+     "answer": 2,
+     "why": "Section 2(68) limits a private company to 200 members. Joint holders count as one."
+    },
+    {
+     "p": "p2",
+     "q": "A private company is a subsidiary of a public company. What is it treated as?",
+     "options": [
+      "Still a private company",
+      "A public company",
+      "A small company",
+      "A One Person Company"
+     ],
+     "answer": 1,
+     "why": "A private company that is a subsidiary of a public company is deemed to be a public company."
+    },
+    {
+     "p": "p2",
+     "q": "Who can be the member of a One Person Company?",
+     "options": [
+      "A company",
+      "A minor",
+      "A natural person who is an Indian citizen and resident in India",
+      "A foreign citizen living in India"
+     ],
+     "answer": 2,
+     "why": "The member of an OPC must be a natural person, an Indian citizen and resident in India. A minor cannot be a member or a nominee."
+    },
+    {
+     "p": "p2",
+     "q": "When is the liability of the members of an unlimited company enforced?",
+     "options": [
+      "At any time, by creditors directly",
+      "Only on winding up, through the liquidator",
+      "Never",
+      "Only up to the share capital"
+     ],
+     "answer": 1,
+     "why": "The liability has no limit, but it is enforced only on winding up, through the liquidator."
+    },
+    {
+     "p": "p3",
+     "q": "What is a \"tax year\" under the Income-tax Act, 2025?",
+     "options": [
+      "The calendar year",
+      "The 12-month financial year starting on 1st April",
+      "The assessment year",
+      "Any 12 months the assessee chooses"
+     ],
+     "answer": 1,
+     "why": "Section 3: the tax year is the financial year from 1st April. Tax year 2026-27 runs from 1.4.2026 to 31.3.2027."
+    },
+    {
+     "p": "p3",
+     "q": "A new business is set up on 1st November 2026. What is its first tax year?",
+     "options": [
+      "1.4.2026 to 31.3.2027",
+      "1.11.2026 to 31.3.2027",
+      "1.11.2026 to 31.10.2027",
+      "1.4.2027 to 31.3.2028"
+     ],
+     "answer": 1,
+     "why": "For a new business, the first tax year starts on the day it is set up and ends on the following 31st March."
+    },
+    {
+     "p": "p3",
+     "q": "Which of these is NOT a separate \"person\" under section 2(77)?",
+     "options": [
+      "A minor",
+      "A deity",
+      "A partnership firm",
+      "A sole proprietorship business"
+     ],
+     "answer": 3,
+     "why": "A sole proprietorship is not a person of its own. The individual who owns it is the person."
+    },
+    {
+     "p": "p3",
+     "q": "\"Every assessee is a person.\" Which statement goes with it?",
+     "options": [
+      "Every person is an assessee",
+      "Not every person is an assessee",
+      "An assessee need not be a person",
+      "Only companies are assessees"
+     ],
+     "answer": 1,
+     "why": "An assessee is a person by whom tax or another sum is payable. A person with nothing payable and no proceedings is not an assessee."
+    },
+    {
+     "p": "p3",
+     "q": "An employer fails to deduct tax at source. What is the employer for that sum?",
+     "options": [
+      "A deemed assessee",
+      "An assessee-in-default",
+      "Not an assessee",
+      "An HUF"
+     ],
+     "answer": 1,
+     "why": "A person who fails to deduct or pay tax at source is an assessee-in-default."
+    },
+    {
+     "p": "p3",
+     "q": "Income earned from an illegal activity is:",
+     "options": [
+      "Exempt",
+      "Taxable",
+      "Taxable only above Rs 1 lakh",
+      "Taxable only if received in cash"
+     ],
+     "answer": 1,
+     "why": "Income is taxed whether it is legal or illegal, and whether it is received in cash or in kind."
+    },
+    {
+     "p": "p3",
+     "q": "A tenant farms land in India and sells the crop. What is this income?",
+     "options": [
+      "Business income",
+      "Agricultural income, which is exempt",
+      "Income from other sources",
+      "Taxable, because he does not own the land"
+     ],
+     "answer": 1,
+     "why": "Owning the land is not needed. Rent, revenue or income from agriculture on land in India is agricultural income."
+    },
+    {
+     "p": "p3",
+     "q": "A company earns only agricultural income and pays a dividend. For the shareholder the dividend is:",
+     "options": [
+      "Agricultural income",
+      "Not agricultural income",
+      "Half agricultural income",
+      "Always exempt"
+     ],
+     "answer": 1,
+     "why": "The dividend is not agricultural income in the shareholder's hands."
+    }
+   ],
+   "wr": [
+    {
+     "p": "p1",
+     "marks": 4,
+     "q": "What is an Accounting Standard? State its objectives and any two limitations.",
+     "a": "An Accounting Standard is a written policy document issued by an expert accounting body (or by the Government or a regulator) covering the recognition, measurement, presentation and disclosure of transactions and events in financial statements.\n\nObjectives:\n- remove or reduce the variety of accounting treatments, as far as practical;\n- make financial statements comparable, reliable and credible;\n- require disclosures beyond what the law asks for.\n\nLimitations (any two):\n- choosing between alternative methods is still hard, as a standard often allows more than one;\n- standards are rigid and slow to change, so they cannot fit every situation;\n- a standard cannot override the law: where a statute requires a different treatment, the statute prevails."
+    },
+    {
+     "p": "p2",
+     "marks": 5,
+     "q": "Explain \"lifting the corporate veil\". Give two judicial grounds and two statutory grounds on which the veil is lifted.",
+     "a": "A company is a legal person separate from its members (Salomon v Salomon). Lifting the veil means the court or the law looks behind the company to the people who control it, when the company form is misused.\n\nJudicial grounds (any two): fraud or improper conduct; a sham company formed to evade an obligation (Gilford Motor Co v Horne, formed to break a non-compete); enemy character (Daimler Co v Continental Tyre); tax evasion; the company acting as an agent; public policy.\n\nStatutory grounds (any two): sections 34 and 35, misstatement in a prospectus; section 339, fraudulent conduct of business; section 7(7), fraud at incorporation; section 3A, members below the minimum for more than six months, so every member who knows is severally liable for debts contracted after the six months."
+    },
+    {
+     "p": "p3",
+     "marks": 4,
+     "q": "Explain the term \"tax year\" under the Income-tax Act, 2025. Income of a tax year is normally assessed after the year ends. Name any three cases where it is assessed in the same tax year.",
+     "a": "Under section 3, the tax year is the 12-month financial year starting on 1st April; tax year 2026-27 runs from 1.4.2026 to 31.3.2027. For a new business, profession or source of income, the first tax year starts on the date it is set up or comes into existence and ends on the following 31st March.\n\nIncome is normally assessed after the tax year ends. It is assessed in the same tax year, to protect revenue, in these cases (any three):\n1. shipping business of a non-resident (section 316);\n2. persons leaving India (section 317);\n3. an AOP, BOI or artificial juridical person formed for a particular event or purpose (section 318);\n4. persons likely to transfer property to avoid tax (section 319);\n5. discontinued business (section 320)."
+    }
+   ],
+   "files": []
+  }
+ }
+}

@@ -11,6 +11,11 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  // Plans from Kristen: always ask the network first, so a new plan shows at once; the cache is only for offline.
+  if (url.pathname.startsWith('/mentor/')) {
+    e.respondWith(fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; }).catch(() => caches.match(req)));
+    return;
+  }
   const isPage = req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html');
   if (isPage) {
     e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; }).catch(() => caches.match(req).then((r) => r || caches.match('./'))));

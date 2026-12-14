@@ -698,6 +698,27 @@ section.myplan{margin-top:16px;margin-bottom:16px}
 .fc.flip{background:color-mix(in oklab,var(--lime) 30%,var(--card))}
 .fc.flip .f{display:none}
 .fc.flip .b{display:block}
+.kday .kmsg{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.55}
+.kps{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.kp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.kp .sub{margin:0}
+.ktt{list-style:none;margin:8px 0 0;padding:0}
+.kslot{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.kslot .kt{flex:0 0 60px;font-weight:700;font-size:14px;line-height:1.25}.kslot .kt small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.kslot .kb{flex:1;min-width:0;border-left:3px solid var(--pc);padding-left:10px}
+.kslot.brk .kb{border-left-style:dotted}.kslot.brk .kh{font-weight:400;color:var(--mute)}
+.kslot.now .kb{background:color-mix(in oklab,var(--pc) 14%,transparent);border-radius:0 10px 10px 0;padding:6px 10px}
+.kslot.done>.kb>.row .kh{text-decoration:line-through;opacity:.7}
+.kk{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.kh{font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.kits{margin-top:6px;display:grid;gap:2px}
+.kit{display:flex;gap:8px;align-items:center;padding:4px 0}.kit .t{flex:1;min-width:0;display:flex;flex-direction:column}.kit .t span{overflow-wrap:anywhere}.kit .t small{color:var(--mute);font-size:12px}.kit .cell{width:28px;height:28px;flex:0 0 28px}.kit.on .t span{text-decoration:line-through;opacity:.7}
+.kslot .cell{flex:0 0 auto}
+.krem{margin-top:14px}.krem summary{cursor:pointer;font-weight:600}
+.kshow{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:90;padding:16px}.kshow[hidden]{display:none}.kshow .card{width:min(560px,100%)}
+.phbar{display:flex;gap:6px;margin:12px 0}.ph{background:var(--soft);border-radius:10px;padding:8px 10px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12px}.ph b{font-size:15px}.ph span{font-weight:600;line-height:1.25}.ph small{color:var(--mute)}.ph.cur{outline:2px solid var(--ink);outline-offset:-2px}
+.mgoals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}.mg{background:var(--soft);border-radius:12px;padding:10px 12px}.mg h3{margin:0 0 4px;font-size:15px}.mg.cur{outline:2px solid var(--ink);outline-offset:-2px}
+.mslot{border-left:4px solid var(--pc);background:var(--soft);border-radius:10px;padding:10px;margin-top:10px}.mslot select,.mslot input[type=time]{width:auto}.mslot .chip .x{width:20px;height:20px;font-size:14px}
+.mpk{border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:640px){.phbar{flex-direction:column}.ph{flex:none!important}.kslot .kt{flex-basis:50px;font-size:13px}#kpick{width:100%}}
 </style>
 </head>
 <body>
@@ -775,7 +796,7 @@ function planRound(i){const f=findCh(i.ch),us=f&&!f.u&&f.c.units&&f.c.units.leng
   setRound(i.ch,i.kind,null)}
 
 /* ---------- state ---------- */
-const DEF=()=>({v:1,ts:0,settings:{name:'',exam:'',theme:'auto',pet:true,tease:true,sound:true,petName:'Mochi',petKind:'cat',skin:'pop',hours:8,targets:{p1:60,p2:50,p3:55,p4:60,p5:50,p6:55}},blocks:[],items:[],syl:seedSyl(),prog:{},notes:[],tests:[],cards:[],sessions:[],doubts:[],timer:null,water:null,onboarded:false,answers:[],attempts:[],weak:[],reports:[],my:{},tprog:{},tauto:{},tmem:{},twr:{},csub:{}});
+const DEF=()=>({v:1,ts:0,settings:{name:'',exam:'',theme:'auto',pet:true,tease:true,sound:true,petName:'Mochi',petKind:'cat',skin:'pop',hours:8,targets:{p1:60,p2:50,p3:55,p4:60,p5:50,p6:55}},blocks:[],items:[],syl:seedSyl(),prog:{},notes:[],tests:[],cards:[],sessions:[],doubts:[],timer:null,water:null,onboarded:false,answers:[],attempts:[],weak:[],reports:[],my:{},tprog:{},tauto:{},tmem:{},twr:{},csub:{},dp:null,dpSet:null,pchoice:{},kedit:{},kdone:{},outbox:[],tedit:{},bb:{},pap:{}});
 const LS='caplanner.v1';
 /* Ready-made starter cards: core, stable points only. No rates, limits or section numbers that change by attempt. */
 const STARTER=[
@@ -885,7 +906,7 @@ function aiErr(e){return e&&e.code==='rate_limited'?'Too many requests just now.
 
 /* ---------- study material: kept in this browser ---------- */
 let idb=null;
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('caplanner-files',3);r.onupgradeneeded=()=>{const d=r.result;['m','q','a'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})})};r.onsuccess=()=>{idb=r.result;idb.onversionchange=()=>{try{idb.close()}catch(e){}idb=null};res(idb)};r.onerror=()=>res(null);r.onblocked=()=>{try{toast('Close other open tabs of this app, then reload')}catch(e){}}}catch(e){res(null)}});
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('caplanner-files',4);r.onupgradeneeded=()=>{const d=r.result;['m','q','a','f'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})})};r.onsuccess=()=>{idb=r.result;idb.onversionchange=()=>{try{idb.close()}catch(e){}idb=null};res(idb)};r.onerror=()=>res(null);r.onblocked=()=>{try{toast('Close other open tabs of this app, then reload')}catch(e){}}}catch(e){res(null)}});
 const tx=(mode,fn)=>new Promise((res,rej)=>{if(!idb)return res(null);const t=idb.transaction('m',mode);const q=fn(t.objectStore('m'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)});
 const txs=(st,mode,fn)=>new Promise((res,rej)=>{if(!idb)return res(null);const t=idb.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)});
 let MATS=[],BANK=[];
@@ -909,12 +930,12 @@ function relevant(q,limit=4){
 }
 
 /* ---------- routing ---------- */
-const NAV=[['today','Today'],['plan','Plan'],['syllabus','Syllabus'],['board','Dartboard'],['study','Study'],['practice','Practice'],['library','Library'],['tutor','Ask AI'],['exam','Exams'],['stats','Analytics'],['tests','Tests'],['cards','Cards'],['prefs','Settings']];
+const NAV=[['today','Today'],['plan','Plan'],['syllabus','Syllabus'],['board','Dartboard'],['study','Study'],['practice','Practice'],['papers','Papers'],['library','Library'],['tutor','Ask AI'],['exam','Exams'],['stats','Analytics'],['tests','Tests'],['cards','Cards'],['prefs','Settings'],['mentor','Mentor']];
 const ICN={today:'today',plan:'plan',syllabus:'syl',board:'board',study:'study',practice:'practice',library:'lib',tutor:'tutor',exam:'target',stats:'stats',tests:'tests',cards:'cards',prefs:'prefs'};
 const route=()=>{const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'today'};
 function go(r){if(location.hash.slice(1)===r)render();else location.hash=r}
 function drawNav(){
-  const r=route();
+  const r=route(),NAV=NAVX();
   $('#rail').innerHTML='<div class="brand">Study Planner<small>CA Intermediate, May 2027</small></div>'+NAV.map(([k,l])=>`<button class="nv" data-go="${k}" ${k===r?'aria-current="page"':''}>${ic(ICN[k])}<span>${l}</span></button>`).join('')+'<div id="sync">Saved on this device</div>';
   const main=NAV.slice(0,4);const inMore=!main.some(m=>m[0]===r);
   $('#tabs').innerHTML=main.map(([k,l])=>`<button class="nv" data-go="${k}" ${k===r?'aria-current="page"':''}>${ic(ICN[k])}<span>${l==='Dartboard'?'Board':l}</span></button>`).join('')+`<button class="nv" id="moreBtn" ${inMore?'aria-current="page"':''}>${ic('more')}<span>More</span></button>`;
@@ -976,6 +997,7 @@ function vToday(){
    <div class="hero-stats"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${doneT} of ${allT} tasks done today"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="${(326.7*(1-frac)).toFixed(1)}"/><text x="60" y="58" text-anchor="middle" font-size="24" font-family="DM Sans,sans-serif" font-weight="700" fill="currentColor">${doneT}/${allT}</text><text x="60" y="76" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">today</text></svg>
    <div class="countdown">${left===null?'<button class="btn sm" data-go="prefs">Set your exam date</button>':`<div class="big">${Math.max(left,0)}</div><div class="sub">days to May 2027</div>`}${nextTest?`<p class="sub" style="margin-top:8px">Next test: ${esc(itemTitle(nextTest))}, ${nice(nextTest.date)}</p>`:''}</div></div></div>
    <div class="paper-dials">${S.syl.map(p=>{const pc=paperPct(p);const rv=p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].r1).length;const rp=p.ch.length?Math.round(rv/p.ch.length*100):0;return `<button class="dial" data-shelf="${p.id}" style="--pc:${pcol(p.id)}" aria-label="${esc(p.short)}: ${pc}% studied, ${rp}% revised once. Open in Syllabus"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="d-tr"/><circle cx="32" cy="32" r="27" class="d-s" stroke-dasharray="169.6" stroke-dashoffset="${(169.6*(1-pc/100)).toFixed(1)}"/><circle cx="32" cy="32" r="19" class="d-tr2"/><circle cx="32" cy="32" r="19" class="d-r" stroke-dasharray="119.4" stroke-dashoffset="${(119.4*(1-rp/100)).toFixed(1)}"/><text x="32" y="36" text-anchor="middle" font-size="12" font-weight="700" font-family="DM Sans,sans-serif">${pc}%</text></svg><span>${esc(p.short)}</span></button>`}).join('')}<p class="dial-key"><i class="k1"></i>studied <i class="k2"></i>revised once</p></div></section>
+  ${kdayCard(t)}
   ${myCard(t)}
   ${dailyPlanCard(t)}
   <div class="grid g2">
@@ -1015,7 +1037,7 @@ function dailyPlanCard(t){
   return `<section class="card dplan" id="dplan"><div class="row sp" style="align-items:flex-start"><div><h2>${isT?(myHas(t)?'Default plan':"Today's plan"):'Plan for '+esc(nice(d))}<span class="hi">${ic('today')}</span></h2><p class="sub" style="margin:2px 0 0">${esc(nice(d))}${its.length?' · '+done+' of '+its.length+' done':''}${per?' · '+hrs+' h of study':''}</p></div><div class="row" style="gap:6px;justify-content:flex-end">${d<=addDays(t,1)&&!myHas(d)?`<button class="btn sm" data-mymake="${d}">Make my own plan</button>`:''}<button class="btn sm" data-go="plan">Full plan</button></div></div>${body}<div class="dp-week">${week}</div></section>`}
 function weekAheadCard(t){const days=[];for(let k=1;k<=6;k++){const x=addDays(t,k),xi=S.items.filter(i=>i.date===x);if(xi.length)days.push([x,xi])}
   return `<section class="card"><div class="row sp"><h2>Coming up</h2><button class="btn sm" data-go="plan">Edit plan</button></div>${days.length?`<div class="list">${days.map(([x,xi])=>`<div class="it"><div class="t"><span>${esc(nice(x))}</span><small>${xi.map(i=>{const pp=planParts(i),pa=paper(i.p);return esc([pa?pa.short:'',pp.tag].filter(Boolean).join(' ')+(pp.tag?': ':'')+pp.title)}).join(' · ')}</small></div></div>`).join('')}</div>`:'<p class="empty">Nothing planned for the next six days.</p>'}</section>`}
-function bindToday(){bindMy();
+function bindToday(){bindMy();bindKday();
   $$('[data-learn]').forEach(b=>b.onclick=()=>{const [p,ch]=b.dataset.learn.split('|');openLesson(p,ch)});
   $$('[data-prgo]').forEach(b=>b.onclick=()=>{prP=b.dataset.prgo;prCh='';prView='home';go('practice')});
   $$('[data-tgo]').forEach(b=>b.onclick=()=>{S.timer={start:Date.now(),p:b.dataset.tgo};save();render();toast('Focus timer started')});
@@ -1037,9 +1059,10 @@ function bindToday(){bindMy();
 let planTab='dates',monthOff=0,pA={date:ymd(),p:'',ch:'',kind:'s',title:''};
 function vPlan(){
   const t=ymd();
-  const tabs=`<div class="chips" role="tablist">${[['mine','Make my own plan'],['dates','Date-wise plan'],['week','Weekly timetable'],['month','Month']].map(([k,l])=>`<button class="chip" aria-pressed="${planTab===k}" data-ptab="${k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="chips" role="tablist">${[['mine','Make my own plan'],['long','Full plan'],['dates','Date-wise plan'],['week','Weekly timetable'],['month','Month']].map(([k,l])=>`<button class="chip" aria-pressed="${planTab===k}" data-ptab="${k}">${l}</button>`).join('')}</div>`;
   let body='';
-  if(planTab==='mine'){body=vMine()}
+  if(planTab==='mine'){body=vMine()+kAskCard()}
+  else if(planTab==='long'){body=vLong()}
   else if(planTab==='week'){
     body=`<section class="card"><h2>Add a block</h2><form id="fBlock" class="row" style="margin-top:10px;align-items:flex-end">
       <div style="flex:1 1 100%"><p class="lbl" style="margin-top:6px">Day</p><div class="pills" data-hid>${[1,2,3,4,5,6,0].map(d=>`<button type="button" aria-pressed="${d===new Date().getDay()}" data-v="${d}">${DAYS[d]}</button>`).join('')}<input type="hidden" name="d" value="${new Date().getDay()}"></div></div>
@@ -1090,7 +1113,7 @@ function bindPlan(){
   $$('[data-pk]').forEach(b=>b.onclick=()=>{pA.kind=b.dataset.pk;press($$('[data-pk]'),b)});
   const pt=$('#pTitle');if(pt)pt.oninput=()=>{pA.title=pt.value};
   const pa=$('#pAdd');if(pa)pa.onclick=()=>{if(!pA.p&&!pA.title.trim())return toast('Pick a paper or write a note first');S.items.push({id:uid(),date:pA.date,p:pA.p,ch:pA.ch,kind:pA.kind,title:pA.title.trim(),done:false});pA.title='';pA.ch='';save();toast('Added for '+nice(pA.date));keep()};
-  $$('[data-ptab]').forEach(b=>b.onclick=()=>{planTab=b.dataset.ptab;render()});if(planTab==='mine')bindMy();
+  $$('[data-ptab]').forEach(b=>b.onclick=()=>{planTab=b.dataset.ptab;render()});if(planTab==='mine'){bindMy();bindKAsk()}if(planTab==='long')bindLong();
   $$('[data-moff]').forEach(b=>b.onclick=()=>{monthOff+=+b.dataset.moff;render()});
   const fb=$('#fBlock');if(fb)fb.onsubmit=e=>{e.preventDefault();const f=new FormData(fb);if(f.get('e')<=f.get('s'))return toast('End time must be after the start');const days=$('#allDays').checked?[1,2,3,4,5,6]:[+f.get('d')];days.forEach(d=>S.blocks.push({id:uid(),d,s:f.get('s'),e:f.get('e'),p:f.get('p'),label:f.get('label').trim()}));save();render()};
   const ip=$('#iPaper');if(ip)ip.onchange=()=>{$('#iChap').innerHTML=chapOpts(ip.value)};
@@ -1107,7 +1130,7 @@ function vSyllabus(){
   const p=paper(sylP)||S.syl[0];sylP=p.id;
   const total=p.ch.length;const counts=ROUNDS.map(([k])=>p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id][k]).length);
   const allOpen=p.ch.length>0&&p.ch.every(c=>sylOpen.has(c.id));
-  return `<div class="head"><div><h1>Syllabus</h1><p class="sub">Every chapter, crossed off once per round. Tap a square when a round is done. Open Subsections under a chapter to tick each topic, or add your own.</p></div><button class="btn sm" id="sylEd">${sylEdit?'Done editing':'Edit chapters'}</button></div>
+  return `<div class="head"><div><h1>Syllabus</h1><p class="sub">Every chapter, crossed off once per round. Tap a square when a round is done. Open Subsections under a chapter to tick each topic, or add your own. Edit chapters lets you rename or hide them, and the changes go to Kristen with your next message.</p></div><button class="btn sm" id="sylEd">${sylEdit?'Done editing':'Edit chapters'}</button></div>
   <div class="chips">${S.syl.map(x=>`<button class="chip" style="--pc:${pcol(x.id)}" aria-pressed="${x.id===p.id}" data-sylp="${x.id}"><i></i>${esc(x.short)} <span class="num">${paperPct(x)}%</span></button>`).join('')}</div>
   <section class="card" style="margin-top:16px;--pc:${pcol(p.id)}"><div class="row sp"><h2>${esc(p.name)}</h2><span class="sub">Group ${p.g===1?'I':'II'}</span></div>
    <div class="row sp sycnt"><div class="row" style="gap:16px">${ROUNDS.map(([k,l],i)=>`<span class="sub">${l} <span class="num">${counts[i]}/${total}</span></span>`).join('')}</div><button type="button" class="btn sm ghost" id="sylAll">${allOpen?'Hide all subsections':'Show all subsections'}</button></div>
@@ -1126,6 +1149,7 @@ function sylRow(c,m){const us=c.units||[],cols=ROUNDS.length+1+(sylEdit?1:0),op=
   if(op&&us.length){const ids=us.map(u=>u.id);h+=all.filter(t=>!ids.includes(t.unit)).map(t=>sylTp(t,0)).join('')}
   us.forEach(u=>{const a=String(u.n).match(/^AS\s*(\d+)\s*:\s*(.+)$/);h+=`<tr class="asu"><td class="cn">${sylEdit?`<input value="${esc(u.n)}" data-ren="${u.id}" aria-label="Standard name" style="width:100%">`:`<span class="chn as">${a?'AS '+a[1]:'AS'}</span>${esc(a?a[2]:u.n)}`}</td>${sylCells(u.id,u.n)}${sylEdit?`<td><button class="x" data-delch="${u.id}" aria-label="Remove standard">&times;</button></td>`:''}</tr>`;
     if(op)h+=sylUnitTps(all,u.id).map(t=>sylTp(t,1)).join('')+(st==='load'?'':sylAddRow(c.id,u.id,a?'AS '+a[1]:'',cols))});
+  if(op&&sylEdit){const hid=sylHidden(c.id);if(hid.length)h+=`<tr class="tpr msg"><td class="cn" colspan="${cols}">Hidden: ${hid.map(t=>esc(t.orig||t.title)).join(', ')} <button type="button" class="sya" data-tunhide="${c.id}">Show them again</button></td></tr>`}
   return h}
 /* subsections: the topics of the lesson notes, plus her own. A Standard with one topic is that topic, so it is not repeated */
 const sylState=id=>hasPack(id)&&!TPC[id]?(TPL[id]==='err'?'err':'load'):'';
@@ -1134,7 +1158,7 @@ function sylShown(c){const all=tpAll(c.id),us=c.units||[];if(!us.length)return a
 function sylTog(c,op){const L=TPC[c.id]||!hasPack(c.id)?sylShown(c):[],n=L.length,d=L.filter(t=>tpDone(t,'s')).length;
   return `<button type="button" class="syx" data-sylx="${c.id}" aria-expanded="${op}"><span class="chev" aria-hidden="true">${op?'−':'+'}</span><span class="lb">${n?n+' subsection'+(n>1?'s':'')+(d?(d===n?' · all studied':' · '+d+' studied'):''):'Subsections'}</span></button>`}
 function sylTp(t,deep){const own=!!t.own;
-  return `<tr class="tpr${deep?' in2':''}${own?' mine':''}"><td class="cn"><div class="tpw">${own?'<span class="sytag">Yours</span>':`<span class="tpi num">${t.n}</span>`}${sylEdit&&own?`<input value="${esc(t.title)}" data-tren="${t.id}" aria-label="Subsection name" maxlength="80">`:`<span class="tpt">${esc(t.title)}</span>`}${own?`<button type="button" class="x${sylDel===t.id?' arm':''}" data-tdel="${t.id}" aria-label="Remove the subsection ${esc(t.title)}" title="Remove">&times;</button>`:''}</div></td>${ROUNDS.map(([k,l])=>`<td><button class="cell" role="checkbox" aria-checked="${tpDone(t,k)}" aria-label="${esc(l)} for ${esc(t.title)}" data-tcell="${t.id}|${k}">${tick}</button></td>`).join('')}${sylEdit?'<td></td>':''}</tr>`}
+  return `<tr class="tpr${deep?' in2':''}${own?' mine':''}"><td class="cn"><div class="tpw">${own?'<span class="sytag">Yours</span>':`<span class="tpi num">${t.n}</span>`}${sylEdit?`<input value="${esc(t.title)}" data-tren="${t.id}" aria-label="Subsection name" maxlength="80">`:`<span class="tpt">${esc(t.title)}</span>`}${own||sylEdit?`<button type="button" class="x${sylDel===t.id?' arm':''}" data-tdel="${t.id}" aria-label="${own?'Remove':'Hide'} the subsection ${esc(t.title)}" title="${own?'Remove':'Hide'}">&times;</button>`:''}</div></td>${ROUNDS.map(([k,l])=>`<td><button class="cell" role="checkbox" aria-checked="${tpDone(t,k)}" aria-label="${esc(l)} for ${esc(t.title)}" data-tcell="${t.id}|${k}">${tick}</button></td>`).join('')}${sylEdit?'<td></td>':''}</tr>`}
 function sylAddRow(ch,u,label,cols){const key=ch+'|'+u,open=sylAdd===key;
   return `<tr class="tpr add${u?' in2':''}"><td class="cn" colspan="${cols}">${open?`<form class="syadd" data-taddf="${key}"><input name="t" maxlength="80" autocomplete="off" placeholder="Name, like RTP sums" aria-label="New subsection${label?' in '+esc(label):''}" required><button class="btn sm pri">Add</button><button type="button" class="btn sm ghost" data-taddx>Close</button></form>`:`<button type="button" class="sya" data-taddopen="${key}">+ Add a subsection${label?' to '+esc(label):''}</button>`}</td></tr>`}
 /* redraw once topics arrive; wait while she is typing a name */
@@ -1159,10 +1183,13 @@ function bindSyllabus(){
   $$('[data-tcell]').forEach(b=>b.onclick=async()=>{const [tid,k]=b.dataset.tcell.split('|'),on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);await tpMark(tid,k,on);lastPop='[data-tcell="'+b.dataset.tcell+'"]';myKeep();if(on){const pp=paper(sylP);pet(pp&&pp.ch.every(x=>S.prog[x.id]&&S.prog[x.id][k])?'love':'yay')}});
   $$('[data-taddopen]').forEach(b=>b.onclick=()=>{sylAdd=b.dataset.taddopen;myKeep();const i=$('[data-taddf="'+sylAdd+'"] input');if(i)i.focus({preventScroll:true})});
   $$('[data-taddx]').forEach(b=>b.onclick=()=>{sylAdd='';myKeep()});
-  $$('[data-taddf]').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();const key=fm.dataset.taddf,[ch,u]=key.split('|'),t=fm.elements.t.value.trim().replace(/\s+/g,' ').slice(0,80);if(!t)return;S.csub=S.csub||{};(S.csub[ch]=S.csub[ch]||[]).push({id:ch+'~u-'+uid(),t,u:u||''});save();myKeep();const i=$('[data-taddf="'+key+'"] input');if(i)i.focus({preventScroll:true});toast('Added: '+t)});
+  $$('[data-taddf]').forEach(fm=>fm.onsubmit=e=>{e.preventDefault();const key=fm.dataset.taddf,[ch,u]=key.split('|'),t=fm.elements.t.value.trim().replace(/\s+/g,' ').slice(0,80);if(!t)return;S.csub=S.csub||{};(S.csub[ch]=S.csub[ch]||[]).push({id:ch+'~u-'+uid(),t,u:u||''});kNote('sub',{text:tpShort(u||ch)+': added "'+t+'"'});save();myKeep();const i=$('[data-taddf="'+key+'"] input');if(i)i.focus({preventScroll:true});toast('Added: '+t)});
   $$('[data-tdel]').forEach(b=>b.onclick=()=>{const id=b.dataset.tdel;if(sylDel!==id){$$('.x.arm').forEach(x=>x.classList.remove('arm'));sylDel=id;b.classList.add('arm');clearTimeout(sylDelT);sylDelT=setTimeout(()=>{sylDel=null;b.classList.remove('arm')},3500);toast('Tap the cross again to remove it');return}
-    sylDel=null;clearTimeout(sylDelT);const o=tpOwnDel(id);if(o){save();myKeep();toast('Removed: '+o.t)}});
-  $$('[data-tren]').forEach(i=>i.onchange=()=>{const id=i.dataset.tren,ch=id.split('~')[0],o=((S.csub||{})[ch]||[]).find(x=>x.id===id),v=i.value.trim().replace(/\s+/g,' ').slice(0,80);if(o&&v){o.t=v;Object.values(S.my||{}).forEach(M=>(M.picks||[]).forEach(x=>{if(x.tid===id)x.t=v}));save()}});
+    sylDel=null;clearTimeout(sylDelT);if(!id.includes('~u-')){const t=tpFind(id)||{title:id};S.tedit=S.tedit||{};S.tedit[id]=Object.assign({},S.tedit[id],{hide:1});kNote('sub',{text:tpShort(id.split('~')[0])+': hid "'+(t.orig||t.title)+'"'});save();myKeep();toast('Hidden. Edit chapters shows it again.');return}
+    const o=tpOwnDel(id);if(o){kNote('sub',{text:tpShort(id.split('~')[0])+': removed her subsection "'+o.t+'"'});save();myKeep();toast('Removed: '+o.t)}});
+  $$('[data-tunhide]').forEach(b=>b.onclick=()=>{const ch=b.dataset.tunhide;sylHidden(ch).forEach(t=>{const e=S.tedit[t.id];delete e.hide;if(!e.t)delete S.tedit[t.id]});kNote('sub',{text:tpShort(ch)+': showed the hidden subsections again'});save();myKeep()});
+  $$('[data-tren]').forEach(i=>i.onchange=()=>{const id=i.dataset.tren,ch=id.split('~')[0],o=((S.csub||{})[ch]||[]).find(x=>x.id===id),v=i.value.trim().replace(/\s+/g,' ').slice(0,80);if(o&&v){const was=o.t;o.t=v;Object.values(S.my||{}).forEach(M=>(M.picks||[]).forEach(x=>{if(x.tid===id)x.t=v}));if(was!==v)kNote('sub',{text:tpShort(ch)+': renamed her subsection "'+was+'" to "'+v+'"'});save();return}
+    const t=!o&&tpFind(id);if(t&&v){const orig=t.orig||t.title;S.tedit=S.tedit||{};const e=S.tedit[id]=Object.assign({},S.tedit[id]);if(v===orig)delete e.t;else e.t=v;if(!e.t&&!e.hide)delete S.tedit[id];t.title=v;Object.values(S.my||{}).forEach(M=>(M.picks||[]).forEach(x=>{if(x.tid===id)x.t=v}));kNote('sub',{text:tpShort(ch)+': renamed "'+orig+'" to "'+v+'"'});save()}});
 }
 
 /* ---------- Dartboard ---------- */
@@ -1210,11 +1237,11 @@ function vLibrary(){
   const m=MATS.find(x=>x.id===libSel);
   return `<div class="head"><div><h1>Library</h1><p class="sub">Add your own notes and study material, then learn from it: a summary, a quiz, or questions answered from the text.</p></div></div>
   <div class="grid g2">
-   <section class="card"><h2>Add material</h2><p class="sub">PDF with selectable text, or a .txt file. Scanned pages (photos) cannot be read yet.</p>
+   <section class="card"><h2>Add material</h2><p class="sub">Any PDF or .txt file. Every PDF is saved here and opens offline, and you can send it to Kristen. PDFs with selectable text can also be summarised and quizzed; scanned pages open as a file only.</p>
      <div class="row" style="margin-top:10px"><input type="file" id="file" accept=".pdf,.txt,.md,text/plain,application/pdf" multiple style="flex:1"></div>
      <details style="margin-top:12px"><summary>Or paste notes</summary><input id="pName" placeholder="Title, e.g. AS 10 class notes" style="width:100%;margin:8px 0"><textarea id="pText" placeholder="Paste your notes here"></textarea><button class="btn" id="pAdd" style="margin-top:8px">Save notes</button></details>
      <p class="note-ai">Files stay in this browser on this device. They are sent to Claude only when you press Summarise, Quiz me or ask a question.</p></section>
-   <section class="card"><h2>Your material</h2>${MATS.length?`<div class="list">${MATS.map(x=>`<div class="it"><div class="t"><span>${esc(x.name)}</span><small class="num">${Math.round(x.text.length/1000)}k characters</small></div><button class="btn sm ${x.id===libSel?'pri':''}" data-mat="${x.id}">${x.id===libSel?'Open':'Study'}</button><button class="x" data-delmat="${x.id}" aria-label="Remove">&times;</button></div>`).join('')}</div>`:'<p class="empty">Nothing uploaded yet.</p>'}</section>
+   <section class="card"><h2>Your material</h2>${MATS.length?`<div class="list">${MATS.map(x=>`<div class="it"><div class="t"><span>${esc(x.name)}</span><small class="num">${x.text.length>=40?Math.round(x.text.length/1000)+'k characters':'File only'}</small></div>${x.blob?`<button class="btn sm ghost" data-matopen="${x.id}">View</button>`:''}<button class="btn sm ghost" data-matk="${x.id}">To Kristen</button>${x.text.length>=40?`<button class="btn sm ${x.id===libSel?'pri':''}" data-mat="${x.id}">${x.id===libSel?'Open':'Study'}</button>`:''}<button class="x" data-delmat="${x.id}" aria-label="Remove">&times;</button></div>`).join('')}</div>`:'<p class="empty">Nothing uploaded yet.</p>'}</section>
   </div>
   ${m?`<section class="card" style="margin-top:16px"><div class="row sp"><h2>${esc(m.name)}</h2><div class="row"><button class="btn" id="mSum" ${libBusy||!sample?'disabled':''}>Summarise</button><button class="btn" id="mQuiz" ${libBusy||!sample?'disabled':''}>Quiz me</button><button class="btn" id="mCards" ${libBusy||!sample?'disabled':''}>Make flashcards</button></div></div>
     ${sample?'':`<p class="sub">${AI_OFF}</p>`}
@@ -1231,9 +1258,11 @@ function matSlice(m,max=24000){if(m.text.length<=max)return m.text;const part=Ma
 function jsonFrom(t){const a=t.indexOf('['),b=t.lastIndexOf(']');if(a<0||b<a)throw new Error('The answer was not in the expected format. Try again.');return JSON.parse(t.slice(a,b+1))}
 async function libRun(fn){libBusy=true;render();try{await fn()}catch(e){libOut=aiErr(e)}libBusy=false;render()}
 function bindLibrary(){
-  const fi=$('#file');fi.onchange=async()=>{for(const f of fi.files){try{toast('Reading '+f.name);const text=(await readFile(f)).trim();if(text.length<40){toast(f.name+': no readable text found');continue}await tx('readwrite',s=>s.put({id:uid(),name:f.name,text,added:Date.now()}))}catch(e){toast(e.message||'Could not read '+f.name)}}await loadMats();render()};
+  const fi=$('#file');fi.onchange=async()=>{for(const f of fi.files){try{toast('Reading '+f.name);let text='';try{text=(await readFile(f)).trim()}catch(e){text=''}const isPdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf';if(text.length<40&&!isPdf){toast(f.name+': no readable text found');continue}await tx('readwrite',s=>s.put({id:uid(),name:f.name,text,blob:isPdf?f:null,added:Date.now()}));toast(text.length<40?f.name+': saved. It has no selectable text (a scan?), so it opens as a file':'Saved '+f.name)}catch(e){toast(e.message||'Could not read '+f.name)}}await loadMats();render()};
   $('#pAdd').onclick=async()=>{const t=$('#pText').value.trim();if(t.length<20)return toast('Paste some notes first');await tx('readwrite',s=>s.put({id:uid(),name:$('#pName').value.trim()||'Pasted notes',text:t,added:Date.now()}));await loadMats();toast('Saved');render()};
   $$('[data-mat]').forEach(b=>b.onclick=()=>{libSel=b.dataset.mat;libOut='';quiz=null;render()});
+  $$('[data-matopen]').forEach(b=>b.onclick=()=>{const m=MATS.find(x=>x.id===b.dataset.matopen);if(!m||!m.blob)return;const u=URL.createObjectURL(m.blob);if(!window.open(u,'_blank'))location.href=u;setTimeout(()=>URL.revokeObjectURL(u),6e4)});
+  $$('[data-matk]').forEach(b=>b.onclick=async()=>{const m=MATS.find(x=>x.id===b.dataset.matk);if(!m)return;if(m.blob&&navigator.canShare){const f=new File([m.blob],m.name,{type:m.blob.type||'application/pdf'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:m.name,text:'For Kristen: '+m.name});toast('Sent');return}catch(e){if(e&&e.name==='AbortError')return}}}kNote('file',{name:m.name,text:(m.text||'').slice(0,6000)});toast(m.text.length>=40?'The text is added to your message for Kristen. Send it from Today.':'Added to your message. Send the file itself on WhatsApp.')});
   $$('[data-delmat]').forEach(b=>b.onclick=async()=>{await tx('readwrite',s=>s.delete(b.dataset.delmat));if(libSel===b.dataset.delmat)libSel=null;await loadMats();render()});
   const m=MATS.find(x=>x.id===libSel);if(!m)return;
   const live=t=>{libOut=t;const o=$('#libOut');if(o){o.style.display='';o.textContent=t}};
@@ -1296,7 +1325,7 @@ function vPractice(){
   const off=sample?'':`<p class="sub">${AI_OFF}</p>`;
   if(prView==='mcq'&&mcq){
     const done=mcq.qs.every(q=>q.pick!=null),got=mcq.qs.filter(q=>q.pick===q.answer).length,ans=mcq.qs.filter(q=>q.pick!=null).length;
-    return `<div class="head"><div><h1>MCQ session</h1><p class="sub">${mcq.daily?'Daily 5: mixed from chapters you have studied':esc(chapName(mcq.ch))}</p></div><button class="btn sm" id="prBack">Back to Practice</button></div>
+    return `<div class="head"><div><h1>MCQ session</h1><p class="sub">${mcq.title?esc(mcq.title):mcq.daily?'Daily 5: mixed from chapters you have studied':esc(chapName(mcq.ch))}</p></div><button class="btn sm" id="prBack">Back to Practice</button></div>
     <section class="card"><div class="row sp"><span class="sub">Answered <span class="num">${ans}/${mcq.qs.length}</span></span>${done?`<strong>Score <span class="num">${got}/${mcq.qs.length}</span></strong>`:''}</div><div class="bar" style="margin:8px 0 0;--pc:${pcol(mcq.p)}"><b style="width:${ans/mcq.qs.length*100}%"></b></div>
     ${mcq.qs.map((q,i)=>`<div class="q"><strong>${i+1}. ${esc(q.q)}</strong>${q.options.map((o,j)=>`<button class="opt ${q.pick!=null?(j===q.answer?'right':j===q.pick?'wrong':''):''}" data-mq="${i}" data-mo="${j}" ${q.pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}${q.pick!=null?`<p class="sub">${esc(q.why)}</p>`:''}</div>`).join('')}
     ${done?`<p class="sub">Saved. ${got<mcq.qs.length?'The ideas you missed were added to "What to work on".':'Nothing missed in this set.'}</p>`:''}
@@ -1985,6 +2014,7 @@ function vPrefs(){
   <section class="card" style="margin-top:16px"><h2>Target marks per paper</h2><p class="sub">These show on the dartboard and in Tests. A different target for each paper is normal.</p>
     <div class="row" style="margin-top:10px">${S.syl.map(p=>`<label class="f" style="flex:1 1 90px"><span class="chip" style="--pc:${pcol(p.id)}"><i></i>${esc(p.short)}</span><input type="number" min="40" max="100" data-target="${p.id}" value="${esc(s.targets[p.id])}"></label>`).join('')}</div></section>
   ${remote?`<section class="card" style="margin-top:16px"><h2>Tutor access code</h2><p class="sub">Only needed if the site owner set one.</p><input id="sCode" type="password" autocomplete="off" placeholder="Access code" style="margin-top:8px;width:min(320px,100%)"></section>`:''}
+  <section class="card" style="margin-top:16px"><h2>Mentor</h2><p class="sub">Kristen plans your days from the mentor side of this app. ${mRole()?'This device is signed in as the mentor.':'This device is signed in as the student.'}</p><button class="btn" data-go="mentor" style="margin-top:8px">${mRole()?'Open the mentor page':'Mentor sign-in'}</button></section>
   <section class="card" style="margin-top:16px"><h2>Setup</h2><p class="sub">Answer the first-day questions again and rebuild your plan. Tasks you added yourself are kept.</p><button class="btn" id="sRedo" style="margin-top:8px">Redo setup and plan</button></section>
   <section class="card" style="margin-top:16px"><h2>Your study buddy</h2><p class="sub">A pixel pet you can drag anywhere. Tap it for its menu: emotes, help for the page you are on, and how to use it. Double-tap it to tuck it into the corner as a small icon, and double-tap again to bring it back. It cheers when you finish things, brings water every 45 minutes, and laughs when you get one wrong.</p><div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Name<input id="sPetName" maxlength="14" value="${esc(s.petName||'Mochi')}"></label><label class="f">Show the pet<select id="sPet"><option value="1" ${s.pet!==false?'selected':''}>Yes</option><option value="0" ${s.pet===false?'selected':''}>No</option></select></label><label class="f">Sounds<select id="sSound"><option value="1" ${s.sound!==false?'selected':''}>On</option><option value="0" ${s.sound===false?'selected':''}>Off</option></select></label><label class="f">Laugh at wrong answers<select id="sTease"><option value="1" ${s.tease!==false?'selected':''}>Yes, roast me</option><option value="0" ${s.tease===false?'selected':''}>No, be gentle</option></select></label><label class="f">Guides on new pages<select id="sTips"><option value="1" ${s.tips!==false?'selected':''}>On</option><option value="0" ${s.tips===false?'selected':''}>Off</option></select></label></div><div class="row" style="margin-top:12px"><button class="btn" id="sPetHow">How to use the pet</button><button class="btn" id="sTipsAgain">Show all guides again</button></div><p class="lbl">Emotes</p><div class="emos set">${emoBtns()}</div></section>
   <section class="card" style="margin-top:16px"><h2>Your own pet and sounds</h2><p class="sub">Pick a picture or sound files saved on this device to replace the built-in pet and sounds. They stay on this device only.</p>
@@ -2277,18 +2307,41 @@ cards:{title:'Flashcards',steps:[
  {t:'After you see the answer, tap Knew it or Missed it. Missed cards come back tomorrow, and cards you know come back later.'},
  {t:'Pin to pack adds a card to your last-day pack.',el:'#cPin',need:1},
  {t:'Make your own cards here.',el:'#fCard^.card'}]},
+kday:{title:'Today\'s plan',steps:[
+ {t:'This is your day. When Kristen sends a plan, his message is at the top. Pick his plan, the default plan or your own plan with these buttons.',el:'#kpick'},
+ {t:'The timetable runs from your start time in blocks. The block for right now says Now. Tick a topic when it is done, and Read opens its notes.',el:'.ktt'},
+ {t:'Change my day lets you remove blocks or topics, add your own, or move the start time.',el:'#kEdit'},
+ {t:'When you finish, take today\'s test: MCQs on today\'s topics. Written questions show with a model answer.',el:'#kTest'},
+ {t:'Write remarks for Kristen here and press Send. He sees them and changes your plan.',el:'.krem',emo:'party'}]},
+plong:{title:'Full plan',steps:[
+ {t:'Your whole plan to the exam, in four phases: first study with book-back questions, then three rounds of revision with RTPs, MTPs and mock papers.',el:'.phbar'},
+ {t:'Change when your day starts and ends here. Rebuild spreads what you have not ticked yet over the days left.',el:'#lpRe'},
+ {t:'Month by month: the chapters to finish by the end of each month. These are your short-term goals.',el:'.mgoals'},
+ {t:'Look at any day of the plan here, with its timetable.',el:'#lpDate^.card',emo:'party'}]},
+kask:{title:'Ask Kristen',steps:[
+ {t:'Not sure what to study? Send Kristen your topics. Your picked topics go with it, or type a list, or read it from a file.',el:'#kask'},
+ {t:'Add to message keeps it here. Send opens your share menu, so you can send it on WhatsApp.',el:'#kaSend',emo:'party'}]},
+papers:{title:'Papers',steps:[
+ {t:'Past exam papers, RTPs, MTPs and book-back questions, each on its own tab.',el:'#papTabs'},
+ {t:'Pick the paper here.',el:'#papPs'},
+ {t:'ICAI opens the official PDF. Save PDF keeps a copy on this phone. Tick it when solved and note your marks. Add to today puts it in today\'s tasks.',el:'.pap',need:1},
+ {t:'Book-back questions: tick each chapter when you have done the questions at its end.',el:'[data-paptab=bb]',emo:'party'}]},
+mentor:{title:'Mentor',steps:[
+ {t:'This page is for Kristen. Sign in with the mentor passcode.',el:'#mIn',need:1},
+ {t:'Inbox: her topics, remarks and subsection changes arrive here when she sends them.',el:'#mTabs',need:1},
+ {t:'Plan a day: build the timetable, add topics and questions, then publish it from the last tab.',el:'[data-mtab=day]',need:1,emo:'party'}]},
 prefs:{title:'Settings',steps:[
  {t:'Rename me, hide me, turn my sounds off, or tell me to be gentle when you get one wrong. You can turn these guides off here too.',el:'h:Your study buddy'},
  {t:'Redo setup answers the first-day questions again and rebuilds your plan.',el:'h:Setup'},
  {t:'Back up your plan here, or restore it on a new phone.',el:'h:Your data'}]}
 };
 const tipSeen=()=>S.settings.tipsSeen||(S.settings.tipsSeen={});
-function tipKey(){const r=route();if(r==='study'&&$('#tpBody'))return 'topic';if(r==='plan'&&planTab==='mine')return $('.mylist')?'myday':'myplan';if(r==='tests'&&MOCK)return MOCK.done?'mockres':'mock';if(r==='study'){if($('#lessonBody'))return 'lesson';if($('#shBack'))return 'sheet'}if(r==='practice'&&$('#prBack')){const h=$('#view h1');return h&&/MCQ session/.test(h.textContent)?'mcq':'practest'}return r}
+function tipKey(){const r=route();if(r==='plan'&&planTab==='long')return 'plong';if(r==='study'&&$('#tpBody'))return 'topic';if(r==='plan'&&planTab==='mine')return $('.mylist')?'myday':'myplan';if(r==='tests'&&MOCK)return MOCK.done?'mockres':'mock';if(r==='study'){if($('#lessonBody'))return 'lesson';if($('#shBack'))return 'sheet'}if(r==='practice'&&$('#prBack')){const h=$('#view h1');return h&&/MCQ session/.test(h.textContent)?'mcq':'practest'}return r}
 function tipFind(s){let e=null;try{if(typeof s==='function')e=s();else if(s.slice(0,2)==='h:'){const t=s.slice(2).toLowerCase();const h=$$('#view h1,#view h2,#view h3,#view summary').find(x=>x.textContent.trim().toLowerCase().startsWith(t));e=h?(h.closest('.card,details')||h):null}else{const [a,up]=s.split('^');e=$(a);if(e&&up)e=e.closest(up)}}catch(x){e=null}return e&&e.getClientRects().length?e:null}
 const tipOk=s=>!s.need||(typeof s.need==='function'?s.need():!!tipFind(s.el));
 function tipBlocked(){if(!S.onboarded||$('#onb')||S.settings.pet===false||S.settings.tips===false)return 'off';const host=$('#pet'),sh=$('#sheet');if(tipSt||petMode||document.hidden||(sh&&sh.classList.contains('on'))||(host&&host.dataset.emo))return 'wait';return ''}
-function tipSoon(ms){clearTimeout(tipSoon.t);tipSoon.t=setTimeout(()=>{if(tipSt)return;const k=tipKey();if(k===tipLast)return;const b=tipBlocked();if(b==='wait'){tipSoon(1500);return}if(b)return;tipLast=k;const seen=tipSeen();if(!seen.pet)tipStart('pet');else if(TIPS[k]&&!seen[k])tipStart(k);else if(k==='syllabus'&&!seen.asunits&&$('tr.asu'))tipStart('asunits');else if(k==='syllabus'&&!seen.sylt&&$('.syx'))tipStart('sylt')},ms==null?700:ms)}
-function tipAfterRender(){if(typeof TIPS==='undefined'||!TIPS)return;if(tipSt){if(tipSt.key!=='pet'&&tipKey()!==({asunits:'syllabus',sylt:'syllabus'}[tipSt.key]||tipSt.key))tipEnd(false,1);else tipSpot(false)}tipSoon()}
+function tipSoon(ms){clearTimeout(tipSoon.t);tipSoon.t=setTimeout(()=>{if(tipSt)return;const k=tipKey();if(k===tipLast)return;const b=tipBlocked();if(b==='wait'){tipSoon(1500);return}if(b)return;tipLast=k;const seen=tipSeen();if(!seen.pet)tipStart('pet');else if(TIPS[k]&&!seen[k])tipStart(k);else if(k==='syllabus'&&!seen.asunits&&$('tr.asu'))tipStart('asunits');else if(k==='syllabus'&&!seen.sylt&&$('.syx'))tipStart('sylt');else if(k==='today'&&!seen.kday&&$('#kday .ktt'))tipStart('kday');else if((k==='myplan'||k==='myday')&&!seen.kask&&$('#kask'))tipStart('kask')},ms==null?700:ms)}
+function tipAfterRender(){if(typeof TIPS==='undefined'||!TIPS)return;if(tipSt){if(tipSt.key!=='pet'&&tipKey()!==({asunits:'syllabus',sylt:'syllabus',kday:'today',kask:'myplan'}[tipSt.key]||tipSt.key))tipEnd(false,1);else tipSpot(false)}tipSoon()}
 function tipHelp(){const k=tipKey();const key=TIPS[k]?k:(TIPS[route()]?route():'');if(key)tipStart(key)}
 function tipStart(key){const g=TIPS[key];if(!g)return;if(S.settings.pet===false){toast('Turn on Show the pet in Settings to see the guides.');return}
   if(tipSt)tipEnd(false,1);petMenuClose();sceneStop();emoStop();clearTimeout(petT);
@@ -2406,7 +2459,8 @@ async function tpLoad1(p,ch){if(TPC[ch])return TPC[ch];TPL[ch]='load';let pk,ban
 /* her own subsections (S.csub) look like topics without notes; ids are chapter~u-xxxx */
 const hasPack=ch=>/^p\dc\d+$/.test(ch);
 const tpOwn=ch=>{const C=TPC[ch],b=C?C.topics.length:0;return ((S.csub||{})[ch]||[]).map((o,i)=>({id:o.id,p:ch.slice(0,2),ch,unit:o.u||'',n:b+i+1,title:o.t,md:'',words:0,prac:false,mcq:[],wr:[],cards:[],own:1}))};
-const tpAll=ch=>{const C=TPC[ch];return (C?C.topics:[]).concat(tpOwn(ch))};
+const tpAll=ch=>{const C=TPC[ch],E=S.tedit||{};return (C?C.topics:[]).filter(t=>{const e=E[t.id];if(t.orig===undefined)t.orig=t.title;t.title=e&&e.t?e.t:t.orig;return !(e&&e.hide)}).concat(tpOwn(ch))};
+const sylHidden=ch=>{const C=TPC[ch],E=S.tedit||{};return (C?C.topics:[]).filter(t=>E[t.id]&&E[t.id].hide)};
 const tpFind=tid=>{const ch=String(tid).split('~')[0];return tpAll(ch).find(t=>t.id===tid)||null};
 const RDN={s:'Study',r1:'R1',r2:'R2',r3:'R3'};
 const tpShort=id=>{const f=findCh(id);if(!f)return chapName(id);if(f.u)return f.u.n.replace(/:.*/,'');const m=chMeta(f.c);return m.tag||tpCut(m.title,32)};
@@ -2679,8 +2733,365 @@ TIPS.today.steps.splice(1,0,{t:'My plan shows the topics you picked, in order, w
 (TIPS.today.steps.find(s=>s.el==='#dplan')||{}).t="The default plan lists today's chapters. Tick a task when it is done. Open lesson jumps to the chapter, Topics lets you pick its topics, and the clock starts a focus timer.";
 TIPS.plan.steps.unshift({t:'Make my own plan: pick topics chapter by chapter, and I give you an order and times for your day.',el:'[data-ptab="mine"]'});
 
-const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],exam:[vExam,bindExam],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs]};
-function render(){
+/* official ICAI links, collected 15 Dec 2026 */
+const KPAP={"src":{"pyq":"https://www.icai.org/post/question-papers-intermediate-course","rtp":"https://boslive.icai.org/education_content_rtp.php?c=Intermediate","mtp":"https://boslive.icai.org/education_content.php?p=Mock+Test+Papers"},"pyq":[{"k":"sep26","l":"September 2026 exam paper","u":{"p1":"https://resource.cdn.icai.org/94131bos-aps4903-int-sep2026-p1.pdf","p2":"https://resource.cdn.icai.org/94157bos-aps4903-int-sep2026-p2.pdf","p3":"https://resource.cdn.icai.org/94185bos-aps4903-int-sep2026-p3.pdf","p4":"https://resource.cdn.icai.org/94186bos-aps4903-int-sep2026-p4.pdf","p5":"https://resource.cdn.icai.org/94207bos-aps4903-int-sep2026-p5.pdf","p6":"https://resource.cdn.icai.org/94309bos-aps4903-int-sep2026-p6.pdf"}},{"k":"may26","l":"May 2026 exam paper","u":{"p1":"https://resource.cdn.icai.org/92099bos-aps4903-int-may2026-p1.pdf","p2":"https://resource.cdn.icai.org/92143bos-aps4903-int-may2026-p2.pdf","p3":"https://resource.cdn.icai.org/92144bos-aps4903-int-may2026-p3.pdf","p4":"https://resource.cdn.icai.org/92190bos-aps4903-int-may2026-p4.pdf","p5":"https://resource.cdn.icai.org/92223bos-aps4903-int-may2026-p5.pdf","p6":"https://resource.cdn.icai.org/92261bos-aps4903-int-may2026-p6.pdf"}},{"k":"jan26","l":"January 2026 exam paper","u":{"p1":"https://resource.cdn.icai.org/90276bos-aps3856-int-jan2026-p1.pdf","p2":"https://resource.cdn.icai.org/90277bos-aps3856-int-jan2026-p2.pdf","p3":"https://resource.cdn.icai.org/90292bos-aps3856-int-jan2026-p3.pdf","p4":"https://resource.cdn.icai.org/90301bos-aps3856-int-jan2026-p4.pdf","p5":"https://resource.cdn.icai.org/90667bos-aps3856-int-jan2026-p5.pdf","p6":"https://resource.cdn.icai.org/90369bos-aps3856-int-jan2026-p6.pdf"}},{"k":"sep25","l":"September 2025 exam paper","u":{"p1":"https://resource.cdn.icai.org/88187bos-aps2271-int-p1-sep2025.pdf","p2":"https://resource.cdn.icai.org/88188bos-aps2271-int-p2-sep2025.pdf","p3":"https://resource.cdn.icai.org/88227bos-aps2271-int-p3-sep2025.pdf","p4":"https://resource.cdn.icai.org/88318bos-aps2271-int-p4-sep2025.pdf","p5":"https://resource.cdn.icai.org/88273bos-aps2271-int-p5-sep2025.pdf","p6":"https://resource.cdn.icai.org/88294bos160925.pdf"}},{"k":"may25","l":"May 2025 exam paper","u":{"p1":"https://resource.cdn.icai.org/85767bos-aps471-int-p1.pdf","p2":"https://resource.cdn.icai.org/85778bos-aps471-int-p2.pdf","p3":"https://resource.cdn.icai.org/85835bos-aps471-int-p3.pdf","p4":"https://resource.cdn.icai.org/86049bos-aps471-int-p4.pdf","p5":"https://resource.cdn.icai.org/86050bos-aps471-int-p5.pdf","p6":"https://resource.cdn.icai.org/86051bos-aps471-int-p6.pdf"}},{"k":"jan25","l":"January 2025 exam paper","u":{"p1":"https://resource.cdn.icai.org/84035bos67735.pdf","p2":"https://resource.cdn.icai.org/84075bos67789.pdf","p3":"https://resource.cdn.icai.org/84221bos67894-p3.pdf","p4":"https://resource.cdn.icai.org/84222bos67894-p4.pdf","p5":"https://resource.cdn.icai.org/84223bos67894-p5.pdf","p6":"https://resource.cdn.icai.org/84224bos67894-p6.pdf"}},{"k":"sep24","l":"September 2024 exam paper","u":{"p1":"https://resource.cdn.icai.org/82175bos66213.pdf","p2":"https://resource.cdn.icai.org/82193bos66232.pdf","p3":"https://resource.cdn.icai.org/82205bos66245.pdf","p4":"https://resource.cdn.icai.org/82219bos66270.pdf","p5":"https://resource.cdn.icai.org/82232bos66294.pdf","p6":"https://resource.cdn.icai.org/82246bos66313.pdf"}},{"k":"may24","l":"May 2024 exam paper","u":{"p1":"https://resource.cdn.icai.org/80139bos64251.pdf","p2":"https://resource.cdn.icai.org/80143bos64255.pdf","p3":"https://resource.cdn.icai.org/80214bos64362.pdf","p4":"https://resource.cdn.icai.org/80257bos64413.pdf","p5":"https://resource.cdn.icai.org/80289bos64445.pdf","p6":"https://resource.cdn.icai.org/80550bos64734.pdf"}}],"rtp":[{"k":"may27","l":"RTP May 2027","note":"ICAI usually releases it about two months before the exam. Check the ICAI RTP page in March.","u":{"_":"https://boslive.icai.org/education_content_rtp.php?c=Intermediate"}},{"k":"jan27","l":"RTP January 2027","u":{"p1":"https://resource.cdn.icai.org/94896bos-aps6603-jan2027-p1.pdf","p2":"https://resource.cdn.icai.org/94897bos-aps6603-jan2027-p2.pdf","p3":"https://resource.cdn.icai.org/94898bos-aps6603-jan2027-p3.pdf","p4":"https://resource.cdn.icai.org/94899bos-aps6603-jan2027-p4.pdf","p5":"https://resource.cdn.icai.org/94900bos-aps6603-jan2027-p5.pdf","p6":"https://resource.cdn.icai.org/94901bos-aps6603-jan2027-p6.pdf"}},{"k":"sep26","l":"RTP September 2026","u":{"p1":"https://resource.cdn.icai.org/92943rtp-int-sep2026-1.pdf","p2":"https://resource.cdn.icai.org/92944rtp-int-sep2026-2.pdf","p3":"https://resource.cdn.icai.org/93078rtp-int-sep2026-3.pdf","p4":"https://resource.cdn.icai.org/92945rtp-int-sep2026-4.pdf","p5":"https://resource.cdn.icai.org/92946rtp-int-sep2026-5.pdf","p6":"https://resource.cdn.icai.org/93044rtp-int-sep2026-6.pdf"}},{"k":"may26","l":"RTP May 2026","u":{"p1":"https://resource.cdn.icai.org/91018bos-aps4256-int-may2026-p1.pdf","p2":"https://resource.cdn.icai.org/91024bos-aps4256-int-may2026-p2.pdf","p3":"https://resource.cdn.icai.org/91019bos-aps4256-int-may2026-p3.pdf","p4":"https://resource.cdn.icai.org/91025bos-aps4256-int-may2026-p4.pdf","p5":"https://resource.cdn.icai.org/91021bos-aps4256-int-may2026-p5.pdf","p6":"https://resource.cdn.icai.org/91022bos-aps4256-int-may2026-p6.pdf"}},{"k":"jan26","l":"RTP January 2026","u":{"p1":"https://resource.cdn.icai.org/88953bos-aps2810-p1.pdf","p2":"https://resource.cdn.icai.org/88954bos-aps2810-p2.pdf","p3":"https://resource.cdn.icai.org/88955bos-aps2810-p3.pdf","p4":"https://resource.cdn.icai.org/88956bos-aps2810-p4.pdf","p5":"https://resource.cdn.icai.org/88957bos-aps2810-p5.pdf","p6":"https://resource.cdn.icai.org/88958bos-aps2810-p6.pdf"}},{"k":"sep25","l":"RTP September 2025","u":{"p1":"https://resource.cdn.icai.org/86537rtp-int-g1-sep2025-1.pdf","p2":"https://resource.cdn.icai.org/86538rtp-int-g1-sep2025-2.pdf","p3":"https://resource.cdn.icai.org/86539rtp-int-g1-sep2025-3.pdf","p4":"https://resource.cdn.icai.org/86540rtp-int-g2-sep2025-4.pdf","p5":"https://resource.cdn.icai.org/86541rtp-int-g2-sep2025-5.pdf","p6":"https://resource.cdn.icai.org/86542rtp-int-g2-sep2025-6.pdf"}},{"k":"may25","l":"RTP May 2025","u":{"p1":"https://resource.cdn.icai.org/84688bos-paper1.pdf","p2":"https://resource.cdn.icai.org/84689bos-paper2.pdf","p3":"https://resource.cdn.icai.org/84932bos-P3-aps51.pdf","p4":"https://resource.cdn.icai.org/84740bos68254-p4.pdf","p5":"https://resource.cdn.icai.org/84741bos68254ch5.pdf","p6":"https://resource.cdn.icai.org/84742bos68254ch6.pdf"}},{"k":"jan25","l":"RTP January 2025","u":{"p1":"https://resource.cdn.icai.org/82829bos66905-p1.pdf","p2":"https://resource.cdn.icai.org/82830bos66905-p2.pdf","p3":"https://resource.cdn.icai.org/82831bos66905-p3.pdf","p4":"https://resource.cdn.icai.org/82832bos66905-p4.pdf","p5":"https://resource.cdn.icai.org/82833bos66905-p5.pdf","p6":"https://resource.cdn.icai.org/82834bos66905-p6.pdf"}},{"k":"sep24","l":"RTP September 2024","u":{"p1":"https://resource.cdn.icai.org/81125bos65334-p1.pdf","p2":"https://resource.cdn.icai.org/81126bos65334-p2.pdf","p3":"https://resource.cdn.icai.org/81127bos65334-p3.pdf","p4":"https://resource.cdn.icai.org/81159bos65352-p4.pdf","p5":"https://resource.cdn.icai.org/81160bos65352-p5.pdf","p6":"https://resource.cdn.icai.org/81161bos65352-p6.pdf"}},{"k":"may24","l":"RTP May 2024","u":{"p1":"https://resource.cdn.icai.org/78913bos63148.pdf","p2":"https://resource.cdn.icai.org/78727bos63016-p2.pdf","p3":"https://resource.cdn.icai.org/78728bos63016-p3.pdf","p4":"https://resource.cdn.icai.org/78733bos63031-p4.pdf","p5":"https://resource.cdn.icai.org/78734bos63031-p5.pdf","p6":"https://resource.cdn.icai.org/78735bos63031-p6.pdf"}}],"mtp":[{"k":"may27s1","l":"MTP Series I, May 2027","note":"Expected from mid-March 2027, on the ICAI mock test portal","u":{"_":"https://bosmtp.icai.org/mock-tests.html"}},{"k":"may27s2","l":"MTP Series II, May 2027","note":"Expected from early April 2027, on the ICAI mock test portal","u":{"_":"https://bosmtp.icai.org/mock-tests.html"}},{"k":"jan27","l":"MTP Series I and II, January 2027","note":"Released Nov to Dec 2026 on the ICAI mock test portal","u":{"_":"https://bosmtp.icai.org/mock-tests.html"}},{"k":"model","l":"ICAI Model Test Papers (compiled)","note":"One book per group","u":{"p1":"https://resource.cdn.icai.org/84775bos68244-gp1.pdf","p2":"https://resource.cdn.icai.org/84775bos68244-gp1.pdf","p3":"https://resource.cdn.icai.org/84775bos68244-gp1.pdf","p4":"https://resource.cdn.icai.org/84776bos68244-gp2.pdf","p5":"https://resource.cdn.icai.org/84776bos68244-gp2.pdf","p6":"https://resource.cdn.icai.org/84776bos68244-gp2.pdf"}},{"k":"m3a","l":"Model Test Paper 3A (May 2026 onwards)","note":"Taxation","u":{"p3":"https://resource.cdn.icai.org/91333bos-aps4545.pdf"}}]};
+/* ---------- Kristen: daily plans from the mentor, the 140-day default plan, messages to Kristen ---------- */
+const LIVE='https://ca-study-planner-five.vercel.app/';
+let TIX=null,TIXP=null,TMAP={};
+function tixLoad(){if(TIX)return Promise.resolve(TIX);return TIXP||(TIXP=fetch('content/topics.json').then(r=>{if(!r.ok)throw new Error('x');return r.json()}).then(j=>{TIX=j;TMAP={};Object.keys(j.ch).forEach(ch=>j.ch[ch].forEach(([s,t,w,u],i)=>{TMAP[ch+'~'+s]={id:ch+'~'+s,ch,p:ch.slice(0,2),n:i+1,title:t,words:w,unit:u}}));return j}).catch(e=>{TIXP=null;throw e}))}
+const KGRP={A:['p1','p2','p3'],B:['p4','p5','p6']};
+const hm=s=>{const a=String(s||'0:0').split(':').map(Number);return (a[0]||0)*60+(a[1]||0)};
+const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0')};
+const ampm=s=>{const m=hm(s),h=Math.floor(m/60),x=m%60;return (h%12||12)+':'+String(x).padStart(2,'0')+(h<12?' am':' pm')};
+const nowHM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+/* a topic, an own subsection, or a whole chapter, by id */
+function tInfo(id){id=String(id||'');const E=(S.tedit||{})[id];
+  if(id.includes('~u-')){const ch=id.split('~')[0],o=((S.csub||{})[ch]||[]).find(x=>x.id===id);return {id,ch,p:ch.slice(0,2),title:o?o.t:'Your subsection',unit:o?o.u||'':'',own:1,gone:!o}}
+  if(id.includes('~')){const t=TMAP[id],ch=id.split('~')[0];return t?Object.assign({},t,{title:E&&E.t||t.title,hidden:!!(E&&E.hide)}):{id,ch,p:ch.slice(0,2),title:id.split('~')[1].replace(/-/g,' '),unit:''}}
+  const f=findCh(id);return {id,ch:f?f.c.id:id,p:f?f.p.id:id.slice(0,2),title:f?(f.u?f.u.n:chapName(id)):id,unit:f&&f.u?id:'',whole:1}}
+function ixTopics(ch){const E=S.tedit||{},rows=(TIX&&TIX.ch[ch])||[];
+  const out=rows.map(([s,t,w,u],i)=>({id:ch+'~'+s,ch,p:ch.slice(0,2),n:i+1,title:(E[ch+'~'+s]&&E[ch+'~'+s].t)||t,words:w,unit:u})).filter(x=>!(E[x.id]&&E[x.id].hide));
+  ((S.csub||{})[ch]||[]).forEach(o=>out.push({id:o.id,ch,p:ch.slice(0,2),title:o.t,words:100,unit:o.u||'',own:1}));return out}
+const chTag=ch=>{const f=findCh(ch);if(!f)return '';if(f.u)return f.u.n.replace(/:.*/,'');return chMeta(f.c).tag||''};
+const pShort=p=>paper(p)?paper(p).short:'';
+
+/* ----- the default plan: 140 days, three papers a day, Group I and Group II on alternate days ----- */
+function kTpl(st,en){const fixed=30+30+60+15+60+45+30,study=Math.max(180,hm(en)-hm(st)-fixed),b0=Math.round(study*.36/15)*15,b2=b0,b1=study-b0-b2;
+  return [['warm',30],['b0',b0],['brk',30,'Breakfast break'],['b1',b1],['brk',60,'Lunch'],['b2',b2],['brk',15,'Tea break'],['prac',60],['test',45],['wrap',30]]}
+function dpParams(){const z=S.dpSet||{},from=z.from||(ymd()<'2026-12-15'?'2026-12-15':ymd());let end=S.settings.exam&&S.settings.exam>from?S.settings.exam:addDays(from,140);return {from,end,st:z.st||'06:30',en:z.en||'18:00'}}
+const kW=x=>Math.min(60,Math.max(8,(x.words||0)*.25))+12;
+const KORD={p1:0,p4:1,p6:2,p2:3,p5:4,p3:5};
+function dpBuild(keepFrom){if(!TIX)return null;const P=dpParams();if(keepFrom)P.from=keepFrom;const days=[];for(let d=P.from;d<P.end&&days.length<400;d=addDays(d,1))days.push(d);
+  const N=days.length,c=[Math.round(N*.6),Math.round(N*.8),Math.round(N*.94)],ph=i=>i<c[0]?1:i<c[1]?2:i<c[2]?3:4;
+  const tpl=kTpl(P.st,P.en),bm=[tpl[1][1],tpl[3][1],tpl[5][1]],D={};
+  days.forEach((d,i)=>{D[d]={t:parseYmd(d).getDay()===0?'S':'W',ph:ph(i),b:[]}});
+  const q1={},q2={},pids=S.syl.map(p=>p.id);S.syl.forEach(p=>{q1[p.id]=[];q2[p.id]=[];p.ch.forEach(ch=>{const tps=TIX.ch[ch.id]||(S.csub||{})[ch.id]?ixTopics(ch.id):[{id:ch.id,ch:ch.id,words:400,whole:1}];let sum=0;
+    tps.forEach(t=>{const w=kW(t);sum+=w;if(!tpDone(t,'s'))q1[p.id].push({id:t.id,w,k:'s'})});
+    if(!(S.bb&&S.bb[ch.id]&&S.bb[ch.id].d))q1[p.id].push({id:ch.id,w:Math.max(30,Math.min(PRACT.includes(p.id)?150:100,sum*.35)),k:'bb'});
+    if(!(S.prog[ch.id]&&S.prog[ch.id].r1))q2[p.id].push({id:ch.id,w:Math.max(20,sum*.3),k:'r1'})})});
+  /* which three papers each day: the ones furthest behind their share, Accounts, Law and Tax first */
+  const assign=(q,phase)=>{const dem={},cr={};let tot=0;pids.forEach(p=>{dem[p]=q[p].reduce((a,x)=>a+x.w,0);tot+=dem[p];cr[p]=['p1','p2','p3'].includes(p)?.3:0});const per=pids.length>=3?3:pids.length,slots={};pids.forEach(p=>slots[p]=[]);if(!tot)return slots;
+    days.forEach((d,i)=>{if(ph(i)!==phase||D[d].t==='S')return;pids.forEach(p=>{if(dem[p]>0)cr[p]+=dem[p]/tot*per});
+      const pick=pids.filter(p=>dem[p]>0).sort((a,b)=>cr[b]-cr[a]).slice(0,per).sort((a,b)=>(KORD[a]??9)-(KORD[b]??9));
+      const ord=pick.length===3&&pick.filter(p=>KORD[p]>=3&&KORD[p]<=4).length===0?[pick[0],pick[2],pick[1]]:pick;
+      ord.forEach((p,bi)=>{cr[p]-=1;slots[p].push([d,bi]);D[d].b.push([bi,p,[]])});D[d].b.sort((x,y)=>x[0]-y[0])});return slots};
+  const fill=(q,phase)=>{const sl=assign(q,phase);Object.keys(q).forEach(p=>{const ds=sl[p],items=q[p];if(!ds||!ds.length||!items.length)return;
+    const cap=ds.reduce((a,[d,bi])=>a+bm[bi],0),dem=items.reduce((a,x)=>a+x.w,0)||1,f=Math.min(2,cap/dem);let di=0,left=bm[ds[0][1]];
+    for(const x of items){let m=x.w*f,part=0;while(m>2&&di<ds.length){const [d,bi]=ds[di],take=Math.min(m,left);D[d].b.find(b=>b[0]===bi&&b[1]===p)[2].push([x.id,Math.max(5,Math.round(take/5)*5),x.k,part++]);m-=take;left-=take;if(left<10){di++;left=di<ds.length?bm[ds[di][1]]:0}}if(di>=ds.length)break}})};
+  fill(q1,1);fill(q2,2);
+  let k3=0,k4=0;days.forEach(d=>{const X=D[d];if(X.t==='S')return;if(X.ph===3)X.m=['p1','p2','p3','p4','p5','p6'][k3++%6];if(X.ph===4)X.m=['p1','p2','p3','p4','p5','p6'][k4++%6]});
+  return {v:2,built:ymd(),from:P.from,end:P.end,st:P.st,en:P.en,ph:[days[0],days[c[0]],days[c[1]],days[c[2]]].map(x=>x||P.end),days:D}}
+function dpEnsure(){if(!TIX)return false;if(!S.dp||!S.dp.days||S.dp.v!==2){S.dp=dpBuild();save()}return true}
+/* slots for one day of the default plan */
+function dpSlots(d){const P=S.dp,D=P&&P.days[d];if(!D)return [];let t=hm(P.st);const out=[];
+  const add=(k,m,o)=>{if(m<=0)return;out.push(Object.assign({s:hhmm(t),e:hhmm(t+m),k},o||{}));t+=m};
+  const it=a=>({id:a[0],m:a[1],k:a[2],part:a[3]});
+  if(D.t==='S'){add('warm',30,{title:'Weekly recall: flashcards and Daily 5'});add('test',120,{title:'Weekly test: MCQs and two written answers from this week'});add('brk',30,{title:'Break'});add('catch',150,{title:'Catch up: anything left from this week'});add('brk',60,{title:'Lunch'});add('bb',120,{title:'Book-back questions you still owe'});add('brk',15,{title:'Tea break'});add('wrap',45,{title:'Look at next week and send remarks to Kristen'});return out}
+  if(D.ph===3){const p=D.m;add('warm',30,{title:'Recall: formulas and key sections'});add('rev',210,{p,title:'Revision 2: '+pShort(p)+', the chapters you are weakest in'});add('brk',30,{title:'Break'});add('rev',90,{p,title:'Revision 2: '+pShort(p)+', past-paper favourites'});add('brk',90,{title:'Lunch and rest'});add('mock',180,{p,title:'Full paper under exam time: '+pShort(p)+' (a past paper or MTP)'});add('check',60,{p,title:'Check your answers with the suggested answers'});return out}
+  if(D.ph===4){const p=D.m;add('warm',30,{title:'Recall: yesterday'});add('rev',150,{p,title:'Revision 3: '+pShort(p)+', first half of the chapters'});add('brk',30,{title:'Break'});add('rev',120,{p,title:'Revision 3: '+pShort(p)+', second half'});add('brk',60,{title:'Lunch'});add('rev',150,{p,title:'Revision 3: '+pShort(p)+', formats, formulas and sections'});add('brk',15,{title:'Tea break'});add('prac',60,{p,title:'MCQs from the whole paper'});add('wrap',30,{title:'Light reading, then rest'});return out}
+  const tpl=kTpl(P.st,P.en);tpl.forEach(([k,m,lab])=>{
+    if(k[0]==='b'&&k.length===2){const bi=+k[1],B=D.b.find(b=>b[0]===bi);if(!B){add('study',m,{title:D.ph===2?'Revision 1: your weakest chapter':'Practice: questions from chapters you have studied'});return}const p=B[1],its=B[2].map(it);add('study',m,{p,items:its,title:its.length?'':(D.ph===2?'Revision 1: ':'Practice: ')+pShort(p)+(D.ph===2?', and RTP questions':', questions from chapters you have studied')})}
+    else if(k==='warm')add(k,m,{title:'Warm up: recall yesterday (Daily 5)'});
+    else if(k==='brk')add(k,m,{title:lab});
+    else if(k==='prac')add(k,m,{title:D.ph===2?'RTP or MTP questions: '+D.b.map(b=>pShort(b[1])).join(', '):'Book-back and practice questions on today\'s topics'});
+    else if(k==='test')add(k,m,{title:'Today\'s test: MCQs and one written answer'});
+    else if(k==='wrap')add(k,m,{title:'Revise the day and write remarks for Kristen'})});
+  return out}
+
+/* ----- Kristen's plans: from mentor/feed.json, or from a link she opens ----- */
+let KF=null,KFT=0;try{KF=JSON.parse(localStorage.getItem('caplanner.feed')||'null')}catch(e){}
+KF=KF||{file:null,links:{}};
+const kKeep=()=>{try{localStorage.setItem('caplanner.feed',JSON.stringify(KF))}catch(e){}};
+async function kFetch(force){if(!force&&Date.now()-KFT<3e5)return;KFT=Date.now();try{const r=await fetch('mentor/feed.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const was=JSON.stringify(KF.file);KF.file=j;kKeep();if(was!==JSON.stringify(j)&&route()==='today')myKeep()}catch(e){}}
+function kDay(d){const a=KF.file&&KF.file.days&&KF.file.days[d],b=KF.links&&KF.links[d];if(a&&b)return (b.ts||0)>(a.ts||0)?b:a;return a||b||null}
+const kName=()=>(KF.file&&KF.file.from)||'Kristen';
+function kSlots(day){let t=hm(day.start||'06:30');return (day.slots||[]).map(x=>{const s=x.s||hhmm(t),e=x.e||hhmm(hm(s)+(+x.m||30));t=hm(e);return {s,e,k:x.k||'study',p:x.p||'',title:x.title||'',note:x.note||'',items:(x.tids||[]).map(id=>({id,k:'s'}))}})}
+/* her own changes to a day (removed slots, added slots, a new start time) */
+function daySlots(d,src){const ed=(S.kedit||{})[d+':'+src];if(ed)return ed;if(src==='k'){const k=kDay(d);return k?kSlots(k):[]}return dpSlots(d)}
+function dayPick(d){const c=(S.pchoice||{})[d];if(c==='k'&&!kDay(d))return 'd';return c||(kDay(d)?'k':'d')}
+const skey=sl=>sl.s+'|'+sl.k+'|'+(sl.p||'');
+const KK={warm:'Warm up',study:'Study',brk:'Break',prac:'Practice',test:'Test',wrap:'Wrap up',rev:'Revision',mock:'Mock paper',check:'Check',bb:'Book-back',catch:'Catch up',pyq:'Past paper',rtp:'RTP',mtp:'MTP',other:'Other'};
+function itemDone(x){if(x.k==='bb')return !!(S.bb&&S.bb[x.id]&&S.bb[x.id].d);if(x.k==='r1')return !!(S.prog[x.id]&&S.prog[x.id].r1);const t=tInfo(x.id);return tpDone(t,'s')}
+function itemLabel(x){const t=tInfo(x.id);if(x.k==='bb')return 'Book-back questions: '+(chTag(t.ch)?chTag(t.ch)+' ':'')+chapName(t.ch).replace(/^.*?:\s*/,'');if(x.k==='r1')return 'Revise: '+(chTag(t.ch)?chTag(t.ch)+' ':'')+chapName(t.ch).replace(/^.*?:\s*/,'');return t.title+(x.part?' (continued)':'')}
+function kItem(x,d,src,si,ii,edit){const t=tInfo(x.id),on=itemDone(x),key=[d,src,si,ii].join('|');
+  return `<div class="kit${on?' on':''}"><button class="cell" role="checkbox" aria-checked="${on}" aria-label="Done: ${esc(itemLabel(x))}" data-kitem="${esc(x.id)}|${x.k||'s'}">${tick}</button><div class="t"><span>${esc(itemLabel(x))}</span><small>${esc([chTag(t.ch),x.m?fmtMin(x.m):''].filter(Boolean).join(' · '))}${t.hidden?' · you hid this subsection':''}</small></div>${x.k==='bb'?`<button class="btn sm ghost" data-go="papers" data-bbch="${esc(t.ch)}">Open</button>`:`<button class="btn sm" data-kread="${esc(t.p)}|${esc(t.ch)}|${esc(x.id)}">Read</button>`}${edit?`<button class="x" data-kxi="${key}" aria-label="Remove from this day">&times;</button>`:''}</div>`}
+function kSlotRows(d,src,edit){const L=daySlots(d,src),now=d===ymd()?nowHM():-1,dn=(S.kdone||{})[d+':'+src]||{};
+  if(!L.length)return '<p class="empty">Nothing planned for this day.</p>';
+  return `<ol class="ktt">${L.map((sl,i)=>{const cur=now>=hm(sl.s)&&now<hm(sl.e),brk=sl.k==='brk',pc=sl.p?pcol(sl.p):'var(--line)',head=sl.title||((sl.items||[]).length?'':sl.p?pShort(sl.p):KK[sl.k]||'Study');
+    return `<li class="kslot${brk?' brk':''}${cur?' now':''}${dn[skey(sl)]?' done':''}" style="--pc:${pc}"><div class="kt num">${esc(ampm(sl.s).replace(/ (am|pm)$/,''))}<small>${esc(ampm(sl.e))}</small></div><div class="kb"><div class="row sp" style="gap:6px;align-items:flex-start"><div style="flex:1;min-width:0">${sl.p?`<span class="chip" style="--pc:${pc}"><i></i>${esc(pShort(sl.p))}</span> `:''}<span class="kk">${esc(KK[sl.k]||'')}</span>${cur?' <span class="pill ok">Now</span>':''}${head?`<div class="kh">${esc(head)}</div>`:''}${sl.note?`<p class="sub" style="margin:2px 0 0;white-space:pre-wrap">${esc(sl.note)}</p>`:''}</div>${brk?'':`<button class="cell" role="checkbox" aria-checked="${!!dn[skey(sl)]}" aria-label="This block is done" data-kslot="${d}|${src}|${i}">${tick}</button>`}${edit?`<button class="x" data-kxs="${d}|${src}|${i}" aria-label="Remove this block">&times;</button>`:''}</div>
+      ${(sl.items||[]).length?`<div class="kits">${sl.items.map((x,ii)=>kItem(x,d,src,i,ii,edit)).join('')}</div>`:''}</div></li>`}).join('')}</ol>`}
+/* today's questions: Kristen's, then the question bank's questions for today's topics */
+async function kQs(d,src){const day=src==='k'?kDay(d):null,L=daySlots(d,src),ids=[];L.forEach(s=>(s.items||[]).forEach(x=>{if((x.k||'s')==='s')ids.push(x.id)}));
+  const mc=[],wr=[];((day&&day.mcq)||[]).forEach((q,i)=>{if(q&&q.q&&Array.isArray(q.options)&&q.options.length===4)mc.push(Object.assign({id:'k-'+d+'-'+i,concept:q.concept||'Kristen\'s question'},q,{answer:+q.answer||0,why:q.why||''}))});
+  ((day&&day.wr)||[]).forEach(q=>{if(q&&q.q)wr.push({q:q.q,a:q.a||'',marks:+q.marks||0,p:q.p||'',src:kName()})});
+  const chs=[...new Set(ids.map(id=>String(id).split('~')[0]).filter(hasPack))];
+  for(const ch of chs){try{await tpLoad(ch.slice(0,2),ch)}catch(e){}}
+  ids.forEach(id=>{const t=tpFind(id);if(!t)return;shuffle(t.mcq.slice()).slice(0,4).forEach(q=>{if(!mc.some(x=>x.q===q.q))mc.push(Object.assign({},q,{p:t.p,ch:t.ch}))});const w=t.wr[0];if(w&&wr.length<6&&!wr.some(x=>x.q===w.q))wr.push({q:w.q,a:w.a,marks:w.marks||0,p:t.p,title:w.title})});
+  return {mc:mc.slice(0,25),wr}}
+function kdayCard(t){const ok=!!TIX;if(!ok){tixLoad().then(()=>{dpEnsure();if(route()==='today')myKeep()}).catch(()=>{});return `<section class="card kday" id="kday"><h2>Today's plan</h2><p class="sub">Loading your plan...</p></section>`}
+  dpEnsure();kFetch();const kd=kDay(t),src=dayPick(t),edit=kEdit===t,L=daySlots(t,src),ps=[...new Set(L.filter(s=>s.p&&(s.items||[]).length).map(s=>s.p))];
+  const out=(S.outbox||[]).filter(x=>!x.sent).length,dayN=S.dp?daysBetween(S.dp.from,t)+1:0,tot=S.dp?daysBetween(S.dp.from,S.dp.end):0;
+  const head=src==='k'?'Message from '+esc(kName()):src==='m'?'Your own plan today':'Today\'s plan';
+  return `<section class="card kday" id="kday"><div class="row sp" style="align-items:flex-start"><div><h2>${head}</h2><p class="sub" style="margin:2px 0 0">${dayN>0&&dayN<=tot?'Day <span class="num">'+dayN+'</span> of <span class="num">'+tot+'</span> · ':''}${src==='k'?'Plan from '+esc(kName()):src==='m'?'Picked by you':'Your default plan'}</p></div>
+    <div class="chips" role="radiogroup" aria-label="Which plan to follow today" id="kpick"><button class="chip" aria-pressed="${src==='k'}" data-kpick="k" ${kd?'':'disabled title="No plan from '+esc(kName())+' for today yet"'}>${esc(kName())}'s plan</button><button class="chip" aria-pressed="${src==='d'}" data-kpick="d">Default plan</button><button class="chip" aria-pressed="${src==='m'}" data-kpick="m">My own plan</button></div></div>
+    ${src==='k'&&kd.msg?`<div class="kmsg">${esc(kd.msg)}</div>`:''}
+    ${src==='d'&&!kd?`<p class="sub">No plan from ${esc(kName())} for today yet, so this is your default plan. Send him your topics from Plan, Make my own plan.</p>`:''}
+    ${src==='m'?`<p class="sub">You chose your own plan for today. It is in the card below. ${(myGet(t)||{picks:[]}).picks.length?'':'<button class="btn sm" data-go="plan" data-ptab2="mine">Make my own plan</button>'}</p>`:`
+    ${ps.length?`<div class="kps">${ps.map(p=>{const tp=[];L.filter(s=>s.p===p).forEach(s=>(s.items||[]).forEach(x=>tp.push(x)));const chs=[...new Set(tp.map(x=>tInfo(x.id).ch))];return `<div class="kp" style="--pc:${pcol(p)}"><span class="chip" style="--pc:${pcol(p)}"><i></i>${esc(pShort(p))}</span><span class="sub">${esc(chs.map(c=>chTag(c)).filter(Boolean).join(', '))} · <span class="num">${tp.length}</span> ${tp.length===1?'item':'items'}</span></div>`}).join('')}</div>`:''}
+    <div class="row sp" style="margin-top:12px"><h3 style="margin:0">Timetable</h3><div class="row">${edit?`<label class="f" style="flex-direction:row;align-items:center;gap:6px">Start<input type="time" id="kStart" value="${esc(L[0]?L[0].s:'06:30')}" style="width:auto"></label><button class="btn sm pri" id="kEditDone">Done</button>`:`<button class="btn sm ghost" id="kEdit">Change my day</button>`}</div></div>
+    ${kSlotRows(t,src,edit)}
+    ${edit?`<form class="row kadd" id="kAdd" style="margin-top:10px;align-items:flex-end"><label class="f">From<input type="time" name="s" required value="${esc(L.length?L[L.length-1].e:'06:30')}"></label><label class="f">To<input type="time" name="e" required value="${esc(hhmm(hm(L.length?L[L.length-1].e:'06:30')+30))}"></label><label class="f">Paper<select name="p"><option value="">None</option>${S.syl.map(p=>`<option value="${p.id}">${esc(p.short)}</option>`).join('')}</select></label><label class="f" style="flex:1 1 180px">What<input name="t" required maxlength="80" placeholder="Like: RTP sums, or a walk"></label><button class="btn sm">Add a block</button></form>${(S.kedit||{})[t+':'+src]?'<button class="btn sm ghost" id="kReset" style="margin-top:8px">Undo all my changes to today</button>':''}`:''}
+    <div class="row" style="margin-top:14px"><button class="btn pri" id="kTest">Start today's test</button>${kd&&kd.files&&kd.files.length&&src==='k'?kd.files.map(f=>`<a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name||'PDF from '+kName())}</a>`).join(''):''}<button class="btn ghost" id="kWr">${kWrOpen?'Hide':'Written questions'}</button></div>
+    <div id="kWrBox">${kWrOpen?kWrHtml():''}</div>`}
+    <details class="krem" ${kRemOpen?'open':''}><summary>Remarks for ${esc(kName())}${out?' · <span class="num">'+out+'</span> to send':''}</summary>
+      <textarea id="kRem" placeholder="How did today go? What should change tomorrow? Which topic do you want next?" style="margin-top:8px"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="kRemSave">Save remark</button><button class="btn sm pri" id="kSendBtn" ${out?'':'disabled'}>Send to ${esc(kName())}${out?' (<span class="num">'+out+'</span>)':''}</button></div></details>
+  </section>`}
+let kEdit=null,kWrOpen=false,kWrL=null,kRemOpen=false;
+function kWrHtml(){if(!kWrL)return '<p class="sub">Finding questions for today\'s topics...</p>';if(!kWrL.length)return '<p class="empty">No written questions for today\'s topics yet.</p>';
+  return kWrL.map((q,i)=>`<div class="q"><div class="row sp" style="align-items:flex-start"><strong style="flex:1;white-space:pre-wrap">Q${i+1}. ${esc(q.q)}</strong>${q.marks?`<span class="pill num">${q.marks} marks</span>`:''}</div>${q.p?`<span class="chip" style="--pc:${pcol(q.p)}"><i></i>${esc(pShort(q.p))}</span>`:''}${q.src?` <span class="sub">from ${esc(q.src)}</span>`:''}<p class="sub">Write the answer on paper first, then compare.</p><details><summary>Show the model answer</summary><div style="white-space:pre-wrap;margin-top:6px">${esc(q.a||'No model answer was given.')}</div></details></div>`).join('')}
+function kEditSlots(d,src){S.kedit=S.kedit||{};const key=d+':'+src;if(!S.kedit[key])S.kedit[key]=JSON.parse(JSON.stringify(daySlots(d,src)));return S.kedit[key]}
+function bindKday(){const t=ymd(),src=dayPick(t);
+  $$('[data-kpick]').forEach(b=>b.onclick=()=>{S.pchoice=S.pchoice||{};S.pchoice[t]=b.dataset.kpick;save();myKeep();pet('yay')});
+  $$('[data-ptab2]').forEach(b=>b.addEventListener('click',()=>{planTab=b.dataset.ptab2}));
+  $$('[data-kread]').forEach(b=>b.onclick=()=>{const [p,ch,id]=b.dataset.kread.split('|');if(id.includes('~'))openTopic(p,ch,id,'today');else openLesson(p,ch)});
+  $$('[data-bbch]').forEach(b=>b.addEventListener('click',()=>{papTab='bb';papP=b.dataset.bbch.slice(0,2)}));
+  $$('[data-kitem]').forEach(b=>b.onclick=async()=>{const [id,k]=b.dataset.kitem.split('|'),on=b.getAttribute('aria-checked')!=='true';
+    if(k==='bb'){S.bb=S.bb||{};if(on)S.bb[id]=Object.assign({},S.bb[id],{d:ymd()});else if(S.bb[id])delete S.bb[id].d}
+    else if(k==='r1')setRound(id,'r1',on?ymd():null);
+    else if(id.includes('~'))await tpMark(id,'s',on);else setRound(id,'s',on?ymd():null);
+    save();myKeep();if(on)pet('yay')});
+  $$('[data-kslot]').forEach(b=>b.onclick=()=>{const [d,s,i]=b.dataset.kslot.split('|'),sl=daySlots(d,s)[+i];if(!sl)return;const k=skey(sl);S.kdone=S.kdone||{};const m=S.kdone[d+':'+s]=S.kdone[d+':'+s]||{};m[k]=!m[k];save();myKeep();if(m[k])pet('yay')});
+  const e=$('#kEdit');if(e)e.onclick=()=>{kEdit=t;myKeep()};
+  const ed=$('#kEditDone');if(ed)ed.onclick=()=>{kEdit=null;myKeep()};
+  const ks=$('#kStart');if(ks)ks.onchange=()=>{const L=kEditSlots(t,src);if(!L.length)return;const sh=hm(ks.value)-hm(L[0].s);L.forEach(x=>{x.s=hhmm(hm(x.s)+sh);x.e=hhmm(hm(x.e)+sh)});save();myKeep();toast('Moved your day to start at '+ampm(ks.value))};
+  $$('[data-kxs]').forEach(b=>b.onclick=()=>{const [d,s,i]=b.dataset.kxs.split('|'),L=kEditSlots(d,s);const x=L.splice(+i,1)[0];save();myKeep();if(x)toast('Removed: '+(x.title||KK[x.k]||'block'))});
+  $$('[data-kxi]').forEach(b=>b.onclick=()=>{const [d,s,si,ii]=b.dataset.kxi.split('|'),L=kEditSlots(d,s),sl=L[+si];if(sl&&sl.items){const x=sl.items.splice(+ii,1)[0];save();myKeep();if(x)toast('Removed: '+itemLabel(x))}});
+  const ka=$('#kAdd');if(ka)ka.onsubmit=ev=>{ev.preventDefault();const f=new FormData(ka),L=kEditSlots(t,src);const s=f.get('s'),en=f.get('e');if(hm(en)<=hm(s))return toast('The end time must be after the start');L.push({s,e:en,k:f.get('p')?'study':'other',p:f.get('p'),title:String(f.get('t')).trim().slice(0,80),items:[]});L.sort((a,b)=>hm(a.s)-hm(b.s));save();myKeep();toast('Added to today')};
+  const kr=$('#kReset');if(kr)kr.onclick=()=>{delete S.kedit[t+':'+src];save();myKeep();toast('Back to the plan as it was')};
+  const kt=$('#kTest');if(kt)kt.onclick=async()=>{kt.disabled=true;kt.textContent='Picking questions...';const Q=await kQs(t,src);if(!Q.mc.length){kt.disabled=false;kt.textContent='Start today\'s test';toast('No MCQs for today\'s topics yet. Try Practice for the chapter.');return}
+    mcq={p:'',ch:'',qs:shuffle(Q.mc).map(q=>Object.assign({},q,{pick:null})),saved:false,daily:true,title:'Today\'s test: '+Q.mc.length+' MCQs on today\'s topics'};prView='mcq';go('practice')};
+  const kw=$('#kWr');if(kw)kw.onclick=async()=>{kWrOpen=!kWrOpen;if(kWrOpen&&!kWrL){myKeep();const Q=await kQs(t,src);kWrL=Q.wr}myKeep()};
+  const det=$('.krem');if(det)det.ontoggle=()=>{kRemOpen=det.open};
+  const rs=$('#kRemSave');if(rs)rs.onclick=()=>{const v=$('#kRem').value.trim();if(!v)return toast('Write a remark first');kNote('remark',{date:t,text:v.slice(0,2000)});kRemOpen=true;myKeep();toast('Saved. Press Send when you are ready')};
+  const sb=$('#kSendBtn');if(sb)sb.onclick=()=>kSend()}
+
+/* ----- notes for Kristen: saved here, sent together as one message ----- */
+function kNote(kind,o){S.outbox=S.outbox||[];S.outbox.push(Object.assign({id:uid(),ts:Date.now(),kind,sent:0},o));if(S.outbox.length>300)S.outbox=S.outbox.slice(-300);save()}
+const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))}};
+async function kPack(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));if(window.CompressionStream){try{const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u.enc(new Uint8Array(await new Response(cs).arrayBuffer()))}catch(e){}}return 'j'+b64u.enc(raw)}
+async function kUnpack(code){code=String(code||'').trim();const m=code.match(/[#&?](?:in|tok)=([zj][A-Za-z0-9_-]+)/);if(m)code=m[1];else{const n=code.match(/\b([zj][A-Za-z0-9_-]{24,})/);if(n)code=n[1]}code=code.replace(/\s+/g,'');
+  const u8=b64u.dec(code.slice(1));let raw=u8;if(code[0]==='z'){if(!window.DecompressionStream)throw new Error('This browser is too old to open the code');raw=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+  return JSON.parse(new TextDecoder().decode(raw))}
+function kLine(x){const ts=(x.tids||[]).map(id=>{const t=tInfo(id);return (chTag(t.ch)?chTag(t.ch)+' ':'')+t.title});
+  if(x.kind==='req')return 'Plan request'+(x.date?' for '+nice(x.date):'')+(x.start?', start '+ampm(x.start):'')+(x.hours?', '+x.hours+' h':'')+(ts.length?'. Topics: '+ts.join('; '):'')+(x.text?'. Note: '+x.text:'');
+  if(x.kind==='remark')return 'Remark'+(x.date?' ('+nice(x.date)+')':'')+': '+x.text;
+  if(x.kind==='sub')return 'Subsection change: '+x.text;
+  if(x.kind==='file')return 'File: '+x.name+(x.text?' ('+Math.round(x.text.length/1000)+'k characters of text)':'');
+  return x.text||''}
+async function kSend(){const L=(S.outbox||[]).filter(x=>!x.sent);if(!L.length)return toast('Nothing new to send');
+  const items=L.map(x=>{const o=Object.assign({},x);delete o.sent;if(o.text&&o.text.length>6000)o.text=o.text.slice(0,6000)+' [cut]';return o});
+  const code=await kPack({t:'s2m',v:1,from:S.settings.name||'Student',ts:Date.now(),items}),link=LIVE+'#tok='+code;
+  const text='Study planner: '+L.length+(L.length>1?' notes':' note')+' for '+kName()+'\n'+L.map(x=>'- '+kLine(x)).join('\n')+'\n\nOpen in the planner as mentor: '+link;
+  const done=()=>{L.forEach(x=>x.sent=Date.now());save();myKeep()};
+  if(navigator.share){try{await navigator.share({title:'For '+kName(),text});done();toast('Sent');return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text);done();toast('Copied. Paste it in your chat with '+kName())}catch(e){kShow('Send this to '+kName(),text);done()}}
+function kShow(title,text){let m=$('#kShow');if(!m){m=document.createElement('div');m.id='kShow';m.className='kshow';document.body.appendChild(m)}
+  m.innerHTML=`<div class="card"><div class="row sp"><h2>${esc(title)}</h2><button class="x" id="kShowX" aria-label="Close">&times;</button></div><p class="sub">Select all, copy, and paste it into a chat.</p><textarea readonly style="min-height:160px">${esc(text)}</textarea></div>`;m.hidden=false;$('#kShowX').onclick=()=>{m.hidden=true};const ta=$('textarea',m);ta.focus();ta.select()}
+/* links: #in=... brings Kristen's plans in; #tok=... brings her notes into the mentor inbox */
+let kIn=false;
+function kHashIn(){const h=location.hash;if(kIn||!/^#(in|tok)=/.test(h))return false;kIn=true;
+  kUnpack(h).then(o=>{if(o.t==='m2s'){KF.links=KF.links||{};Object.keys(o.days||{}).forEach(d=>{KF.links[d]=Object.assign({},o.days[d],{ts:o.ts})});if(o.goals)KF.lgoals=o.goals;kKeep();history.replaceState(null,'','#today');toast('Plan from '+(o.from||'Kristen')+' added: '+Object.keys(o.days||{}).map(nice).join(', '))}
+    else if(o.t==='s2m'){mInbox(o);history.replaceState(null,'','#mentor');toast('Her notes are in your mentor inbox')}
+    else throw new Error('x')}).catch(()=>{history.replaceState(null,'','#today');toast('That link could not be read. Ask for it again.')}).then(()=>{kIn=false;render()});
+  return true}
+/* ----- Plan > 140-day plan ----- */
+let lpDay=null,lpArm=0;
+const PHN=['First study and book-back questions','Revision 1, RTP and MTP','Revision 2 and full mock papers','Revision 3 and rest'];
+function dpGoals(){const P=S.dp,fin={},r1={},mk={};if(!P)return [];Object.keys(P.days).sort().forEach(d=>{const D=P.days[d],m=d.slice(0,7);(D.b||[]).forEach(([bi,p,its])=>its.forEach(([id,mm,k])=>{const ch=k==='s'?tInfo(id).ch:id;if(k==='r1')r1[ch]=d;else fin[ch]=d}));if(D.m)(mk[m]=mk[m]||{})[D.m]=1});
+  const months=[];for(let m=P.from.slice(0,7);m<=P.end.slice(0,7);m=addDays(m+'-01',32).slice(0,7))months.push(m);
+  return months.map(m=>{const row={m,papers:[]};S.syl.forEach(p=>{const a=p.ch.filter(c=>fin[c.id]&&fin[c.id].slice(0,7)===m),b=p.ch.filter(c=>r1[c.id]&&r1[c.id].slice(0,7)===m);if(a.length||b.length||(mk[m]&&mk[m][p.id]))row.papers.push({p:p.id,study:a.map(c=>c.id),rev:b.map(c=>c.id),mock:!!(mk[m]&&mk[m][p.id])})});return row})}
+const monthName=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const chRange=ids=>{const tags=ids.map(chTag).filter(Boolean);if(!tags.length)return ids.length+' chapters';return tags.length>2?tags[0]+' to '+tags[tags.length-1]+' ('+tags.length+')':tags.join(', ')};
+function vLong(){if(!TIX){tixLoad().then(()=>{dpEnsure();if(route()==='plan')myKeep()}).catch(()=>{});return '<section class="card"><p class="sub">Loading the plan...</p></section>'}
+  dpEnsure();const P=S.dp,t=ymd(),d=lpDay||(t<P.from?P.from:t),N=daysBetween(P.from,P.end),n=daysBetween(P.from,t)+1,ph=P.ph.concat([P.end]);
+  const kg=(KF.file&&KF.file.goals)||KF.lgoals||null,goals=dpGoals(),done=x=>x.every(id=>S.prog[id]&&S.prog[id].s);
+  return `<section class="card"><div class="row sp" style="align-items:flex-start"><div><h2>Your ${N}-day plan</h2><p class="sub" style="margin:2px 0 0">${nice(P.from)} to ${nice(addDays(P.end,-1))}${n>0&&n<=N?' · today is day <span class="num">'+n+'</span>':''}${S.settings.exam?' · exam '+nice(S.settings.exam):''}</p></div></div>
+    <div class="phbar" role="list">${[0,1,2,3].map(i=>{const a=ph[i],b=ph[i+1],w=Math.max(1,daysBetween(a,b)),cur=t>=a&&t<b;return `<div role="listitem" class="ph${cur?' cur':''}" style="flex:${w}"><b>${i+1}</b><span>${esc(PHN[i])}</span><small class="num">${nice(a)}, ${w} days</small></div>`}).join('')}</div>
+    <p class="sub">Each day has three papers: a numbers paper in the morning, a theory paper at midday and one more after lunch. Papers with more to cover, like Tax, come up more often. Sundays are for the weekly test, catch-up and book-back questions. Each chapter ends with its book-back questions.</p>
+    <div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Day starts<input type="time" id="lpSt" value="${esc(P.st)}"></label><label class="f">Day ends<input type="time" id="lpEn" value="${esc(P.en)}"></label><button class="btn${lpArm?' pri':''}" id="lpRe">${lpArm?'Tap again to rebuild':'Rebuild from today'}</button><button class="btn ghost" data-go="prefs">Exam date</button></div>
+    <p class="note-ai">Rebuild spreads whatever you have not ticked yet over the days left. Ticked topics and chapters are skipped. ${S.settings.exam?'':'The plan runs '+N+' days because no exam date is set.'}</p></section>
+  ${kg&&kg.length?`<section class="card" style="margin-top:16px"><h2>Goals from ${esc(kName())}</h2><div class="list">${kg.map(g=>`<div class="it"><div class="t"><span>${esc(g.title||g.text||'')}</span><small>${esc(g.by?'By '+nice(g.by):g.month?monthName(g.month):'')}</small></div></div>`).join('')}</div></section>`:''}
+  <section class="card" style="margin-top:16px"><h2>Month by month</h2><p class="sub">What to finish by the end of each month to stay on track.</p>
+    <div class="mgoals">${goals.filter(g=>g.papers.length).map(g=>`<div class="mg${t.slice(0,7)===g.m?' cur':''}"><h3>${esc(monthName(g.m))}</h3>${g.papers.map(x=>`<div class="row" style="gap:6px;margin-top:6px;align-items:flex-start"><span class="chip" style="--pc:${pcol(x.p)}"><i></i>${esc(pShort(x.p))}</span><span class="sub" style="flex:1;margin:0">${[x.study.length?'Finish '+esc(chRange(x.study))+(done(x.study)?' (done)':''):'',x.rev.length?'Revise '+esc(chRange(x.rev)):'',x.mock?'Mock papers':''].filter(Boolean).join(' · ')}</span></div>`).join('')}</div>`).join('')}</div></section>
+  <section class="card" style="margin-top:16px"><div class="row sp"><h2>Any day</h2><div class="row"><button class="btn sm ghost" data-lpd="-1" aria-label="Previous day">&larr;</button><input type="date" id="lpDate" value="${esc(d)}" min="${esc(P.from)}" max="${esc(addDays(P.end,-1))}" style="width:auto"><button class="btn sm ghost" data-lpd="1" aria-label="Next day">&rarr;</button></div></div>
+    <p class="sub">${nice(d)}${P.days[d]?' · '+(P.days[d].t==='S'?'Review day':P.days[d].ph>2?'Phase '+P.days[d].ph+': '+pShort(P.days[d].m):P.days[d].b.map(b=>pShort(b[1])).join(', ')):''}${kDay(d)?' · '+esc(kName())+' has sent a plan for this day':''}</p>
+    ${kSlotRows(d,'d',false)}</section>`}
+function bindLong(){const P=S.dp;if(!P)return;
+  const st=$('#lpSt'),en=$('#lpEn');[st,en].forEach(x=>x&&(x.onchange=()=>{if(hm(en.value)-hm(st.value)<360)return toast('Leave at least 6 hours between start and end');S.dpSet=Object.assign({},S.dpSet,{st:st.value,en:en.value,from:P.from});S.dp=Object.assign(S.dp,{st:st.value,en:en.value});save();myKeep();toast('Times changed. Topics stay on the same days.')}));
+  const re=$('#lpRe');if(re)re.onclick=()=>{if(!lpArm){lpArm=1;myKeep();setTimeout(()=>{if(lpArm){lpArm=0;if(route()==='plan')myKeep()}},4000);return}lpArm=0;const old=S.dp,t=ymd(),keep={};if(old)Object.keys(old.days).forEach(d=>{if(d<t)keep[d]=old.days[d]});S.dpSet=Object.assign({},S.dpSet,{from:old&&old.from<t?old.from:t});const nw=dpBuild(t>(old?old.from:t)?t:null);if(!nw)return;nw.from=S.dpSet.from;Object.assign(nw.days,keep);nw.ph=old&&old.from<t?old.ph.map((x,i)=>i===0?old.ph[0]:x):nw.ph;S.dp=nw;save();myKeep();toast('Rebuilt from today with what is left');pet('yay')};
+  $$('[data-lpd]').forEach(b=>b.onclick=()=>{const d=addDays($('#lpDate').value,+b.dataset.lpd);if(d<P.from||d>=P.end)return;lpDay=d;myKeep()});
+  const ld=$('#lpDate');if(ld)ld.onchange=()=>{if(ld.value){lpDay=ld.value;myKeep()}};
+  bindKItems()}
+function bindKItems(){$$('[data-kread]').forEach(b=>b.onclick=()=>{const [p,ch,id]=b.dataset.kread.split('|');if(id.includes('~'))openTopic(p,ch,id,route());else openLesson(p,ch)});
+  $$('[data-bbch]').forEach(b=>b.addEventListener('click',()=>{papTab='bb';papP=b.dataset.bbch.slice(0,2)}));
+  $$('[data-kitem]').forEach(b=>b.onclick=async()=>{const [id,k]=b.dataset.kitem.split('|'),on=b.getAttribute('aria-checked')!=='true';
+    if(k==='bb'){S.bb=S.bb||{};if(on)S.bb[id]=Object.assign({},S.bb[id],{d:ymd()});else if(S.bb[id])delete S.bb[id].d}
+    else if(k==='r1')setRound(id,'r1',on?ymd():null);else if(id.includes('~'))await tpMark(id,'s',on);else setRound(id,'s',on?ymd():null);
+    save();myKeep();if(on)pet('yay')});
+  $$('[data-kslot]').forEach(b=>b.onclick=()=>{const [d,s,i]=b.dataset.kslot.split('|'),sl=daySlots(d,s)[+i];if(!sl)return;const k=skey(sl);S.kdone=S.kdone||{};const m=S.kdone[d+':'+s]=S.kdone[d+':'+s]||{};m[k]=!m[k];save();myKeep();if(m[k])pet('yay')})}
+
+/* ----- Plan > Make my own plan: ask Kristen to plan these topics ----- */
+let kaText='',kaDate=null;
+function kAskCard(){const d=kaDate||myD(),M=myGet(myD()),picks=M?M.picks:[],un=(S.outbox||[]).filter(x=>!x.sent);
+  return `<section class="card" id="kask" style="margin-top:16px"><h2>Ask ${esc(kName())} to plan it</h2><p class="sub">Send ${esc(kName())} the topics you want to study. He sends back a timetable, the order to study them in, and questions to practise.</p>
+    <div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">For<input type="date" id="kaDate" value="${esc(d)}"></label><label class="f">I wake at<input type="time" id="kaSt" value="${esc((S.dpSet&&S.dpSet.st)||'06:30')}"></label><label class="f">Hours of study<input type="number" id="kaH" min="1" max="14" value="${esc(S.settings.hours||8)}"></label></div>
+    <p class="lbl" style="margin-top:10px">Topics</p>${picks.length?`<p class="sub" style="margin:0 0 6px">Your <span class="num">${picks.length}</span> picked ${picks.length===1?'topic goes':'topics go'} with it: ${esc(picks.slice(0,6).map(x=>x.t||tInfo(x.tid).title).join(', '))}${picks.length>6?' and more':''}.</p>`:`<p class="sub" style="margin:0 0 6px">Pick topics above, or type them here.</p>`}
+    <textarea id="kaText" placeholder="Type or paste topics, one per line. Like: AS 9 revenue recognition">${esc(kaText)}</textarea>
+    <div class="row" style="margin-top:8px"><label class="btn sm ghost" style="cursor:pointer">Read topics from a file<input type="file" id="kaFile" accept=".txt,.md,.pdf,text/plain,application/pdf" hidden></label><span class="sub" style="margin:0">A .txt list or a PDF with selectable text</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="kaAdd">Add to message</button><button class="btn pri" id="kaSend" ${un.length?'':'disabled'}>Send to ${esc(kName())}${un.length?' (<span class="num">'+un.length+'</span>)':''}</button></div>
+    ${un.length?`<div class="list" style="margin-top:10px">${un.map(x=>`<div class="it"><div class="t"><span>${esc(kLine(x)).slice(0,240)}</span><small>${new Date(x.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div><button class="x" data-kdel="${x.id}" aria-label="Remove">&times;</button></div>`).join('')}</div>`:''}
+    <p class="note-ai">Send opens your share menu (WhatsApp works). ${esc(kName())} taps the link to see it in his mentor inbox.</p></section>`}
+function bindKAsk(){if(!$('#kask'))return;const ta=$('#kaText');ta.oninput=()=>{kaText=ta.value};const dd=$('#kaDate');dd.onchange=()=>{kaDate=dd.value};
+  const fi=$('#kaFile');fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{toast('Reading '+f.name);const tx=(await readFile(f)).replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean).join('\n');if(!tx)return toast('No readable text in that file');kaText=(kaText?kaText+'\n':'')+tx.slice(0,4000);myKeep();toast('Added the text from '+f.name)}catch(e){toast(e.message||'Could not read the file')}};
+  $('#kaAdd').onclick=()=>{const d=$('#kaDate').value,M=myGet(myD()),tids=M?M.picks.map(x=>x.tid).filter(Boolean):[],tx=$('#kaText').value.trim();if(!tids.length&&!tx)return toast('Pick topics or type them first');
+    kNote('req',{date:d,start:$('#kaSt').value,hours:+$('#kaH').value||0,tids,text:tx.slice(0,4000)});kaText='';myKeep();toast('Added. Press Send when you are ready');pet('yay')};
+  $('#kaSend').onclick=()=>kSend();
+  $$('[data-kdel]').forEach(b=>b.onclick=()=>{S.outbox=(S.outbox||[]).filter(x=>x.id!==b.dataset.kdel);save();myKeep()})}
+
+/* ----- Papers: past papers, RTP, MTP and book-back questions ----- */
+let papTab='pyq',papP='p1',papF={};
+function papFiles(){return txs('f','readonly',s=>s.getAll()).then(L=>{papF={};(L||[]).forEach(x=>{papF[x.id]=x});return papF}).catch(()=>papF)}
+function papRow(kind,a,p){const key=kind+':'+a.k+':'+p,st=(S.pap||{})[key]||{},f=papF[key],url=a.u&&(a.u[p]||a.u._);
+  return `<div class="it pap${st.d?' on':''}"><button class="cell" role="checkbox" aria-checked="${!!st.d}" aria-label="Solved: ${esc(a.l)}" data-papdone="${key}">${tick}</button><div class="t"><span>${esc(a.l)}</span><small>${st.d?'Solved '+nice(st.d)+(st.sc?' · '+esc(st.sc):''):a.note?esc(a.note):'Not solved yet'}${f?' · saved here':''}</small></div>
+    ${url?`<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">ICAI</a>`:''}${f?`<button class="btn sm" data-papopen="${key}">Open</button>`:`<label class="btn sm ghost" style="cursor:pointer">Save PDF<input type="file" accept="application/pdf,.pdf" data-papfile="${key}" hidden></label>`}<button class="btn sm ghost" data-papadd="${key}" data-papl="${esc(pShort(p)+': '+a.l)}" data-papp="${p}">Add to today</button></div>`}
+function vPapers(){const tabs=[['pyq','Past papers'],['rtp','RTP'],['mtp','MTP'],['bb','Book-back questions']];if(!Object.keys(papF).length&&!vPapers.ld){vPapers.ld=1;papFiles().then(()=>{if(route()==='papers')myKeep()})}
+  const pp=paper(papP)||S.syl[0];papP=pp.id;
+  let body='';
+  if(papTab==='bb'){const L=pp.ch,dn=L.filter(c=>S.bb&&S.bb[c.id]&&S.bb[c.id].d).length;
+    body=`<section class="card"><div class="row sp"><h2>Book-back questions: ${esc(pp.short)}</h2><span class="sub num">${dn}/${L.length} chapters</span></div><p class="sub">The questions at the end of each chapter in the ICAI study material ("Test your knowledge"). Do them after the chapter, on paper, then tick the chapter here. The plan gives each chapter a block for this.</p>
+      <div class="list">${L.map(c=>{const b=(S.bb||{})[c.id]||{},m=chMeta(c);return `<div class="it${b.d?' on':''}"><button class="cell" role="checkbox" aria-checked="${!!b.d}" aria-label="Book-back questions done for ${esc(m.title)}" data-bbdone="${c.id}">${tick}</button><div class="t"><span>${m.tag?'<span class="chn">'+esc(m.tag)+'</span> ':''}${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}</span><small>${b.d?'Done '+nice(b.d):'Not done'}${b.n?' · '+b.n+' questions solved':''}</small></div><input type="number" min="0" max="300" inputmode="numeric" placeholder="Solved" value="${b.n||''}" data-bbn="${c.id}" aria-label="Questions solved" style="width:84px"><button class="btn sm ghost" data-bblearn="${pp.id}|${c.id}">Lesson</button></div>`}).join('')}</div></section>`}
+  else{const A=(KPAP[papTab]||[]),N={pyq:'Past exam papers',rtp:'Revision Test Papers (RTP)',mtp:'Mock Test Papers (MTP)'}[papTab];
+    body=`<section class="card"><h2>${N}: ${esc(pp.short)}</h2><p class="sub">${papTab==='pyq'?'Solve one full paper in 3 hours, at 2 pm like the real exam, then check with the suggested answers. Papers before May 2024 follow the old syllabus, so skip questions on topics that were removed.':papTab==='rtp'?'ICAI publishes an RTP for each attempt with questions on the latest amendments. The May 2027 RTP usually arrives about two months before the exam.':'Mock tests from ICAI. Series I and II are released before each attempt.'} The papers open on the ICAI site. Save each PDF here once, and it opens even offline.</p>
+      <div class="list">${A.length?A.map(a=>papRow(papTab,a,pp.id)).join(''):'<p class="empty">No papers listed yet.</p>'}</div>
+      ${KPAP.src&&KPAP.src[papTab]?`<p class="sub" style="margin-top:10px">All of them on ICAI: <a href="${esc(KPAP.src[papTab])}" target="_blank" rel="noopener">${esc(KPAP.src[papTab].replace(/^https?:\/\//,'').slice(0,60))}</a></p>`:''}</section>`}
+  return `<div class="head"><div><h1>Papers</h1><p class="sub">Past exam papers, RTPs, MTPs, and the book-back questions of every chapter.</p></div></div>
+  <div class="chips" role="tablist" id="papTabs">${tabs.map(([k,l])=>`<button class="chip" aria-pressed="${papTab===k}" data-paptab="${k}">${l}</button>`).join('')}</div>
+  <div class="chips" style="margin-top:8px" id="papPs">${S.syl.map(p=>`<button class="chip" style="--pc:${pcol(p.id)}" aria-pressed="${papP===p.id}" data-papp2="${p.id}"><i></i>${esc(p.short)}</button>`).join('')}</div>
+  <div style="margin-top:14px">${body}</div>`}
+function bindPapers(){$$('[data-paptab]').forEach(b=>b.onclick=()=>{papTab=b.dataset.paptab;render()});$$('[data-papp2]').forEach(b=>b.onclick=()=>{papP=b.dataset.papp2;render()});
+  $$('[data-papdone]').forEach(b=>b.onclick=()=>{const k=b.dataset.papdone;S.pap=S.pap||{};const st=S.pap[k]=S.pap[k]||{};if(st.d){delete st.d;delete st.sc}else{st.d=ymd();const sc=prompt('Your marks out of 100 (leave empty to skip)','');if(sc&&sc.trim())st.sc=sc.trim().slice(0,12)+(/^\d+$/.test(sc.trim())?'/100':'');pet('yay')}save();myKeep()});
+  $$('[data-papfile]').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;if(f.size>40e6)return toast('That file is over 40 MB');try{await txs('f','readwrite',s=>s.put({id:i.dataset.papfile,name:f.name,type:f.type||'application/pdf',blob:f,added:Date.now()}));await papFiles();toast('Saved on this device');myKeep()}catch(e){toast('Could not save the file on this device')}});
+  $$('[data-papopen]').forEach(b=>b.onclick=()=>{const f=papF[b.dataset.papopen];if(!f)return;const u=URL.createObjectURL(f.blob);const w=window.open(u,'_blank');if(!w){location.href=u}setTimeout(()=>URL.revokeObjectURL(u),6e4)});
+  $$('[data-papadd]').forEach(b=>b.onclick=()=>{S.items.push({id:uid(),date:ymd(),p:b.dataset.papp,ch:'',kind:'test',title:'Solve '+b.dataset.papl,done:false});save();toast('Added to today\'s tasks');pet('yay')});
+  $$('[data-bbdone]').forEach(b=>b.onclick=()=>{const c=b.dataset.bbdone;S.bb=S.bb||{};const x=S.bb[c]=S.bb[c]||{};if(x.d)delete x.d;else{x.d=ymd();pet('yay')}save();myKeep()});
+  $$('[data-bbn]').forEach(i=>i.onchange=()=>{S.bb=S.bb||{};const x=S.bb[i.dataset.bbn]=S.bb[i.dataset.bbn]||{};x.n=Math.max(0,Math.min(300,+i.value||0));save()});
+  $$('[data-bblearn]').forEach(b=>b.onclick=()=>{const [p,c]=b.dataset.bblearn.split('|');openLesson(p,c)})}
+
+/* ----- Mentor: inbox of her notes, a day planner, and publishing ----- */
+let mTab='inbox',mDate=null,mSrv=null,mShare='',mArm='';
+const mRole=()=>{try{return localStorage.getItem('caplanner.role')==='mentor'}catch(e){return false}};
+const mGet=(k,d)=>{try{return JSON.parse(localStorage.getItem('caplanner.'+k)||'null')||d}catch(e){return d}};
+const mPut=(k,v)=>{try{localStorage.setItem('caplanner.'+k,JSON.stringify(v))}catch(e){toast('This device is out of space')}};
+function mInbox(o){const L=mGet('mbox',[]);if(!L.some(x=>x.ts===o.ts&&x.from===o.from))L.push(Object.assign({got:Date.now()},o));mPut('mbox',L.slice(-200))}
+function mDraft(d){const D=mGet('mdraft',{});return D[d]||{msg:'',start:'06:30',slots:[],mcq:[],wr:[],files:[]}}
+function mSave(d,day){const D=mGet('mdraft',{});D[d]=day;mPut('mdraft',D)}
+async function mHash(pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ca-planner|'+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const MK=[['study','Study'],['prac','Practice'],['test','Test'],['brk','Break'],['warm','Warm up'],['rev','Revision'],['bb','Book-back'],['pyq','Past paper'],['rtp','RTP'],['mtp','MTP'],['wrap','Wrap up'],['other','Other']];
+function mDefault(d){if(!TIX)return [];const keep=S.dp;if(!S.dp)S.dp=dpBuild();const L=dpSlots(d);if(!keep)S.dp=keep;
+  return L.map(x=>({s:x.s,e:x.e,k:x.k==='catch'?'other':x.k,p:x.p||'',title:x.items&&x.items.length?'':x.title||'',note:'',tids:(x.items||[]).filter(i=>(i.k||'s')==='s').map(i=>i.id)}))}
+function mFromReq(r){const st=r.start||'06:30',hrs=Math.max(2,Math.min(14,+r.hours||8)),by={};(r.tids||[]).forEach(id=>{const p=String(id).slice(0,2);(by[p]=by[p]||[]).push(id)});
+  const ps=Object.keys(by),out=[];let t=hm(st);const add=(k,m,o)=>{out.push(Object.assign({s:hhmm(t),e:hhmm(t+m),k,p:'',title:'',note:'',tids:[]},o));t+=m};
+  add('warm',30,{title:'Warm up: recall yesterday'});const per=ps.length?Math.max(60,Math.round((hrs*60-120)/ps.length/30)*30):0;
+  ps.forEach((p,i)=>{add('study',per,{p,tids:by[p]});if(i<ps.length-1)add('brk',i===0?30:60,{title:i===0?'Break':'Lunch'})});
+  if(r.text)add('other',60,{title:'Topics she typed',note:r.text});add('prac',60,{title:'Practice questions on today\'s topics'});add('test',45,{title:'Test: MCQs and one written answer'});add('wrap',30,{title:'Revise the day, send remarks'});return out}
+function mParse(text){const out={mc:[],wr:[]};String(text||'').replace(/\r/g,'').split(/\n\s*\n/).forEach(b=>{const L=b.split('\n').map(s=>s.trim()).filter(Boolean);if(!L.length)return;const q=(L[0].replace(/^(q(uestion)?\s*\d*[.:)]\s*)/i,''));
+  const op=L.filter(l=>/^[A-Da-d][).:]\s+/.test(l)).map(l=>l.replace(/^[A-Da-d][).:]\s+/,''));const an=L.find(l=>/^ans(wer)?\s*[:-]/i.test(l)),why=L.find(l=>/^(why|explanation|reason)\s*[:-]/i.test(l)),mk=L.find(l=>/^marks?\s*[:-]/i.test(l));
+  if(op.length===4){const a=an?an.replace(/^ans(wer)?\s*[:-]\s*/i,'').trim():'A',i='ABCD'.indexOf(a[0].toUpperCase());out.mc.push({q,options:op,answer:i<0?0:i,why:why?why.replace(/^(why|explanation|reason)\s*[:-]\s*/i,''):''})}
+  else{const ai=L.findIndex(l=>/^(model\s+)?ans(wer)?\s*[:-]/i.test(l));out.wr.push({q:(ai>0?L.slice(0,ai):L).filter(l=>!/^marks?\s*[:-]/i.test(l)).join('\n').replace(/^(q(uestion)?\s*\d*[.:)]\s*)/i,''),a:ai>=0?[L[ai].replace(/^(model\s+)?ans(wer)?\s*[:-]\s*/i,'')].concat(L.slice(ai+1)).join('\n'):'',marks:mk?+mk.replace(/\D/g,'')||0:0})}});return out}
+function mTopicPick(i,sl){const pp=paper(sl.p);if(!pp)return '<span class="sub">Pick a paper to add topics</span>';
+  return `<select data-mch="${i}" aria-label="Chapter"><option value="">Chapter...</option>${pp.ch.map(c=>`<option value="${c.id}">${esc((chMeta(c).tag?chMeta(c).tag+' ':'')+chMeta(c).title).slice(0,60)}</option>`).join('')}</select><select data-mtp="${i}" aria-label="Topic" disabled><option value="">Topic...</option></select><button type="button" class="btn sm" data-mta="${i}">Add</button>`}
+function vMentor(){if(!mRole()){const has=!!localStorage.getItem('caplanner.mpin');
+    return `<div class="head"><div><h1>Mentor sign-in</h1><p class="sub">For the person who plans her days. She uses the app as the student.</p></div></div>
+    <section class="card" style="max-width:520px"><h2>${has?'Enter the mentor passcode':'Create a mentor passcode'}</h2><form id="mIn" class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Passcode<input type="password" name="a" minlength="4" required autocomplete="current-password"></label>${has?'':'<label class="f">Again<input type="password" name="b" minlength="4" required></label>'}<button class="btn pri">${has?'Sign in':'Create and sign in'}</button></form>
+      <p class="note-ai">The passcode is kept on this device only. Real accounts need a database, which this app does not have yet.</p></section>`}
+  if(mSrv===null){mSrv=false;fetch('/mentor-api/ping',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){mSrv=j;if(route()==='mentor')myKeep()}}).catch(()=>{})}
+  if(!TIX)tixLoad().then(()=>{if(route()==='mentor')myKeep()}).catch(()=>{});
+  const tabs=[['inbox','Inbox'],['day','Plan a day'],['send','Publish']],box=mGet('mbox',[]).slice().reverse(),d=mDate||addDays(ymd(),1),day=mDraft(d);
+  let body='';
+  if(mTab==='inbox')body=`<section class="card"><h2>Open her message</h2><p class="sub">Paste the message or link she sent, or just tap the link in WhatsApp.</p><textarea id="mPaste" placeholder="Paste here"></textarea><button class="btn pri" id="mOpen" style="margin-top:8px">Open</button></section>
+    <section class="card" style="margin-top:16px"><h2>Inbox</h2>${box.length?box.map((pk,j)=>`<div class="mpk"><div class="row sp"><strong>${esc(pk.from||'Student')}</strong><span class="sub">${new Date(pk.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span></div>${(pk.items||[]).map(x=>`<div class="it"><div class="t"><span style="white-space:pre-wrap">${esc(kLine(x))}</span>${x.kind==='file'&&x.text?`<details><summary>Show the text</summary><div style="white-space:pre-wrap;max-height:240px;overflow:auto">${esc(x.text)}</div></details>`:''}</div>${x.kind==='req'?`<button class="btn sm pri" data-mreq="${j}|${esc(x.id)}">Plan this</button>`:''}</div>`).join('')}<button class="btn sm ghost" data-mdelpk="${j}">Remove</button></div>`).join(''):'<p class="empty">Nothing yet. When she presses Send to Kristen, her notes arrive here.</p>'}</section>`;
+  if(mTab==='day'){const L=day.slots||[];
+    body=`<section class="card"><div class="row" style="align-items:flex-end"><label class="f">Day<input type="date" id="mDate" value="${esc(d)}"></label><label class="f">Starts<input type="time" id="mSt" value="${esc(day.start||'06:30')}"></label><button class="btn sm" id="mFillD">Fill from her default plan</button><button class="btn sm ghost" id="mClear">${mArm==='clear'?'Tap again to clear':'Clear the day'}</button></div>
+      <label class="f" style="margin-top:10px">Message to her<textarea id="mMsg" placeholder="Good morning! Today is about...">${esc(day.msg||'')}</textarea></label></section>
+    <section class="card" style="margin-top:16px"><div class="row sp"><h2>Timetable</h2><div class="row"><button class="btn sm ghost" id="mRetime">Re-time from the start</button><button class="btn sm" id="mAddSl">Add a block</button></div></div>
+      ${L.length?L.map((sl,i)=>`<div class="mslot" style="--pc:${sl.p?pcol(sl.p):'var(--line)'}"><div class="row" style="align-items:flex-end;gap:6px"><input type="time" value="${esc(sl.s)}" data-ms="${i}|s" aria-label="From" style="width:auto"><input type="time" value="${esc(sl.e)}" data-ms="${i}|e" aria-label="To" style="width:auto"><select data-ms="${i}|k" aria-label="Kind">${MK.map(([k,l])=>`<option value="${k}" ${sl.k===k?'selected':''}>${l}</option>`).join('')}</select><select data-ms="${i}|p" aria-label="Paper"><option value="">No paper</option>${S.syl.map(p=>`<option value="${p.id}" ${sl.p===p.id?'selected':''}>${esc(p.short)}</option>`).join('')}</select><span style="flex:1"></span><button type="button" class="btn sm ghost" data-mmv="${i}|-1" aria-label="Move up">&uarr;</button><button type="button" class="btn sm ghost" data-mmv="${i}|1" aria-label="Move down">&darr;</button><button type="button" class="x" data-mxs="${i}" aria-label="Remove block">&times;</button></div>
+        <input value="${esc(sl.title||'')}" data-ms="${i}|title" placeholder="Title (optional when topics are added)" style="margin-top:6px;width:100%"><textarea data-ms="${i}|note" placeholder="Note for her (optional)" style="margin-top:6px;min-height:44px">${esc(sl.note||'')}</textarea>
+        ${(sl.tids||[]).length?`<div class="chips" style="margin-top:6px">${sl.tids.map((id,j)=>`<span class="chip on">${esc((chTag(tInfo(id).ch)?chTag(tInfo(id).ch)+' ':'')+tInfo(id).title)}<button type="button" class="x" data-mtx="${i}|${j}" aria-label="Remove topic">&times;</button></span>`).join('')}</div>`:''}
+        <div class="row" style="margin-top:6px;gap:6px">${mTopicPick(i,sl)}</div></div>`).join(''):'<p class="empty">No blocks yet. Fill from her default plan, or add blocks.</p>'}</section>
+    <section class="card" style="margin-top:16px"><div class="row sp"><h2>Questions for her</h2><button class="btn sm" id="mBank">Add MCQs from the question bank</button></div>
+      <p class="sub"><span class="num">${(day.mcq||[]).length}</span> MCQs and <span class="num">${(day.wr||[]).length}</span> written questions. MCQs open as Today's test; written questions show with your model answer.</p>
+      ${(day.mcq||[]).map((q,i)=>`<div class="it"><div class="t"><span>${i+1}. ${esc(q.q)}</span><small>Answer ${'ABCD'[q.answer]||'A'}: ${esc(q.options[q.answer]||'')}</small></div><button class="x" data-mxq="m|${i}" aria-label="Remove">&times;</button></div>`).join('')}
+      ${(day.wr||[]).map((q,i)=>`<div class="it"><div class="t"><span style="white-space:pre-wrap">W${i+1}. ${esc(q.q)}</span><small>${q.marks?q.marks+' marks · ':''}${q.a?'model answer given':'no model answer'}</small></div><button class="x" data-mxq="w|${i}" aria-label="Remove">&times;</button></div>`).join('')}
+      <details style="margin-top:10px"><summary>Type or paste questions</summary><p class="sub">One question per paragraph, a blank line between them. An MCQ has four options A) to D) and a line "Answer: B" (and "Why: ..." if you like). Anything else is a written question; add "Marks: 4" and "Answer: ..." for the model answer.</p><textarea id="mQs" style="min-height:160px" placeholder="Q: Which AS deals with revenue?&#10;A) AS 7&#10;B) AS 9&#10;C) AS 10&#10;D) AS 13&#10;Answer: B&#10;&#10;Q: Explain the going concern assumption.&#10;Marks: 4&#10;Answer: ..."></textarea><button class="btn sm pri" id="mQAdd" style="margin-top:8px">Add these questions</button></details></section>
+    <section class="card" style="margin-top:16px"><h2>Files for her</h2>${(day.files||[]).map((f,i)=>`<div class="it"><div class="t"><span>${esc(f.name)}</span><small>${esc(f.url).slice(0,80)}</small></div><button class="x" data-mxf="${i}" aria-label="Remove">&times;</button></div>`).join('')}
+      <div class="row" style="margin-top:8px;align-items:flex-end"><label class="f" style="flex:1 1 140px">Name<input id="mFn" placeholder="Today's questions (PDF)"></label><label class="f" style="flex:2 1 220px">Link<input id="mFu" placeholder="https://drive.google.com/..."></label><button class="btn sm" id="mFAdd">Add link</button></div>
+      ${mSrv?`<div class="row" style="margin-top:8px"><label class="btn sm" style="cursor:pointer">Upload a PDF to the site<input type="file" id="mFup" accept="application/pdf,.pdf" hidden></label></div>`:'<p class="note-ai">Run the mentor server on your computer to upload PDFs to the site. Without it, put the PDF in Google Drive and paste the link, or send it on WhatsApp.</p>'}</section>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="mToSend">Next: publish this day</button></div>`}
+  if(mTab==='send'){const D=mGet('mdraft',{}),ds=Object.keys(D).filter(x=>(D[x].slots||[]).length||D[x].msg).sort();
+    body=`<section class="card"><h2>Publish</h2><p class="sub">Pick the days to send. She sees them on Today as a message from you.</p>
+      <div class="list">${ds.length?ds.map(x=>`<label class="it" style="cursor:pointer"><input type="checkbox" data-mpd="${x}" ${x>=ymd()?'checked':''}><div class="t"><span>${nice(x)}</span><small>${(D[x].slots||[]).length} blocks · ${(D[x].mcq||[]).length} MCQs · ${(D[x].wr||[]).length} written${D[x].pub?' · published':''}</small></div></label>`).join(''):'<p class="empty">No days planned yet.</p>'}</div>
+      <div class="row" style="margin-top:12px">${mSrv?'<button class="btn pri" id="mPubSrv">Save to the website</button>'+(mSrv.git?'<button class="btn" id="mPush">Push live</button>':''):''}<button class="btn${mSrv?'':' pri'}" id="mPubLink">Make a link for her</button></div>
+      ${mShare?`<textarea readonly id="mShareT" style="margin-top:10px;min-height:90px">${esc(mShare)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="mCopy">Copy</button>${navigator.share?'<button class="btn sm pri" id="mShareB">Share</button>':''}</div>`:''}
+      <p class="note-ai">${mSrv?'Save to the website writes mentor/feed.json in the project. Push live sends it to the live site, and her app picks it up when she opens it.':'A link works from anywhere: send it on WhatsApp and she taps it once. To publish straight to the site, run the mentor server on your computer (see README).'}</p></section>`}
+  return `<div class="head"><div><h1>Mentor</h1><p class="sub">Read what she sends, plan her day, and send it back.</p></div><button class="btn sm ghost" id="mOut">Sign out</button></div>
+  <div class="chips" role="tablist" id="mTabs">${tabs.map(([k,l])=>`<button class="chip" aria-pressed="${mTab===k}" data-mtab="${k}">${l}${k==='inbox'&&box.length?' <span class="num">'+box.length+'</span>':''}</button>`).join('')}</div><div style="margin-top:14px">${body}</div>`}
+function bindMentor(){const f=$('#mIn');if(f){f.onsubmit=async e=>{e.preventDefault();const a=f.elements.a.value,b=f.elements.b?f.elements.b.value:null,h=await mHash(a),old=localStorage.getItem('caplanner.mpin');
+    if(old){if(old!==h)return toast('Wrong passcode')}else{if(a!==b)return toast('The two passcodes do not match');localStorage.setItem('caplanner.mpin',h)}localStorage.setItem('caplanner.role','mentor');toast('Signed in as mentor');render()};return}
+  const d=mDate||addDays(ymd(),1),get=()=>mDraft(d),put=day=>{mSave(d,day)},re=()=>myKeep();
+  $('#mOut').onclick=()=>{localStorage.removeItem('caplanner.role');go('today')};
+  $$('[data-mtab]').forEach(b=>b.onclick=()=>{mTab=b.dataset.mtab;mShare='';render()});
+  const op=$('#mOpen');if(op)op.onclick=async()=>{try{const o=await kUnpack($('#mPaste').value);if(o.t!=='s2m')throw 0;mInbox(o);toast('Added to the inbox');re()}catch(e){toast('That message could not be read. Ask her to send it again.')}};
+  $$('[data-mdelpk]').forEach(b=>b.onclick=()=>{const L=mGet('mbox',[]).slice().reverse();L.splice(+b.dataset.mdelpk,1);mPut('mbox',L.reverse());re()});
+  $$('[data-mreq]').forEach(b=>b.onclick=()=>{const [j,id]=b.dataset.mreq.split('|'),pk=mGet('mbox',[]).slice().reverse()[+j],r=pk&&(pk.items||[]).find(x=>x.id===id);if(!r)return;mDate=r.date||addDays(ymd(),1);const day=mDraft(mDate);day.start=r.start||day.start;day.slots=mFromReq(r);mSave(mDate,day);mTab='day';render();toast('Her topics are in the timetable. Adjust and add questions.')});
+  const md=$('#mDate');if(md)md.onchange=()=>{mDate=md.value;re()};
+  const st=$('#mSt');if(st)st.onchange=()=>{const day=get(),sh=hm(st.value)-hm(day.start||'06:30');day.start=st.value;(day.slots||[]).forEach(x=>{x.s=hhmm(hm(x.s)+sh);x.e=hhmm(hm(x.e)+sh)});put(day);re()};
+  const mm=$('#mMsg');if(mm)mm.oninput=()=>{const day=get();day.msg=mm.value;put(day)};
+  const fd=$('#mFillD');if(fd)fd.onclick=()=>{if(!TIX)return toast('Still loading the syllabus');const day=get();day.slots=mDefault(d);if(day.slots.length)day.start=day.slots[0].s;put(day);re()};
+  const cl=$('#mClear');if(cl)cl.onclick=()=>{if(mArm!=='clear'){mArm='clear';re();setTimeout(()=>{mArm='';},3500);return}mArm='';put({msg:'',start:get().start,slots:[],mcq:[],wr:[],files:[]});re()};
+  const rt=$('#mRetime');if(rt)rt.onclick=()=>{const day=get();let t=hm(day.start||'06:30');(day.slots||[]).forEach(x=>{const m=Math.max(5,hm(x.e)-hm(x.s));x.s=hhmm(t);x.e=hhmm(t+m);t+=m});put(day);re()};
+  const as=$('#mAddSl');if(as)as.onclick=()=>{const day=get(),L=day.slots=day.slots||[],s=L.length?L[L.length-1].e:day.start||'06:30';L.push({s,e:hhmm(hm(s)+60),k:'study',p:'',title:'',note:'',tids:[]});put(day);re()};
+  $$('[data-ms]').forEach(i=>{const ev=i.tagName==='SELECT'||i.type==='time'?'onchange':'oninput';i[ev]=()=>{const [n,k]=i.dataset.ms.split('|'),day=get(),sl=day.slots[+n];if(!sl)return;sl[k]=i.value;put(day);if(ev==='onchange')re()}});
+  $$('[data-mmv]').forEach(b=>b.onclick=()=>{const [n,dx]=b.dataset.mmv.split('|').map(Number),day=get(),L=day.slots,j=n+dx;if(j<0||j>=L.length)return;[L[n],L[j]]=[L[j],L[n]];put(day);re()});
+  $$('[data-mxs]').forEach(b=>b.onclick=()=>{const day=get();day.slots.splice(+b.dataset.mxs,1);put(day);re()});
+  $$('[data-mtx]').forEach(b=>b.onclick=()=>{const [n,j]=b.dataset.mtx.split('|').map(Number),day=get();day.slots[n].tids.splice(j,1);put(day);re()});
+  $$('[data-mch]').forEach(s=>s.onchange=()=>{const n=s.dataset.mch,tp=$('[data-mtp="'+n+'"]');const L=s.value?ixTopics(s.value):[];tp.innerHTML='<option value="">'+(L.length?'Topic...':'The whole chapter')+'</option>'+L.map(t=>`<option value="${esc(t.id)}">${esc(t.title).slice(0,70)}</option>`).join('');tp.disabled=!s.value});
+  $$('[data-mta]').forEach(b=>b.onclick=()=>{const n=b.dataset.mta,c=$('[data-mch="'+n+'"]').value,t=$('[data-mtp="'+n+'"]').value;if(!c)return toast('Pick a chapter');const day=get(),sl=day.slots[+n];(sl.tids=sl.tids||[]).push(t||c);put(day);re()});
+  const bk=$('#mBank');if(bk)bk.onclick=async()=>{const day=get(),ids=[];(day.slots||[]).forEach(s=>(s.tids||[]).forEach(id=>ids.push(id)));if(!ids.length)return toast('Add topics to the timetable first');bk.disabled=true;bk.textContent='Finding questions...';
+    let n=0;day.mcq=day.mcq||[];for(const id of ids){const ch=String(id).split('~')[0];if(!hasPack(ch))continue;try{await tpLoad(ch.slice(0,2),ch)}catch(e){continue}const L=id.includes('~')?((tpFind(id)||{}).mcq||[]):tpAll(ch).flatMap(t=>t.mcq);shuffle(L.slice()).slice(0,id.includes('~')?3:6).forEach(q=>{if(!day.mcq.some(x=>x.q===q.q)){day.mcq.push({q:q.q,options:q.options,answer:+q.answer||0,why:q.why||'',p:ch.slice(0,2)});n++}})}
+    put(day);re();toast(n?'Added '+n+' MCQs':'No more questions for these topics in the bank')};
+  $$('[data-mxq]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.mxq.split('|'),day=get();(k==='m'?day.mcq:day.wr).splice(+i,1);put(day);re()});
+  const qa=$('#mQAdd');if(qa)qa.onclick=()=>{const r=mParse($('#mQs').value);if(!r.mc.length&&!r.wr.length)return toast('No questions found in the text');const day=get();day.mcq=(day.mcq||[]).concat(r.mc);day.wr=(day.wr||[]).concat(r.wr);put(day);re();toast('Added '+r.mc.length+' MCQs and '+r.wr.length+' written')};
+  const fa=$('#mFAdd');if(fa)fa.onclick=()=>{const u=$('#mFu').value.trim();if(!/^https?:\/\//.test(u))return toast('Paste a link that starts with https://');const day=get();(day.files=day.files||[]).push({name:$('#mFn').value.trim()||'File from '+kName(),url:u});put(day);re()};
+  const fu=$('#mFup');if(fu)fu.onchange=async()=>{const f=fu.files[0];if(!f)return;try{const r=await fetch('/mentor-api/file',{method:'POST',headers:{'x-name':encodeURIComponent(f.name)},body:f});const j=await r.json();if(!j.url)throw 0;const day=get();(day.files=day.files||[]).push({name:f.name,url:j.url});put(day);re();toast('Uploaded. It goes live when you push.')}catch(e){toast('Upload failed')}};
+  $$('[data-mxf]').forEach(b=>b.onclick=()=>{const day=get();day.files.splice(+b.dataset.mxf,1);put(day);re()});
+  const ts=$('#mToSend');if(ts)ts.onclick=()=>{mTab='send';render()};
+  const picked=()=>{const D=mGet('mdraft',{}),out={};$$('[data-mpd]').forEach(c=>{if(c.checked&&D[c.dataset.mpd]){const x=JSON.parse(JSON.stringify(D[c.dataset.mpd]));delete x.pub;x.ts=Date.now();out[c.dataset.mpd]=x}});return out};
+  const mark=days=>{const D=mGet('mdraft',{});Object.keys(days).forEach(x=>{if(D[x])D[x].pub=Date.now()});mPut('mdraft',D)};
+  const pl=$('#mPubLink');if(pl)pl.onclick=async()=>{const days=picked();if(!Object.keys(days).length)return toast('Tick at least one day');const code=await kPack({t:'m2s',v:1,from:kName(),ts:Date.now(),days});mShare='Your plan for '+Object.keys(days).map(nice).join(', ')+' is ready. Tap to open it in the planner:\n'+LIVE+'#in='+code;mark(days);re()};
+  const ps=$('#mPubSrv');if(ps)ps.onclick=async()=>{const days=picked();if(!Object.keys(days).length)return toast('Tick at least one day');try{const r=await fetch('/mentor-api/days',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({days})});if(!r.ok)throw 0;mark(days);toast('Saved to mentor/feed.json');re()}catch(e){toast('Could not save. Is the mentor server running?')}};
+  const pu=$('#mPush');if(pu)pu.onclick=async()=>{pu.disabled=true;pu.textContent='Pushing...';try{const r=await fetch('/mentor-api/push',{method:'POST'}),j=await r.json();toast(j.ok?'Pushed. Live in about a minute.':'Push failed: '+(j.error||'see the server window'))}catch(e){toast('Push failed')}pu.disabled=false;pu.textContent='Push live'};
+  const cp=$('#mCopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(mShare);toast('Copied')}catch(e){const t=$('#mShareT');t.focus();t.select()}};
+  const sh=$('#mShareB');if(sh)sh.onclick=async()=>{try{await navigator.share({text:mShare})}catch(e){}}}
+
+ICON.papers='<path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>';
+ICON.mentor='<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>';
+ICN.papers='papers';ICN.mentor='mentor';
+const NAVX=()=>{const L=NAV.filter(n=>n[0]!=='mentor');return mRole()?[['mentor','Mentor']].concat(L):L};
+setTimeout(()=>{tixLoad().then(()=>{if(dpEnsure()&&route()==='today')myKeep()}).catch(()=>{});kFetch(true)},400);
+
+const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],exam:[vExam,bindExam],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs],papers:[vPapers,bindPapers],mentor:[vMentor,bindMentor]};
+function render(){if(kHashIn())return;
   const r=route();drawNav();clearInterval(tick1);document.body.dataset.r=r;
   const [v,b]=VIEWS[r];$('#view').innerHTML=v();
   $$('[data-tick]').forEach(x=>x.onclick=()=>toggleItem(x.dataset.tick));
