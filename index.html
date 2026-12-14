@@ -55,7 +55,7 @@ textarea{width:100%;resize:vertical;min-height:84px}
 label.f{display:grid;gap:4px;font-size:12px;color:var(--mute);flex:1 1 130px}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:12px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--mute))}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding-bottom:4px}
 .chips .chip{cursor:pointer;padding:7px 14px;font-size:13px}
 .chips .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .list{display:grid}
@@ -537,6 +537,32 @@ input,textarea{cursor:text}
 .sy tr.par td{text-align:left;font-weight:600;padding-top:12px}
 .sy tr.bkrow th{text-align:left;font:700 13px "IBM Plex Sans",sans-serif;color:var(--ink);text-transform:none;padding:18px 4px 6px;border-bottom:2.5px solid var(--edge)}
 .sy tr.bkrow th span.sub{float:right;font-weight:500;color:var(--mute)}
+.sy tr.asu td{border-top:1px dashed var(--line);padding-top:5px;padding-bottom:5px}
+.sy tr.asu td.cn{padding-left:30px;font-size:.93em}
+.chn.as{min-width:52px;font-size:11px;background:var(--card)}
+.cell.some{color:var(--ink);background:color-mix(in oklab,var(--pc,var(--hot)) 30%,var(--card))}
+.cell .cnt{font:700 11px/1 "IBM Plex Sans",sans-serif;letter-spacing:-.02em}
+table.sy td.cn{overflow-wrap:anywhere}
+@media (max-width:480px){
+  table.sy td,table.sy th{padding-left:2px;padding-right:2px}
+  .sy tr.asu td.cn{padding-left:8px}
+  .sy tr.unit td.cn{padding-left:12px}
+  .chn{margin-right:6px}
+  .chn.as{min-width:40px;padding:0 4px;font-size:10.5px}
+  table.sy td.cn{hyphens:auto}
+}
+#petBub.say{pointer-events:none!important}
+.md h3 .astk{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:0 0 0 10px;padding:4px 12px 4px 9px;min-height:32px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--mute);font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.md h3 .astk svg{width:13px;height:13px;opacity:.3}
+.md h3 .astk::after{content:"Mark studied"}
+.md h3 .astk[aria-checked=true]{background:var(--p1);border-color:var(--p1);color:#fff}
+.md h3 .astk[aria-checked=true] svg{opacity:1}
+.md h3 .astk[aria-checked=true]::after{content:"Studied"}
+@media (pointer:coarse){.md h3 .astk{min-height:40px;padding:6px 14px 6px 11px}}
+/* no double-tap zoom on taps; pinch zoom still works */
+:where(*){touch-action:manipulation}
+#zoomFit{position:fixed;left:0;top:0;z-index:60;transform-origin:0 0;padding:10px 18px;border-radius:99px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28);white-space:nowrap;cursor:pointer}
+.cell.arm{outline:2.5px dashed var(--hot,var(--ink));outline-offset:2px}
 .book-h{margin:22px 0 0;font-size:16px;display:flex;align-items:center;gap:10px}
 .book-h::after{content:"";flex:1;height:2.5px;background:var(--edge);border-radius:2px}
 .lesson .chn{margin:0 0 8px}
@@ -591,9 +617,32 @@ p4:['Ch 1: Introduction to Cost and Management Accounting','Ch 2: Material Cost'
 p5:['Ch 1: Nature, Objective and Scope of Audit','Ch 2: Audit Strategy, Audit Planning and Audit Programme','Ch 3: Risk Assessment and Internal Control','Ch 4: Audit Evidence','Ch 5: Audit of Items of Financial Statements','Ch 6: Audit Documentation','Ch 7: Completion and Review','Ch 8: Audit Report','Ch 9: Special Features of Audit of Different Type of Entities','Ch 10: Audit of Banks','Ch 11: Ethics and Terms of Audit Engagements'],
 p6:['FM Ch 1: Scope and Objectives of Financial Management','FM Ch 2: Types of Financing','FM Ch 3: Financial Analysis and Planning, Ratio Analysis','FM Ch 4: Cost of Capital','FM Ch 5: Financing Decisions, Capital Structure','FM Ch 6: Financing Decisions, Leverages','FM Ch 7: Investment Decisions','FM Ch 8: Dividend Decision','FM Ch 9: Management of Working Capital','SM Ch 1: Introduction to Strategic Management','SM Ch 2: Strategic Analysis: External Environment','SM Ch 3: Strategic Analysis: Internal Environment','SM Ch 4: Strategic Choices','SM Ch 5: Strategy Implementation and Evaluation']};
 SEED.forEach(p=>p.ch=OFFICIAL[p.id]);
-const SYL_V=2;
+/* Accounts chapters 4-10 are taught one Accounting Standard at a time (ICAI units), so each AS gets its own row and ticks.
+   Unit ids follow the AS number (p1as1), so progress stays with the standard. The chapter's own ticks follow its units. */
+const AS_UNITS={p1c4:[[1,'Disclosure of Accounting Policies'],[3,'Cash Flow Statements'],[17,'Segment Reporting'],[18,'Related Party Disclosures'],[20,'Earnings Per Share'],[24,'Discontinuing Operations'],[25,'Interim Financial Reporting']],
+p1c5:[[2,'Valuation of Inventories'],[10,'Property, Plant and Equipment'],[13,'Accounting for Investments'],[16,'Borrowing Costs'],[19,'Leases'],[26,'Intangible Assets'],[28,'Impairment of Assets']],
+p1c6:[[15,'Employee Benefits'],[29,'Provisions, Contingent Liabilities and Contingent Assets']],
+p1c7:[[4,'Contingencies and Events Occurring after the Balance Sheet Date'],[5,'Net Profit or Loss for the Period, Prior Period Items and Changes in Accounting Policies'],[11,'The Effects of Changes in Foreign Exchange Rates'],[22,'Accounting for Taxes on Income']],
+p1c8:[[7,'Construction Contracts'],[9,'Revenue Recognition']],
+p1c9:[[12,'Accounting for Government Grants'],[14,'Accounting for Amalgamations']],
+p1c10:[[21,'Consolidated Financial Statements'],[23,'Accounting for Investments in Associates in Consolidated Financial Statements'],[27,'Financial Reporting of Interests in Joint Ventures']]};
+const asUnits=id=>(AS_UNITS[id]||[]).map(([n,t])=>({id:id.slice(0,2)+'as'+n,n:'AS '+n+': '+t}));
+const SYL_V=3;
 const ROUNDS=[['s','Study'],['r1','R1'],['r2','R2'],['r3','R3']];
-const seedSyl=()=>SEED.map(p=>({id:p.id,g:p.g,short:p.short,name:p.name,ch:p.ch.map((n,i)=>({id:p.id+'c'+(i+1),n}))}));
+const seedSyl=()=>SEED.map(p=>({id:p.id,g:p.g,short:p.short,name:p.name,ch:p.ch.map((n,i)=>{const c={id:p.id+'c'+(i+1),n},u=asUnits(c.id);if(u.length)c.units=u;return c})}));
+/* chapters with units: a round is done for the chapter when every unit has it, dated by the last one */
+function findCh(id){for(const p of S.syl)for(const c of p.ch){if(c.id===id)return {p,c,u:null};const u=(c.units||[]).find(u=>u.id===id);if(u)return {p,c,u}}return null}
+const unitsDone=(c,k)=>(c.units||[]).filter(u=>S.prog[u.id]&&S.prog[u.id][k]).length;
+function syncUnits(c){if(!c||!c.units||!c.units.length)return;const pr=S.prog[c.id]=S.prog[c.id]||{};ROUNDS.forEach(([k])=>{const ds=c.units.map(u=>S.prog[u.id]&&S.prog[u.id][k]);pr[k]=ds.every(Boolean)?ds.slice().sort().pop():null})}
+function seedUnits(c){if(!c||!c.units)return;const pr=S.prog[c.id]||{};c.units.forEach(u=>ROUNDS.forEach(([k])=>{if(pr[k]){const q=S.prog[u.id]=S.prog[u.id]||{};if(!q[k])q[k]=pr[k]}}))}
+function setRound(id,k,v){const f=findCh(id),one=x=>{const pr=S.prog[x]=S.prog[x]||{};pr[k]=v};if(!f)return one(id);
+  if(f.u){one(id);syncUnits(f.c);return}
+  if(f.c.units&&f.c.units.length){f.c.units.forEach(u=>{const pr=S.prog[u.id]=S.prog[u.id]||{};pr[k]=v?(pr[k]||v):null});syncUnits(f.c);return}
+  one(id)}
+function planRound(i){const f=findCh(i.ch),us=f&&!f.u&&f.c.units&&f.c.units.length?f.c.units:null;
+  if(i.done){if(us)i.setU=us.filter(u=>!(S.prog[u.id]&&S.prog[u.id][i.kind])).map(u=>u.id);setRound(i.ch,i.kind,ymd());return}
+  if(us&&i.setU){i.setU.forEach(id=>{if(S.prog[id])S.prog[id][i.kind]=null});delete i.setU;syncUnits(f.c);return}
+  setRound(i.ch,i.kind,null)}
 
 /* ---------- state ---------- */
 const DEF=()=>({v:1,ts:0,settings:{name:'',exam:'',theme:'auto',pet:true,tease:true,sound:true,petName:'Mochi',petKind:'cat',skin:'pop',hours:8,targets:{p1:60,p2:50,p3:55,p4:60,p5:50,p6:55}},blocks:[],items:[],syl:seedSyl(),prog:{},notes:[],tests:[],cards:[],sessions:[],doubts:[],timer:null,water:null,onboarded:false,answers:[],attempts:[],weak:[],reports:[]});
@@ -637,7 +686,11 @@ const STARTER=[
 function ensureStarter(){if(S.starter)return;const have=new Set(S.cards.map(c=>c.id));STARTER.forEach((c,i)=>{if(!have.has('st'+i))S.cards.push({id:'st'+i,p:c[0],f:c[1],b:c[2],box:0,due:ymd(),st:true})});S.starter=1}
 let S=DEF();ensureStarter();
 function adopt(o){const d=DEF();S=Object.assign(d,o||{});S.settings=Object.assign(DEF().settings,S.settings||{});S.settings.targets=Object.assign(DEF().settings.targets,S.settings.targets||{});if(!Array.isArray(S.syl)||!S.syl.length)S.syl=seedSyl();
-  if((S.sylV||0)<SYL_V){S.syl.forEach(p=>{const o=OFFICIAL[p.id];if(o)p.ch.forEach(c=>{const m=c.id.match(/^p\dc(\d+)$/);if(m&&o[m[1]-1])c.n=o[m[1]-1]})});S.sylV=SYL_V}
+  const sv=S.sylV||0;
+  if(sv<2)S.syl.forEach(p=>{const o=OFFICIAL[p.id];if(o)p.ch.forEach(c=>{const m=c.id.match(/^p\dc(\d+)$/);if(m&&o[m[1]-1])c.n=o[m[1]-1]})});
+  if(sv<3){try{const raw=localStorage.getItem(LS);if(raw&&!localStorage.getItem(LS+'.before-as'))localStorage.setItem(LS+'.before-as',raw)}catch(e){}
+    S.syl.forEach(p=>p.ch.forEach(c=>{if(!c.units){const u=asUnits(c.id);if(u.length){c.units=u;seedUnits(c)}}}))}
+  if(sv<SYL_V)S.sylV=SYL_V;
   ensureStarter()}
 try{const raw=localStorage.getItem(LS);if(raw)adopt(JSON.parse(raw))}catch(e){}
 const paper=id=>S.syl.find(p=>p.id===id);
@@ -752,9 +805,9 @@ const chapOpts=pid=>{const p=paper(pid);return '<option value="">Whole paper / o
 const KIND={s:'First study',r1:'Revision 1',r2:'Revision 2',r3:'Revision 3',test:'Test',other:'Other'};
 function itemTitle(i){return i.title||[paper(i.p)?paper(i.p).short:'',chapName(i.ch)].filter(Boolean).join(': ')||'Study'}
 let lastPop=null;
-function toggleItem(id){const i=S.items.find(x=>x.id===id);if(!i)return;lastPop='[data-tick="'+id+'"]';i.done=!i.done;i.doneOn=i.done?ymd():null;if(i.ch&&['s','r1','r2','r3'].includes(i.kind)){S.prog[i.ch]=S.prog[i.ch]||{};S.prog[i.ch][i.kind]=i.done?ymd():null}save();render();if(i.done)pet('yay')}
+function toggleItem(id){const i=S.items.find(x=>x.id===id);if(!i)return;lastPop='[data-tick="'+id+'"]';i.done=!i.done;i.doneOn=i.done?ymd():null;if(i.ch&&['s','r1','r2','r3'].includes(i.kind))planRound(i);save();render();if(i.done)pet('yay')}
 function itemRow(i,extra){return `<div class="it ${i.done?'done':''}"><button class="ck" role="checkbox" aria-checked="${!!i.done}" aria-label="Mark done" data-tick="${i.id}">${i.done?tick:''}</button><div class="t"><span>${esc(itemTitle(i))}</span><small><span class="chip" style="--pc:${pcol(i.p)}"><i></i>${esc(KIND[i.kind]||'Study')}</span> ${extra||''}</small></div><button class="x" data-del-item="${i.id}" aria-label="Remove">&times;</button></div>`}
-function paperPct(p){let d=0;p.ch.forEach(c=>{if(S.prog[c.id]&&S.prog[c.id].s)d++});return p.ch.length?Math.round(d/p.ch.length*100):0}
+function paperPct(p){let d=0;p.ch.forEach(c=>{d+=c.units&&c.units.length?unitsDone(c,'s')/c.units.length:(S.prog[c.id]&&S.prog[c.id].s?1:0)});return p.ch.length?Math.round(d/p.ch.length*100):0}
 
 /* ---------- smart revision + focus next ---------- */
 const LADDER=[1,3,7,21];
@@ -913,7 +966,7 @@ function bindPlan(){
 }
 
 /* ---------- Syllabus ---------- */
-let sylP='p1',sylEdit=false;
+let sylP='p1',sylEdit=false,sylArm=null,sylArmT=0;
 function vSyllabus(){
   const p=paper(sylP)||S.syl[0];sylP=p.id;
   const total=p.ch.length;const counts=ROUNDS.map(([k])=>p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id][k]).length);
@@ -922,17 +975,25 @@ function vSyllabus(){
   <section class="card" style="margin-top:16px;--pc:${pcol(p.id)}"><div class="row sp"><h2>${esc(p.name)}</h2><span class="sub">Group ${p.g===1?'I':'II'}</span></div>
    <div class="row" style="margin:10px 0 6px;gap:16px">${ROUNDS.map(([k,l],i)=>`<span class="sub">${l} <span class="num">${counts[i]}/${total}</span></span>`).join('')}</div>
    <div style="overflow-x:auto"><table class="sy"><thead><tr><th>Chapter</th>${ROUNDS.map(([k,l])=>`<th>${l}</th>`).join('')}${sylEdit?'<th></th>':''}</tr></thead><tbody>
-   ${bookRows(p,(c,m)=>`<tr class="${m.unit?'unit':''}"><td class="cn">${sylEdit?`<input value="${esc(c.n)}" data-ren="${c.id}" aria-label="Chapter name" style="width:100%">`:`<span class="chn">${chBadge(m)}</span>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}`}</td>${ROUNDS.map(([k,l])=>{const on=S.prog[c.id]&&S.prog[c.id][k];return `<td><button class="cell" role="checkbox" aria-checked="${!!on}" aria-label="${esc(l)} for ${esc(c.n)}" title="${on?'Done '+on:''}" data-cell="${c.id}|${k}">${tick}</button></td>`}).join('')}${sylEdit?`<td><button class="x" data-delch="${c.id}" aria-label="Remove chapter">&times;</button></td>`:''}</tr>`,(t,k,b,no)=>k==='book'?`<tr class="bkrow"><th colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span>${esc(t)}</span><span class="sub num">${b.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].s).length}/${b.ch.length} studied</span></th></tr>`:`<tr class="par"><td colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span class="chn">${esc(String(no))}</span>${esc(t.replace(/^Ch \d+: /,''))}</td></tr>`)}
+   ${bookRows(p,sylRow,(t,k,b,no)=>k==='book'?`<tr class="bkrow"><th colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span>${esc(t)}</span><span class="sub num">${b.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].s).length}/${b.ch.length} studied</span></th></tr>`:`<tr class="par"><td colspan="${ROUNDS.length+1+(sylEdit?1:0)}"><span class="chn">${esc(String(no))}</span>${esc(t.replace(/^Ch \d+: /,''))}</td></tr>`)}
    </tbody></table></div>
    ${sylEdit?`<form id="fCh" class="row" style="margin-top:12px"><input name="n" placeholder="New chapter name" required style="flex:1"><button class="btn">Add chapter</button></form>`:''}
    <p class="note-ai">Chapter names follow ICAI's study material pages for the May 2027 attempt, as read on 13 December 2026. If ICAI revises a paper, use Edit chapters.</p></section>`;
 }
+function sylCells(id,label,units){return ROUNDS.map(([k,l])=>{if(units&&units.length){const n=units.filter(u=>S.prog[u.id]&&S.prog[u.id][k]).length,all=n===units.length;return `<td><button class="cell${n&&!all?' some':''}" role="checkbox" aria-checked="${all?'true':n?'mixed':'false'}" aria-label="${esc(l)} for ${esc(label)}: ${n} of ${units.length} standards done" title="${n} of ${units.length} standards done" data-cell="${id}|${k}">${n&&!all?`<span class="cnt num">${n}/${units.length}</span>`:tick}</button></td>`}
+  const on=S.prog[id]&&S.prog[id][k];return `<td><button class="cell" role="checkbox" aria-checked="${!!on}" aria-label="${esc(l)} for ${esc(label)}" title="${on?'Done '+on:''}" data-cell="${id}|${k}">${tick}</button></td>`}).join('')}
+function sylRow(c,m){const us=c.units||[];let h=`<tr class="${m.unit?'unit':''}${us.length?' hasu':''}"><td class="cn">${sylEdit?`<input value="${esc(c.n)}" data-ren="${c.id}" aria-label="Chapter name" style="width:100%">`:`<span class="chn">${chBadge(m)}</span>${esc(m.unit?'Unit '+m.unit+': '+m.title:m.title)}`}</td>${sylCells(c.id,c.n,us)}${sylEdit?`<td><button class="x" data-delch="${c.id}" aria-label="Remove chapter">&times;</button></td>`:''}</tr>`;
+  us.forEach(u=>{const a=String(u.n).match(/^AS\s*(\d+)\s*:\s*(.+)$/);h+=`<tr class="asu"><td class="cn">${sylEdit?`<input value="${esc(u.n)}" data-ren="${u.id}" aria-label="Standard name" style="width:100%">`:`<span class="chn as">${a?'AS '+a[1]:'AS'}</span>${esc(a?a[2]:u.n)}`}</td>${sylCells(u.id,u.n)}${sylEdit?`<td><button class="x" data-delch="${u.id}" aria-label="Remove standard">&times;</button></td>`:''}</tr>`});
+  return h}
 function bindSyllabus(){
-  $$('[data-sylp]').forEach(b=>b.onclick=()=>{sylP=b.dataset.sylp;render()});
+  $$('[data-sylp]').forEach(b=>b.onclick=()=>{sylP=b.dataset.sylp;tipLast=null;render()});
   $('#sylEd').onclick=()=>{sylEdit=!sylEdit;render()};
-  $$('[data-cell]').forEach(b=>b.onclick=()=>{const [c,k]=b.dataset.cell.split('|');S.prog[c]=S.prog[c]||{};S.prog[c][k]=S.prog[c][k]?null:ymd();lastPop='[data-cell="'+b.dataset.cell+'"]';save();render();if(S.prog[c][k]){const pp=paper(sylP);const all=pp&&pp.ch.every(x=>S.prog[x.id]&&S.prog[x.id][k]);pet(all?'love':'yay')}});
-  $$('[data-ren]').forEach(i=>i.onchange=()=>{const c=paper(sylP).ch.find(c=>c.id===i.dataset.ren);if(c&&i.value.trim()){c.n=i.value.trim();save()}});
-  $$('[data-delch]').forEach(b=>b.onclick=()=>{const p=paper(sylP);p.ch=p.ch.filter(c=>c.id!==b.dataset.delch);save();render()});
+  $$('[data-cell]').forEach(b=>b.onclick=()=>{const [c,k]=b.dataset.cell.split('|');const f=findCh(c),grp=f&&!f.u&&f.c.units&&f.c.units.length?f.c.units:null;const on=grp?unitsDone(f.c,k)===grp.length:!!(S.prog[c]&&S.prog[c][k]);
+    if(on&&grp&&grp.length>1&&sylArm!==b.dataset.cell){$$('.cell.arm').forEach(x=>x.classList.remove('arm'));sylArm=b.dataset.cell;b.classList.add('arm');clearTimeout(sylArmT);sylArmT=setTimeout(()=>{sylArm=null;b.classList.remove('arm')},3500);toast('Tap again to untick '+({s:'Study',r1:'R1',r2:'R2',r3:'R3'}[k]||k)+' for all '+grp.length+' standards');return}
+    sylArm=null;clearTimeout(sylArmT);
+    setRound(c,k,on?null:ymd());lastPop='[data-cell="'+b.dataset.cell+'"]';save();render();if(!on){const pp=paper(sylP);const all=pp&&pp.ch.every(x=>S.prog[x.id]&&S.prog[x.id][k]);pet(all?'love':'yay')}});
+  $$('[data-ren]').forEach(i=>i.onchange=()=>{const f=findCh(i.dataset.ren),c=f&&(f.u||f.c);if(c&&i.value.trim()){c.n=i.value.trim();save()}});
+  $$('[data-delch]').forEach(b=>b.onclick=()=>{const f=findCh(b.dataset.delch);if(!f)return;if(f.u){f.c.units=f.c.units.filter(u=>u.id!==f.u.id);syncUnits(f.c)}else f.p.ch=f.p.ch.filter(c=>c.id!==f.c.id);save();render()});
   const f=$('#fCh');if(f)f.onsubmit=e=>{e.preventDefault();const n=new FormData(f).get('n').trim();if(n){paper(sylP).ch.push({id:sylP+'x'+uid(),n});save();render()}};
 }
 
@@ -1200,8 +1261,16 @@ function cloudify(){const m=$('#hmap');if(!m)return;const cols=['#ffb1ee','#8fd3
   m.querySelectorAll('li').forEach(li=>{if(li.querySelector(':scope>.node'))return;const sp=document.createElement('span');sp.className='node';[...li.childNodes].forEach(n=>{if(!(n.nodeType===1&&(n.tagName==='UL'||n.tagName==='OL')))sp.appendChild(n)});if(!sp.textContent.trim())return;li.insertBefore(sp,li.firstChild);sp.style.setProperty('--dl',(k++%7)*.6+'s')});
   m.querySelectorAll(':scope>ul>li>ul>li').forEach((li,i)=>li.style.setProperty('--c',cols[i%cols.length]));
   m.querySelectorAll(':scope>ul>li>ul>li ul>li').forEach(li=>{li.style.setProperty('--c',getComputedStyle(li.closest(':scope>ul>li>ul>li')||li).getPropertyValue('--c'))})}
+/* lesson notes: each Accounting Standard heading gets the same Study tick as its Syllabus row.
+   The label is CSS content, so Listen does not read it out. */
+function asLessonTicks(){const root=$('#lessonBody');if(!root||stTab!=='notes'||!stCh)return;const f=findCh(stCh),us=f&&!f.u&&f.c.units;if(!us||!us.length)return;
+  root.querySelectorAll('h3').forEach(h=>{const m=h.textContent.match(/^\s*AS\s*(\d+)\b/);if(!m||h.querySelector('.astk'))return;const u=us.find(x=>x.id===f.c.id.slice(0,2)+'as'+m[1]);if(!u)return;
+    const b=document.createElement('button');b.type='button';b.className='astk';b.setAttribute('role','checkbox');b.innerHTML=tick;
+    const paint=()=>{const on=!!(S.prog[u.id]&&S.prog[u.id].s);b.setAttribute('aria-checked',on);b.setAttribute('aria-label',(on?'Studied: ':'Mark studied: ')+'AS '+m[1]);b.title=on?'Studied on '+S.prog[u.id].s:''};paint();
+    b.onclick=ev=>{ev.stopPropagation();const on=!!(S.prog[u.id]&&S.prog[u.id].s);setRound(u.id,'s',on?null:ymd());save();paint();if(!on)pet(unitsDone(f.c,'s')===us.length?'love':'yay')};
+    h.appendChild(b)})}
 function bindStudy(){
-  probePaper(stP);cloudify();bindStats();
+  probePaper(stP);cloudify();bindStats();asLessonTicks();
   const lp=$('#lsPlay');if(lp)lp.onclick=()=>{if(LS_ON){LS_ON=false;speechSynthesis.cancel();lsPaint()}else lsStart()};
   const lr=$('#lsRestart');if(lr)lr.onclick=()=>{lsStop();LS_I=0;lsStart()};
   const lvo=$('#lsVoice');if(lvo)lvo.onchange=()=>{try{localStorage.setItem('caplanner.voice',lvo.value)}catch(e){}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Hi, this is how I sound.');const v=lsVoice();if(v){u.voice=v;u.lang=v.lang}if(LS_ON){setTimeout(lsSpeak,60)}else speechSynthesis.speak(u)};
@@ -1255,7 +1324,7 @@ function bindOnb(){const o=onb;
     if(o.step<5){o.step++;drawOnb();return}finishOnb()};}
 function finishOnb(){const o=onb,s=S.settings;s.name=o.name;s.skin=o.skin;s.petKind=o.petKind;s.petName=o.petName||PETS[o.petKind].name;s.exam=o.exam;s.hours=o.hours;S.know=o.know;S.onboarded=true;
   applyKnowledge(o.know);const r=buildPlan();save();applySkin();closeOnb();petIdle();render();toast(r.msg);setTimeout(()=>pet('love'),600)}
-function applyKnowledge(know){const t=ymd();S.syl.forEach(p=>{const lv=+know[p.id]||0;p.ch.forEach((c,i)=>{const pr=S.prog[c.id]=S.prog[c.id]||{};const started=lv===1&&i<Math.ceil(p.ch.length*.3);if(lv>=2||started)pr.s=pr.s||t;if(lv>=3)pr.r1=pr.r1||t})})}
+function applyKnowledge(know){const t=ymd();S.syl.forEach(p=>{const lv=+know[p.id]||0;p.ch.forEach((c,i)=>{const pr=S.prog[c.id]=S.prog[c.id]||{};const started=lv===1&&i<Math.ceil(p.ch.length*.3);if(lv>=2||started)pr.s=pr.s||t;if(lv>=3)pr.r1=pr.r1||t});p.ch.forEach(seedUnits)})}
 
 /* ---------- plan generator ---------- */
 const tasksPerDay=h=>Math.max(1,Math.min(4,Math.round(h/3)));
@@ -1302,7 +1371,7 @@ function vStats(){const A=S.answers||[];const n=A.length,ok=A.filter(a=>a.ok).le
   const wrong=A.filter(a=>!a.ok).slice(-8).reverse();
   return `<div class="head"><div><h1>Analytics</h1><p class="sub">How you've been answering, across Study quizzes, Practice and Library.</p></div></div>
   <div class="kpis"><div class="kpi"><b>${n}</b><span>questions answered</span></div><div class="kpi"><b>${acc}%</b><span>right overall</span></div><div class="kpi"><b>${n-ok}</b><span>wrong, to learn from</span></div><div class="kpi"><b style="display:flex;align-items:center;gap:6px">${streak}<span class="hi" style="margin:0">${ic('flame')}</span></b><span>day streak</span></div><div class="kpi"><b>${Math.floor(mins/60)}h</b><span>focus time logged</span></div></div>
-  ${(()=>{const t=ymd(),wk=d=>daysBetween(d,t)>=0&&daysBetween(d,t)<7,pw=d=>daysBetween(d,t)>=7&&daysBetween(d,t)<14;const sum=f=>[S.sessions.filter(s=>f(s.date)).reduce((a,s)=>a+s.min,0),S.items.filter(i=>f(i.date)&&i.done).length,S.items.filter(i=>f(i.date)).length,A.filter(a=>f(a.d)).length,A.filter(a=>f(a.d)&&a.ok).length,Object.values(S.prog).filter(pr=>['s','r1','r2','r3'].some(k=>pr[k]&&f(pr[k]))).length];const a=sum(wk),b=sum(pw);const arrow=(x,y)=>x>y?'▲':x<y?'▼':'=';return `<section class="card week-rep" style="margin-top:16px"><h2>This week vs last week</h2><div class="list"><div class="it"><div class="t"><span>Focus time</span></div><span class="num">${Math.floor(a[0]/60)}h ${a[0]%60}m</span><small class="sub">${arrow(a[0],b[0])} ${Math.floor(b[0]/60)}h ${b[0]%60}m</small></div><div class="it"><div class="t"><span>Plan tasks done</span></div><span class="num">${a[1]}/${a[2]}</span><small class="sub">${arrow(a[1],b[1])} ${b[1]}/${b[2]}</small></div><div class="it"><div class="t"><span>Questions answered</span></div><span class="num">${a[3]} (${a[3]?Math.round(a[4]/a[3]*100):0}% right)</span><small class="sub">${arrow(a[3],b[3])} ${b[3]}</small></div><div class="it"><div class="t"><span>Chapters studied or revised</span></div><span class="num">${a[5]}</span><small class="sub">${arrow(a[5],b[5])} ${b[5]}</small></div></div></section>`})()}
+  ${(()=>{const t=ymd(),wk=d=>daysBetween(d,t)>=0&&daysBetween(d,t)<7,pw=d=>daysBetween(d,t)>=7&&daysBetween(d,t)<14;const sum=f=>[S.sessions.filter(s=>f(s.date)).reduce((a,s)=>a+s.min,0),S.items.filter(i=>f(i.date)&&i.done).length,S.items.filter(i=>f(i.date)).length,A.filter(a=>f(a.d)).length,A.filter(a=>f(a.d)&&a.ok).length,S.syl.reduce((a,p)=>a+p.ch.reduce((n,c)=>n+(c.units&&c.units.length?c.units:[c]).filter(x=>{const pr=S.prog[x.id];return pr&&['s','r1','r2','r3'].some(k=>pr[k]&&f(pr[k]))}).length,0),0)];const a=sum(wk),b=sum(pw);const arrow=(x,y)=>x>y?'▲':x<y?'▼':'=';return `<section class="card week-rep" style="margin-top:16px"><h2>This week vs last week</h2><div class="list"><div class="it"><div class="t"><span>Focus time</span></div><span class="num">${Math.floor(a[0]/60)}h ${a[0]%60}m</span><small class="sub">${arrow(a[0],b[0])} ${Math.floor(b[0]/60)}h ${b[0]%60}m</small></div><div class="it"><div class="t"><span>Plan tasks done</span></div><span class="num">${a[1]}/${a[2]}</span><small class="sub">${arrow(a[1],b[1])} ${b[1]}/${b[2]}</small></div><div class="it"><div class="t"><span>Questions answered</span></div><span class="num">${a[3]} (${a[3]?Math.round(a[4]/a[3]*100):0}% right)</span><small class="sub">${arrow(a[3],b[3])} ${b[3]}</small></div><div class="it"><div class="t"><span>Chapters studied or revised</span></div><span class="num">${a[5]}</span><small class="sub">${arrow(a[5],b[5])} ${b[5]}</small></div></div></section>`})()}
   <div class="grid g2" style="margin-top:16px"><section class="card"><h2>Accuracy by paper</h2>${byP.map(x=>`<div class="hbar" style="--pc:${pcol(x.p.id)}"><span>${esc(x.p.short)}</span><div class="bar"><b style="width:${x.acc||0}%"></b></div><span class="num">${x.acc===null?'—':x.acc+'%'}</span></div>`).join('')}<p class="sub">Aim for 70%+ in every paper before mocks.</p></section>
   <section class="card"><h2>Last 14 days</h2><div class="spark14">${last14.map(x=>`<div title="${nice(x.d)}: ${x.n} answered, ${x.acc}% right"><em style="height:${Math.max(4,Math.round(x.n/maxN*90))}px;opacity:${x.n?.35+x.acc/150:.25}"></em><small>${parseYmd(x.d).getDate()}</small></div>`).join('')}</div><p class="sub">Bar height = questions answered; darker = more right.</p></section></div>
   <div class="grid g2" style="margin-top:16px"><section class="card"><h2>Chapters to fix first</h2>${weakCh.length?`<div class="list">${weakCh.map(w=>`<div class="it"><div class="t"><span>${esc(chapName(w.ch))}</span><small>${esc(paper(w.p)?paper(w.p).short:'')} · ${w.n} answered</small></div><span class="pill ${w.acc<50?'bad':''} num">${w.acc}%</span><button class="btn sm" data-stopen="${w.p}|${w.ch}">Study</button></div>`).join('')}</div>`:'<p class="empty">Answer at least 3 questions in a chapter to see it here.</p>'}</section>
@@ -1800,7 +1869,7 @@ function petRows(m){let r=dogRows(m==='nap'?'blink':m);const kind=S.settings.pet
 const ASSET={};const ASSET_KINDS=[['pet','Pet picture (PNG, GIF or WebP)','image/*'],['happy','Happy sound (right answer, done task)','audio/*'],['laugh','Laugh sound (wrong answer)','audio/*'],['cry','Sad sound (missed flashcard)','audio/*'],['water','Water reminder sound','audio/*'],['tap','Tap sound','audio/*']];
 async function loadAssets(){if(!idb)await openDB();const all=(await txs('a','readonly',s=>s.getAll()))||[];Object.keys(ASSET).forEach(k=>{URL.revokeObjectURL(ASSET[k]);delete ASSET[k]});all.forEach(a=>{if(a&&a.blob)ASSET[a.id]=URL.createObjectURL(a.blob)});petIdle()}
 function petDraw(m){const b=$('#petBtn');if(!b)return;if(ASSET.pet){b.innerHTML='<img src="'+ASSET.pet+'" alt="" draggable="false" style="width:96px;height:96px;object-fit:contain;display:block;pointer-events:none">'+(m==='water'?'<span class="glass">'+px(GLASS,5)+'</span>':'');b.className=m;return}const kind=(PETS[S.settings.petKind]||PETS.cat);b.innerHTML=px(petRows(m==='water'?'idle':m),4,'',kind.pal)+(m==='water'?'<span class="glass">'+px(GLASS,5)+'</span>':'');b.className=m}
-function petSay(t,html){const u=$('#petBub');if(!u)return;if(petMode==='tip')return;const ph=$('#pet');if(t&&S.settings.petDock&&!html&&!(ph&&ph.dataset.pop))return;u.className='';u.style.left=u.style.right=u.style.top=u.style.bottom='';if(!t){u.hidden=true;u.textContent='';petMode=null;return}u.hidden=false;u.textContent=t;if(html){const d=document.createElement('div');d.className='row';d.style.marginTop='8px';d.innerHTML=html;u.appendChild(d)}petMode='say';petBubPos()}
+function petSay(t,html){const u=$('#petBub');if(!u)return;if(petMode==='tip')return;const ph=$('#pet');if(t&&S.settings.petDock&&!html&&!(ph&&ph.dataset.pop))return;u.className='';u.style.left=u.style.right=u.style.top=u.style.bottom='';if(!t){u.hidden=true;u.textContent='';petMode=null;return}u.hidden=false;u.className=html?'':'say';u.textContent=t;if(html){const d=document.createElement('div');d.className='row';d.style.marginTop='8px';d.innerHTML=html;u.appendChild(d)}petMode='say';petBubPos()}
 function petPart(sym,n){const host=$('#pet');for(let i=0;i<n;i++){const s=document.createElement('span');s.className='part';s.style.setProperty('--dx',(Math.random()*110-75).toFixed(0)+'px');s.style.animationDelay=(i*.13)+'s';s.textContent=sym;host.appendChild(s);setTimeout(()=>s.remove(),2300)}}
 let actx=null;
 function tone(f0,f1,t0,dur,type,vol){const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t0);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.12,t0+.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+.02)}
@@ -1832,12 +1901,14 @@ function pet(m){if(m==='water'&&(petMode==='tip'||petMode==='menu'))return;scene
   petT=setTimeout(petIdle,2800)}
 function petPlace(x,y){const host=$('#pet'),r=host.getBoundingClientRect();x=Math.min(innerWidth-r.width-4,Math.max(4,x));y=Math.min(innerHeight-r.height-4,Math.max(4,y));host.style.left=x+'px';host.style.top=y+'px';host.style.right='auto';host.style.bottom='auto'}
 let sceneT=[],petBusy=false;
-function sceneStop(){sceneT.forEach(clearTimeout);sceneT=[];const host=$('#pet');if(!host)return;host.style.transition='';delete host.dataset.scene;delete host.dataset.flip}
+function sceneStop(){sceneT.forEach(clearTimeout);sceneT=[];const host=$('#pet');if(!host)return;host.style.transition='';host.style.transform='';delete host.dataset.scene;delete host.dataset.flip}
 function petScene(){const host=$('#pet'),b=$('#petBtn');if(!host||S.settings.petDock||petBusy||document.hidden||S.settings.pet===false||!$('#petBub').hidden||host.dataset.emo||petMode)return;if(b.className!=='idle'&&b.className!=='blink')return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const later=(ms,f)=>sceneT.push(setTimeout(f,ms));const end=ms=>later(ms,()=>{sceneStop();petDraw('idle')});
   const k=pick(['walk','walk','sleep','yawn','look','zoom','spin','peek']);
-  if(k==='walk'){const r=host.getBoundingClientRect();petPlace(r.left,r.top);const tx=40+Math.random()*(innerWidth-r.width-80);host.dataset.flip=tx<r.left?'1':'0';host.dataset.scene='walk';const ms=Math.max(900,Math.abs(tx-r.left)*9);host.style.transition='left '+ms+'ms linear';requestAnimationFrame(()=>{host.style.left=Math.min(innerWidth-r.width-4,Math.max(4,tx))+'px'});later(ms+60,()=>{try{const q=host.getBoundingClientRect();localStorage.setItem('caplanner.petpos',JSON.stringify({x:q.left/innerWidth,y:q.top/innerHeight}))}catch(e){}});end(ms+120)}
+  if(k==='walk'){const r=host.getBoundingClientRect(),dir=r.left+r.width/2>innerWidth/2?-1:1,room=dir<0?r.left-4:innerWidth-r.right-4,dist=Math.min(room,60+Math.random()*160);if(dist<30){end(0);return}
+    const ms=Math.max(700,dist*9);host.dataset.flip=dir<0?'1':'0';host.dataset.scene='walk';host.style.transition='transform '+ms+'ms linear';requestAnimationFrame(()=>{host.style.transform='translateX('+Math.round(dir*dist)+'px)'});
+    later(ms+350,()=>{host.dataset.flip=dir<0?'0':'1';host.style.transform=''});end(2*ms+420)}
   else if(k==='sleep'){petDraw('blink');b.className='idle';host.dataset.scene='sleep';[0,1200,2400,3600].forEach(t=>later(t,()=>petPart('z',1)));end(5200)}
   else if(k==='yawn'){petDraw('pop');b.className='idle';later(900,()=>{petDraw('blink');b.className='idle'});end(1500)}
   else if(k==='look'){[0,500,1000,1500].forEach((t,i)=>later(t,()=>{host.dataset.flip=i%2?'0':'1'}));end(2000)}
@@ -1846,7 +1917,7 @@ function petScene(){const host=$('#pet'),b=$('#petBtn');if(!host||S.settings.pet
   else{petDraw('pop');b.className='idle';petSay('psst. '+pick(['one tiny task? 👀','water? 💧','you are doing great ⭐','stretch break? 🙆']));later(2600,()=>petSay(''));end(2700)}}
 function petDock(on){const host=$('#pet');S.settings.petDock=on;save();sceneStop();host.classList.toggle('docked',on);if(on){petSay('');host.style.left='';host.style.top='';host.style.right='';host.style.bottom='';try{localStorage.removeItem('caplanner.petpos')}catch(e){}toast('Pet tucked away. Double-tap it to bring it back.')}else{pet('yay')}}
 function petDrag(){const host=$('#pet'),b=$('#petBtn');let d=null;const place=petPlace;
-  try{const s=JSON.parse(localStorage.getItem('caplanner.petpos')||'null');if(s&&!S.settings.petDock)requestAnimationFrame(()=>place(s.x*innerWidth,s.y*innerHeight))}catch(e){}
+  try{if(!localStorage.getItem('caplanner.petfix')){localStorage.removeItem('caplanner.petpos');localStorage.setItem('caplanner.petfix','1')}const s=JSON.parse(localStorage.getItem('caplanner.petpos')||'null');if(s&&!S.settings.petDock)requestAnimationFrame(()=>place(s.x*innerWidth,s.y*innerHeight))}catch(e){}
   b.style.touchAction='none';
   b.onpointerdown=e=>{e.preventDefault();sceneStop();petBusy=true;const r=host.getBoundingClientRect();d={sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,moved:false};b.setPointerCapture(e.pointerId)};
   b.onpointermove=e=>{if(!d||S.settings.petDock)return;if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>7)d.moved=true;if(d.moved){place(e.clientX-d.ox,e.clientY-d.oy);petBubPos()}};
@@ -1968,8 +2039,12 @@ plan:{title:'Plan',pre:()=>{if(planTab!=='dates'){planTab='dates';render()}},ste
 syllabus:{title:'Syllabus',steps:[
  {t:'Pick a paper here. The number shows how much of it you have studied.',el:'[data-sylp]^.chips'},
  {t:'Every chapter is listed in ICAI book order, and each book starts again at chapter 1, just like the study material.',el:'table.sy'},
- {t:'Each chapter has a square for every round: Study, then revisions R1, R2 and R3. Tap a square when you finish that round.',el:'.cell^tr'},
+ {t:'Each chapter has a square for every round: Study, then revisions R1, R2 and R3. Tap a square when you finish that round. In Accounts, every Accounting Standard has its own row too.',el:'.cell^tr'},
  {t:'Edit chapters lets you rename or add a chapter if ICAI changes something.',el:'#sylEd'}]},
+asunits:{title:'Accounting Standards',steps:[
+ {t:'Each Accounting Standard now has its own row, with its own Study, R1, R2 and R3 squares. Tick an AS when you finish it.',el:'.asu .cn'},
+ {t:'The chapter square fills in by itself once every AS in it is done, and shows how many are done so far, like 3/7. Tap a chapter square to tick all its AS at once.',el:'.hasu .cell'},
+ {t:'In the lesson notes for these chapters, every AS heading has a Studied button too. It ticks the same square as here.',emo:'party'}]},
 board:{title:'Dartboard',steps:[
  {t:'This is your dartboard of targets. Tap the board to pin a sticky note. The centre is this week, the middle ring this month and the outer ring later.',el:'#boardWrap'},
  {t:'Drag a note to move it. Tap a note to mark it hit or remove it.',el:'#boardWrap'},
@@ -2038,12 +2113,12 @@ function tipKey(){const r=route();if(r==='tests'&&MOCK)return MOCK.done?'mockres
 function tipFind(s){let e=null;try{if(typeof s==='function')e=s();else if(s.slice(0,2)==='h:'){const t=s.slice(2).toLowerCase();const h=$$('#view h1,#view h2,#view h3,#view summary').find(x=>x.textContent.trim().toLowerCase().startsWith(t));e=h?(h.closest('.card,details')||h):null}else{const [a,up]=s.split('^');e=$(a);if(e&&up)e=e.closest(up)}}catch(x){e=null}return e&&e.getClientRects().length?e:null}
 const tipOk=s=>!s.need||(typeof s.need==='function'?s.need():!!tipFind(s.el));
 function tipBlocked(){if(!S.onboarded||$('#onb')||S.settings.pet===false||S.settings.tips===false)return 'off';const host=$('#pet'),sh=$('#sheet');if(tipSt||petMode||document.hidden||(sh&&sh.classList.contains('on'))||(host&&host.dataset.emo))return 'wait';return ''}
-function tipSoon(ms){clearTimeout(tipSoon.t);tipSoon.t=setTimeout(()=>{if(tipSt)return;const k=tipKey();if(k===tipLast)return;const b=tipBlocked();if(b==='wait'){tipSoon(1500);return}if(b)return;tipLast=k;const seen=tipSeen();if(!seen.pet)tipStart('pet');else if(TIPS[k]&&!seen[k])tipStart(k)},ms==null?700:ms)}
-function tipAfterRender(){if(typeof TIPS==='undefined'||!TIPS)return;if(tipSt){if(tipSt.key!=='pet'&&tipKey()!==tipSt.key)tipEnd(false,1);else tipSpot(false)}tipSoon()}
+function tipSoon(ms){clearTimeout(tipSoon.t);tipSoon.t=setTimeout(()=>{if(tipSt)return;const k=tipKey();if(k===tipLast)return;const b=tipBlocked();if(b==='wait'){tipSoon(1500);return}if(b)return;tipLast=k;const seen=tipSeen();if(!seen.pet)tipStart('pet');else if(TIPS[k]&&!seen[k])tipStart(k);else if(k==='syllabus'&&!seen.asunits&&$('tr.asu'))tipStart('asunits')},ms==null?700:ms)}
+function tipAfterRender(){if(typeof TIPS==='undefined'||!TIPS)return;if(tipSt){if(tipSt.key!=='pet'&&tipKey()!==(tipSt.key==='asunits'?'syllabus':tipSt.key))tipEnd(false,1);else tipSpot(false)}tipSoon()}
 function tipHelp(){const k=tipKey();const key=TIPS[k]?k:(TIPS[route()]?route():'');if(key)tipStart(key)}
 function tipStart(key){const g=TIPS[key];if(!g)return;if(S.settings.pet===false){toast('Turn on Show the pet in Settings to see the guides.');return}
   if(tipSt)tipEnd(false,1);petMenuClose();sceneStop();emoStop();clearTimeout(petT);
-  tipSt={key,title:g.title,i:0,steps:[]};tipSeen()[key]=1;save();
+  tipSt={key,title:g.title,i:0,steps:[]};tipSeen()[key]=1;if(key==='syllabus')tipSeen().asunits=1;save();
   if(g.pre)g.pre();
   if(!tipSt)return;tipSt.steps=g.steps.filter(tipOk);if(!tipSt.steps.length){tipSt=null;return}
   tipShow()}
@@ -2068,6 +2143,18 @@ function tipSpot(scroll){if(tipEl){tipEl.classList.remove('tip-spot');tipEl=null
   const y=r.height<=bot-top?r.top-(top+(bot-top-r.height)/2):r.top-top;
   window.scrollTo({top:Math.max(0,scrollY+y),behavior:'smooth'})}
 
+/* ---------- zoom: if the page stays pinch-zoomed, offer to fit it back to the screen ---------- */
+function zoomFix(){const vv=window.visualViewport;if(!vv)return;const meta=document.querySelector('meta[name=viewport]'),base=meta?meta.content:'';let pill=null,t=0,touching=false;
+  const place=()=>{if(!pill)return;const z=vv.scale;pill.style.transform='translate('+(vv.offsetLeft+vv.width/2)+'px,'+(vv.offsetTop+12/z)+'px) scale('+(1/z)+') translateX(-50%)'};
+  const hide=()=>{clearTimeout(t);if(pill){pill.remove();pill=null}};
+  const fit=()=>{if(!meta)return;meta.content=base+', maximum-scale=1';setTimeout(()=>{meta.content=base;if(pill&&vv.scale>1.08)pill.textContent='Pinch with two fingers to zoom back out'},500)};
+  const show=()=>{if(pill)return;pill=document.createElement('button');pill.type='button';pill.id='zoomFit';pill.textContent='Zoomed in. Tap to fit the page';pill.onclick=fit;document.body.appendChild(pill);place()};
+  const check=()=>{if(vv.scale<=1.08){hide();return}if(pill){place();return}clearTimeout(t);t=setTimeout(()=>{if(!touching&&vv.scale>1.08)show()},1500)};
+  vv.addEventListener('resize',check);vv.addEventListener('scroll',()=>{if(pill)place()});
+  addEventListener('touchstart',()=>{touching=true},{passive:true});
+  addEventListener('touchend',e=>{if(!e.touches.length){touching=false;check()}},{passive:true});
+  check()}
+
 /* ---------- render ---------- */
 const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],exam:[vExam,bindExam],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs]};
 function render(){
@@ -2082,7 +2169,7 @@ function render(){
 }
 function enter(){const v=$('#view');v.classList.add('enter');clearTimeout(enter.t);enter.t=setTimeout(()=>v.classList.remove('enter'),1300)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-applyTheme();applySkin();render();enter();initPet();petExtras();if(!S.onboarded)setTimeout(openOnb,300);
+applyTheme();applySkin();render();enter();initPet();petExtras();zoomFix();if(!S.onboarded)setTimeout(openOnb,300);
 setTimeout(()=>{try{if(S.onboarded&&llmAllowed()&&!sample&&!LLM&&llmState==='off'&&localStorage.getItem('caplanner.llm'))llmLoad()}catch(e){}},2500);
 loadMats().then(()=>loadBank()).then(()=>loadAssets()).then(()=>{if(['library','practice'].includes(route()))render()});
 initSync(0);
