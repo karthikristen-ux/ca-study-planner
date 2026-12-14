@@ -1014,7 +1014,7 @@ function parsePack(t){t=t.replace(/\r/g,'');const out={sec:{}};const fm=t.match(
 async function loadPack(pid,ch){const r=await fetch('content/'+pid+'/'+ch+'.md');if(!r.ok)throw new Error('missing');return parsePack(await r.text())}
 async function probePaper(pid){const p=paper(pid);if(!p||stHave[pid])return;stHave[pid]={};await Promise.all(p.ch.map(async c=>{try{const r=await fetch('content/'+pid+'/'+c.id+'.md',{method:'HEAD'});stHave[pid][c.id]=r.ok}catch(e){stHave[pid][c.id]=false}}));if(route()==='study'&&!stCh)render()}
 async function mergePack(pid,ch,pk){const have=new Set(BANK.map(b=>b.id));const fresh=pk.mcq.map((q,i)=>({id:'c-'+ch+'-'+(i+1),t:'m',ch,p:pid,q:String(q.q),options:q.options.map(String),answer:Math.max(0,Math.min(3,+q.answer||0)),why:String(q.why||''),concept:String(q.concept||''),seen:0,made:0,seed:true})).filter(q=>!have.has(q.id));if(fresh.length&&idb){await txs('q','readwrite',s=>{fresh.forEach(q=>s.put(q))});await loadBank()}}
-const EXPLAIN={p4c2:{f:'eoq',t:'EOQ bench: ordering cost vs carrying cost'}};
+const EXPLAIN={p4c2:{f:'eoq',t:'EOQ bench: ordering cost vs carrying cost'},p4c14:{f:'breakeven',t:'Break-even bench: total cost vs sales revenue'}};
 const STABS=[['explain','Explainer',''],['notes','Notes','summary'],['map','Mind map','mind map'],['formulas','Formulas','formulas and key rules'],['asked','Most asked','most asked'],['sums','Sums','sums'],['paper','Practice paper','practice paper'],['quiz','Quiz',''],['cards','Flashcards','']];
 function solveify(src){return src.replace(/\n\*\*(Solution|Answer)\*\*\n([\s\S]*?)(?=\n### |$)/g,(m,k,body)=>'\n<details class="solve"><summary>Show '+k.toLowerCase()+'</summary>\n\n'+body+'\n\n</details>\n')}
 function vStudy(){
