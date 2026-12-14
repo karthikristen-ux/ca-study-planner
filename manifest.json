@@ -1,0 +1,15 @@
+{
+  "name": "CA Inter Study Planner",
+  "short_name": "CA Planner",
+  "description": "Study planner for the CA Intermediate exam, May 2027.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffc56e",
+  "theme_color": "#ffc56e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
