@@ -152,3 +152,10 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p1c9-m4: conditional land grant credited to income over the factory's life.
 - p1c11-m20: tax identified with a capital gain on land classified as investing.
 - p1c14-m3: partly paid Rs 10 share (Rs 8 paid) reduced to Rs 5 fully paid: only Rs 3 credited to capital reduction.
+
+## Extra MCQ bank, Law chapters 1-8 (bank/x-p2a.json)
+- p2c1-m13/m14: small company limits given as "assume Rs 4 crore capital / Rs 40 crore turnover".
+- p2c2-m7: 60-day name reservation on change of name taken to run from approval.
+- p2c3-m6: red herring "at least 3 days before opening" read as 17 Nov for a 20 Nov opening (a clear-days reading differs).
+- p2c8-m19: section 127 fine days counted only after the 30-day payment period.
+- General-law points not in the lesson files: articles do not bind a member as an outsider (p2c2-m12); Tribunal may order one member as quorum (p2c7-m11); no publicity agents in private placement (p2c3-m20); section 127 exceptions (p2c8-m18, m20).
