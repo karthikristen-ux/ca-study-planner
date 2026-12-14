@@ -35,6 +35,7 @@ try {
   document.title = spec.title + " explainer";
   render(root, spec);
   // inside the app, tell the page how tall the figure is so its frame fits without an inner scroll
-  if (parent !== window) { const post = () => parent.postMessage({ xpH: document.documentElement.scrollHeight }, location.origin); new ResizeObserver(post).observe(document.body); post(); }
+  // (only a height is sent, so any origin may receive it; a failure here must never hide the figure)
+  if (parent !== window) { const post = () => { try { parent.postMessage({ xpH: document.documentElement.scrollHeight }, "*"); } catch (e) {} }; new ResizeObserver(post).observe(document.body); post(); }
 } catch (e) { root.innerHTML = `<p class="xp-err">${String(e.message || e)}</p>`; console.error(e); }
 </script></body></html>

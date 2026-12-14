@@ -169,3 +169,17 @@ The lesson writers flag anything they were not fully sure of. Check these before
 - p2c15: FEMA residence questions use only facts where the 182-day and purpose tests agree.
 - p2c13-m20: section 27 presumption only for registered post; no Evidence Act presumption covered.
 - p2c9-m19: size limits for other classes that must appoint an internal auditor left out (not in the lesson).
+
+## Explainer figures (explainers/specs)
+Each figure re-uses its lesson pack's worked example, so the pack flags above apply to it too. These are the extra points the figures rest on.
+- p2c4: the share premium is taken to count as a free reserve in the buy-back tests. The figure's caption also says the debt test fails above about Rs 7.5 crore if the capital redemption reserve is left out; that is the figure writer's own arithmetic, not a pack figure.
+- p2c5: fake booking deposits are sorted under "no exclusion covers it".
+- p2c7: the end of the AGM extension is inferred, and the rail stops at 30 December 2026.
+- p2c8 to p2c11: these figures use the figures already flagged for those chapters above.
+- p2c13: the figure assumes the Limitation Act does not apply.
+- p5c2: the rates in the figure are assumed.
+- p5c6: one sorting reason rests on "ordinarily".
+- p5c7: the figure gives no report date.
+- p5c9: uses the LLP audit thresholds flagged above.
+- p5c10: provisioning rates are not used.
+- p5c11: CARO clause numbers are left out.

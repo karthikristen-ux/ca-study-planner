@@ -1099,7 +1099,7 @@ const EXPLAIN={p4c2:{f:'eoq',t:'EOQ bench: ordering cost vs carrying cost'},p4c1
 const XV=2,XSPEC=new Set('p1c1-15 p2c1-15 p3c1-13 p4c1 p4c3-13 p4c15 p5c1-11 p6c1-9'.split(' ').flatMap(r=>{const m=r.match(/^(p\dc)(\d+)(?:-(\d+))?$/),a=+m[2],b=+(m[3]||m[2]);return Array.from({length:b-a+1},(_,i)=>m[1]+(a+i))}));
 const exOf=id=>{const dark=S.settings.skin==='midnight';if(EXPLAIN[id])return {src:`explainers/${EXPLAIN[id].f}${dark?'':'-light'}.html`,t:EXPLAIN[id].t+'. Move your finger or mouse across the drawing; every number on it comes from the same formula you will use in the exam.'};
   return XSPEC.has(id)?{src:`explainers/view.html?c=${id}&t=${dark?'dark':'light'}&v=${XV}`,t:'Work the drawing: hover, drag or tap it. Every number on it comes from this chapter\'s worked example.',auto:1}:null};
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.xpH)return;$$('.explain-frame').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.xpH)+6+'px'})});
+addEventListener('message',e=>{const h=e.data&&e.data.xpH;if(typeof h!=='number'||!(h>100&&h<6000))return;$$('.explain-frame').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.ceil(h)+6+'px'})});
 const STABS=[['explain','Explainer',''],['notes','Notes','summary'],['map','Mind map','mind map'],['formulas','Formulas','formulas and key rules'],['asked','Most asked','most asked'],['sums','Sums','sums'],['paper','Practice paper','practice paper'],['quiz','Quiz',''],['cards','Flashcards','']];
 function solveify(src){return src.replace(/\n\*\*(Solution|Answer)\*\*\n([\s\S]*?)(?=\n### |$)/g,(m,k,body)=>'\n<details class="solve"><summary>Show '+k.toLowerCase()+'</summary>\n\n'+body+'\n\n</details>\n')}
 function vStudy(){
