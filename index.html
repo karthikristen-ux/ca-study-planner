@@ -406,6 +406,42 @@ body.skin-midnight nav#rail{background:#0f0b1c}
 #aiPill .bar{height:8px;margin-top:6px}
 h2 .hi,h1 .hi{display:inline-flex;vertical-align:-3px;margin-left:8px}h2 .hi svg{width:22px;height:22px}h1 .hi svg{width:28px;height:28px}
 .fi{display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--edge);border-radius:12px;background:var(--soft);flex:none}.fi svg{width:20px;height:20px}
+/* ---- rail fix: compact, rounded highlight, scrollable ---- */
+nav#rail{scrollbar-width:none}nav#rail::-webkit-scrollbar{display:none}
+@media (min-width:600px) and (max-width:1100px){
+nav#rail{padding:10px 8px;gap:4px}
+nav#rail .nv{min-height:52px;padding:7px 2px;border-radius:14px;gap:4px;font-size:11px;line-height:1.1;white-space:nowrap}
+nav#rail .nv svg{width:22px;height:22px}
+nav#rail .nv[aria-current=page]{border-radius:14px;box-shadow:0 3px 0 #555}
+}
+@media (min-width:1101px){nav#rail .nv{border-radius:12px}}
+/* ---- custom paw cursor (mouse only) ---- */
+@media (pointer:fine){
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg stroke='%23111' stroke-width='2'%3E%3Cellipse cx='14' cy='18' rx='6.5' ry='5.5' fill='%23ffb1ee'/%3E%3Ccircle cx='6.5' cy='10' r='2.6' fill='%23ffb1ee'/%3E%3Ccircle cx='11' cy='6' r='2.6' fill='%23ffb1ee'/%3E%3Ccircle cx='17' cy='6' r='2.6' fill='%23ffb1ee'/%3E%3Ccircle cx='21.5' cy='10' r='2.6' fill='%23ffb1ee'/%3E%3C/g%3E%3C/svg%3E") 4 4,auto}
+button,a,label,summary,select,.lesson,.dial,.tile,.dt,.chip,[data-go]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg stroke='%23111' stroke-width='2'%3E%3Cellipse cx='14' cy='18' rx='6.5' ry='5.5' fill='%23c8ea6c'/%3E%3Ccircle cx='6.5' cy='10' r='2.6' fill='%23c8ea6c'/%3E%3Ccircle cx='11' cy='6' r='2.6' fill='%23c8ea6c'/%3E%3Ccircle cx='17' cy='6' r='2.6' fill='%23c8ea6c'/%3E%3Ccircle cx='21.5' cy='10' r='2.6' fill='%23c8ea6c'/%3E%3C/g%3E%3C/svg%3E") 4 4,pointer}
+input,textarea{cursor:text}
+}
+/* ---- horizontal flowing cloud mind map ---- */
+.hmap{overflow-x:auto;padding:18px 8px 24px;-webkit-overflow-scrolling:touch}
+.hmap ul{list-style:none;margin:0;padding:0 0 0 46px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hmap>ul{padding-left:0}
+.hmap li{display:flex;align-items:center;position:relative;padding:7px 0}
+.hmap ul ul>li::before{content:"";position:absolute;left:-46px;top:50%;width:46px;height:0;border-top:2.5px solid color-mix(in oklab,var(--edge) 55%,transparent)}
+.hmap ul ul>li::after{content:"";position:absolute;left:-46px;top:0;bottom:0;border-left:2.5px solid color-mix(in oklab,var(--edge) 55%,transparent)}
+.hmap ul ul>li:first-child::after{top:50%;border-top-left-radius:18px}
+.hmap ul ul>li:last-child::after{bottom:50%;border-bottom-left-radius:18px}
+.hmap ul ul>li:only-child::after{display:none}
+.hmap .node{display:inline-block;flex:none;max-width:250px;padding:9px 16px;border:2.5px solid var(--edge);border-radius:999px 999px 999px 999px/60px 60px 60px 60px;background:var(--card);box-shadow:0 4px 0 var(--edge);font-weight:500;line-height:1.3;animation:drift 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.hmap>ul>li>.node{background:var(--lime);color:#111;font-weight:800;font-size:16px;padding:14px 20px;max-width:200px}
+.hmap ul ul>li>.node{background:color-mix(in oklab,var(--c,#ffb1ee) 45%,white);color:#111}
+.hmap ul ul ul>li>.node{background:var(--card);color:var(--ink);font-size:14px;box-shadow:0 3px 0 var(--edge)}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.hmap .node{animation:none}}
+/* ---- misc new ---- */
+.srch{display:flex;gap:8px;margin-top:14px}.srch input{flex:1}
+.res{border-top:2px solid var(--line);padding:10px 0;cursor:pointer}.res small{color:var(--mute)}
+.pomo{font-size:12px;color:var(--mute)}
+.week-rep .it span.num{font-weight:700}
 </style>
 </head>
 <body>
@@ -572,7 +608,7 @@ function relevant(q,limit=4){
 }
 
 /* ---------- routing ---------- */
-const NAV=[['today','Today'],['plan','Plan'],['syllabus','Syllabus'],['board','Dartboard'],['study','Study'],['practice','Practice'],['library','Library'],['tutor','Ask AI'],['exam','Exam mode'],['stats','Analytics'],['tests','Tests'],['cards','Flashcards'],['prefs','Settings']];
+const NAV=[['today','Today'],['plan','Plan'],['syllabus','Syllabus'],['board','Dartboard'],['study','Study'],['practice','Practice'],['library','Library'],['tutor','Ask AI'],['exam','Exams'],['stats','Analytics'],['tests','Tests'],['cards','Cards'],['prefs','Settings']];
 const ICN={today:'today',plan:'plan',syllabus:'syl',board:'board',study:'study',practice:'practice',library:'lib',tutor:'tutor',exam:'target',stats:'stats',tests:'tests',cards:'cards',prefs:'prefs'};
 const route=()=>{const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'today'};
 function go(r){if(location.hash.slice(1)===r)render();else location.hash=r}
@@ -621,6 +657,8 @@ function focusNext(){const t=ymd(),f=[];
 
 /* ---------- Today ---------- */
 let tick1=null;
+function pomoCheck(){if(S.timer&&S.timer.pomo&&Date.now()-S.timer.start>=25*60000){S.sessions.push({date:ymd(),min:25,p:S.timer.p});S.timer=null;S.brk=Date.now()+5*60000;save();try{sfx('water')}catch(e){}petSay&&petSay('Pomodoro done. 5-minute break, then the next one. 🍅');toast('25 minutes logged. Break time.');if(route()==='today')render()}}
+setInterval(pomoCheck,5000);
 function fmtDur(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')}
 function vToday(){
   const t=ymd(),dow=new Date().getDay(),h=new Date().getHours();
@@ -638,8 +676,8 @@ function vToday(){
    <div class="paper-dials">${S.syl.map(p=>{const pc=paperPct(p);const rv=p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id].r1).length;const rp=p.ch.length?Math.round(rv/p.ch.length*100):0;return `<button class="dial" data-shelf="${p.id}" style="--pc:${pcol(p.id)}" aria-label="${esc(p.short)}: ${pc}% studied, ${rp}% revised once. Open in Syllabus"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="d-tr"/><circle cx="32" cy="32" r="27" class="d-s" stroke-dasharray="169.6" stroke-dashoffset="${(169.6*(1-pc/100)).toFixed(1)}"/><circle cx="32" cy="32" r="19" class="d-tr2"/><circle cx="32" cy="32" r="19" class="d-r" stroke-dasharray="119.4" stroke-dashoffset="${(119.4*(1-rp/100)).toFixed(1)}"/><text x="32" y="36" text-anchor="middle" font-size="12" font-weight="700" font-family="DM Sans,sans-serif">${pc}%</text></svg><span>${esc(p.short)}</span></button>`}).join('')}<p class="dial-key"><i class="k1"></i>studied <i class="k2"></i>revised once</p></div></section>
   <div class="grid g2">
    <section class="card"><div class="row sp"><h2>Focus timer</h2><span class="sub num">${Math.floor(mins/60)}h ${mins%60}m today</span></div>
-     <div class="row" style="margin-top:12px"><div class="big" id="clock">${running?fmtDur(Date.now()-running.start):'0:00'}</div></div>
-     <div class="row" style="margin-top:12px">${running?`<span class="chip" style="--pc:${pcol(running.p)}"><i></i>${esc(paper(running.p)?paper(running.p).short:'Study')}</span><button class="btn pri" id="tStop">Stop and log</button><button class="btn ghost" id="tCancel">Discard</button>`:`<select id="tPaper" aria-label="Paper">${paperOpts('',true)}</select><button class="btn pri" id="tStart">Start</button>`}</div></section>
+     <div class="row" style="margin-top:12px"><div class="big" id="clock">${running?(running.pomo?fmtDur(Math.max(0,25*60000-(Date.now()-running.start))):fmtDur(Date.now()-running.start)):'0:00'}</div></div>
+     <div class="row" style="margin-top:12px">${running?`<span class="chip" style="--pc:${pcol(running.p)}"><i></i>${esc(paper(running.p)?paper(running.p).short:'Study')}</span><button class="btn pri" id="tStop">Stop and log</button><button class="btn ghost" id="tCancel">Discard</button>`:`<select id="tPaper" aria-label="Paper">${paperOpts('',true)}</select><button class="btn pri" id="tStart">Start</button><button class="btn" id="tPomo">Pomodoro 25</button>`}</div>${running&&running.pomo?'<p class="pomo">Pomodoro: 25 minutes of focus, then a 5-minute break.</p>':S.brk&&S.brk>Date.now()?`<p class="pomo">Break time until ${new Date(S.brk).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}. Stretch, water, eyes off the screen.</p>`:''}</section>
    <section class="card"><h2>${late.length?'Behind by '+late.length+(late.length>1?' tasks':' task'):'On track'}</h2>
      ${late.length?`<p class="sub">Oldest is from ${nice(late[0].date)}. Move each one, or drop it. Nothing changes unless you choose.</p><div class="list">${late.slice(0,6).map(i=>`<div class="it"><div class="t"><span>${esc(itemTitle(i))}</span><small>${nice(i.date)}</small></div><button class="btn sm" data-move="${i.id}" data-to="${t}">Today</button><button class="btn sm" data-move="${i.id}" data-to="${addDays(t,1)}">Tomorrow</button><button class="x" data-del-item="${i.id}" aria-label="Drop">&times;</button></div>`).join('')}</div>${late.length>6?`<p class="sub">and ${late.length-6} more in Plan.</p>`:''}`:'<p class="sub">No overdue tasks. Anything you miss shows up here with a way to move it.</p>'}</section>
   </div>
@@ -653,11 +691,12 @@ function vToday(){
   </div>`;
 }
 function bindToday(){
-  clearInterval(tick1);if(S.timer)tick1=setInterval(()=>{const c=$('#clock');if(c&&S.timer)c.textContent=fmtDur(Date.now()-S.timer.start);else clearInterval(tick1)},1000);
+  clearInterval(tick1);if(S.timer)tick1=setInterval(()=>{const c=$('#clock');if(c&&S.timer)c.textContent=S.timer.pomo?fmtDur(Math.max(0,25*60000-(Date.now()-S.timer.start))):fmtDur(Date.now()-S.timer.start);else clearInterval(tick1)},1000);
     $$('[data-shelf]').forEach(b=>b.onclick=()=>{sylP=b.dataset.shelf;go('syllabus')});
   $$('[data-recall]').forEach(b=>b.onclick=()=>{recallDone(b.dataset.recall);save();render();pet('yay')});
   bindStats();
   const st=$('#tStart');if(st)st.onclick=()=>{S.timer={start:Date.now(),p:$('#tPaper').value};save();render()};
+  const pm=$('#tPomo');if(pm)pm.onclick=()=>{S.timer={start:Date.now(),p:$('#tPaper').value,pomo:true};save();render()};
   const sp=$('#tStop');if(sp)sp.onclick=()=>{const min=Math.max(1,Math.round((Date.now()-S.timer.start)/60000));S.sessions.push({date:ymd(),min,p:S.timer.p});S.timer=null;save();toast('Logged '+min+' min');render();pet('water')};
   const cn=$('#tCancel');if(cn)cn.onclick=()=>{S.timer=null;save();render()};
 }
@@ -838,7 +877,7 @@ function addWeak(texts,p,ch,src){(texts||[]).forEach(t=>{t=String(t||'').trim();
 const openWeak=ch=>S.weak.filter(w=>!w.done&&(!ch||w.ch===ch));
 function chapCtx(){const p=paper(prP);const name=chapName(prCh);const hits=relevant(name,3);const weak=openWeak(prCh).slice(-6).map(w=>w.text);
   return {p,name,extra:(weak.length?'\nShe has been weak on: '+weak.join('; ')+'. Include questions that retest these.':'')+(hits.length?'\n\nExtracts from her own study material for this chapter (prefer these facts):\n'+hits.map(h=>h.c).join('\n---\n'):'')}}
-const SEEDFILES={p1:['p1'],p2:['p2'],p3:['p3a','p3b'],p4:['p4'],p5:['p5'],p6:['p6']},seedTried={};
+const SEEDFILES={p1:['p1','x-p1a','x-p1b'],p2:['x-p2a','x-p2b'],p3:['x-p3a','x-p3b','x-p3c','x-p3d'],p4:['p4','x-p4a','x-p4b'],p5:['p5','x-p5a','x-p5b'],p6:['p6','x-p6a','x-p6b']},seedTried={};
 async function loadSeed(pid){let added=0;for(const f of SEEDFILES[pid]||[]){try{const r=await fetch('bank/'+f+'.json');if(!r.ok)continue;const j=await r.json();const key='caplanner.seed.'+f;let had='';try{had=localStorage.getItem(key)||''}catch(e){}if(had===String(j.version))continue;const have=new Set(BANK.map(b=>b.id));const fresh=(j.items||[]).filter(i=>i&&i.id&&i.q&&!have.has(i.id)&&(i.t==='w'?Array.isArray(i.scheme):Array.isArray(i.options)&&i.options.length===4)).map(i=>Object.assign({},i,{p:pid,seen:0,made:0,seed:true}));if(fresh.length){await txs('q','readwrite',s=>{fresh.forEach(i=>s.put(i))});added+=fresh.length}try{localStorage.setItem(key,String(j.version))}catch(e){}}catch(e){}}if(added)await loadBank();return added}
 const mq=ch=>BANK.filter(b=>b.ch===ch&&b.t!=='w'),wq=ch=>BANK.filter(b=>b.ch===ch&&b.t==='w');
 let build=null;
@@ -950,7 +989,7 @@ function bindPractice(){
 
 function logAns(src,p,ch,q,pick){try{S.answers=S.answers||[];S.answers.push({d:ymd(),src,p:p||'',ch:ch||'',ok:pick===q.answer,q:String(q.q).slice(0,220),picked:String((q.options||[])[pick]||'').slice(0,140),right:String((q.options||[])[q.answer]||'').slice(0,140),why:String(q.why||'').slice(0,240),concept:String(q.concept||'').slice(0,60)});if(S.answers.length>3000)S.answers=S.answers.slice(-3000)}catch(e){}}
 /* ---------- Study: lesson packs ---------- */
-let stP='p2',stCh='',stTab='notes',stPack=null,stMsg='',stHave={},stQuiz=null;
+let stP='p2',stCh='',stTab='notes',stPack=null,stMsg='',stHave={},stQuiz=null,stQ='',stRes=null,stSheet=null;
 function mdHtml(src){if(!window.marked||!window.DOMPurify)return '<pre style="white-space:pre-wrap">'+esc(src)+'</pre>';return DOMPurify.sanitize(marked.parse(src),{FORBID_TAGS:['style','form','input','button','iframe'],FORBID_ATTR:['style']})}
 function parsePack(t){t=t.replace(/\r/g,'');const out={sec:{}};const fm=t.match(/^---\n([\s\S]*?)\n---\n/);if(fm){fm[1].split('\n').forEach(l=>{const i=l.indexOf(':');if(i>0)out[l.slice(0,i).trim()]=l.slice(i+1).trim()});t=t.slice(fm[0].length)}
   t.split(/\n(?=## )/).forEach(b=>{const m=b.match(/^## (.+)\n([\s\S]*)$/);if(m)out.sec[m[1].trim().toLowerCase()]=m[2].trim()});
@@ -967,19 +1006,36 @@ function vStudy(){
     if(stTab==='quiz'){const qs=stQuiz||[];const done=qs.length&&qs.every(q=>q.pick!=null);const got=qs.filter(q=>q.pick===q.answer).length;
       body=qs.length?qs.map((q,i)=>`<div class="q"><strong>${i+1}. ${esc(q.q)}</strong>${q.options.map((o,j)=>`<button class="opt ${q.pick!=null?(j===q.answer?'right':j===q.pick?'wrong':''):''}" data-sq="${i}" data-so="${j}" ${q.pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}${q.pick!=null?`<p class="sub">${esc(q.why)}</p>`:''}</div>`).join('')+(done?`<p><strong>Score <span class="num">${got}/${qs.length}</span></strong> <button class="btn sm" id="stRetry">Shuffle and retry</button></p>`:''):'<p class="empty">No quiz in this pack.</p>'}
     else if(stTab==='cards'){body=stPack.cards.length?`<div class="grid g2">${stPack.cards.map(c=>`<div class="card" style="box-shadow:none"><strong>${esc(c.front)}</strong><p class="sub" style="margin:8px 0 0">${esc(c.back)}</p></div>`).join('')}</div><p style="margin-top:14px"><button class="btn pri" id="stAddCards">Add these ${stPack.cards.length} to my flashcards</button></p>`:'<p class="empty">No flashcards in this pack.</p>'}
-    else{const src=stPack.sec[t[2]]||'';body=src?`<div class="md ${stTab==='map'?'tree':''}">${mdHtml(stTab==='sums'||stTab==='paper'?solveify(src):src)}</div>`:'<p class="empty">This part is not written yet.</p>'}
-    return `<div class="head"><div><p class="sub" style="margin:0">${esc(p.short)}</p><h1>${esc(c?c.n:stPack.title)}</h1></div><div class="row"><button class="btn sm ${inPack('ch',stCh)?'pri':''}" id="stPack">${inPack('ch',stCh)?'In last-day pack':'Pack it'}</button><button class="btn sm" id="stBack">All lessons</button></div></div>
+    else{const src=stPack.sec[t[2]]||'';body=src?(stTab==='map'?`<div class="md hmap" id="hmap">${mdHtml(src)}</div><p class="sub">Scroll sideways to follow each branch.</p>`:`<div class="md">${mdHtml(stTab==='sums'||stTab==='paper'?solveify(src):src)}</div>`):'<p class="empty">This part is not written yet.</p>'}
+    return `<div class="head"><div><p class="sub" style="margin:0">${esc(p.short)}</p><h1>${esc(c?c.n:stPack.title)}</h1></div><div class="row"><button class="btn sm ${(S.bookmarks||[]).some(b=>b.ch===stCh&&b.tab===stTab)?'pri':''}" id="stBm">${(S.bookmarks||[]).some(b=>b.ch===stCh&&b.tab===stTab)?'Saved':'Save'}</button><button class="btn sm ${inPack('ch',stCh)?'pri':''}" id="stPack">${inPack('ch',stCh)?'In last-day pack':'Pack it'}</button><button class="btn sm" id="stBack">All lessons</button></div></div>
     <div class="stabs">${STABS.map(([k,l])=>`<button aria-pressed="${k===stTab}" data-stab="${k}">${l}</button>`).join('')}</div>
     <section class="card" style="margin-top:6px">${body}</section>
     <p class="note-ai">Written by AI for the May 2027 attempt and not reviewed by a CA. Check anything important against the ICAI study material.</p>`}
-  const have=stHave[p.id]||{};const n=Object.values(have).filter(Boolean).length;
+  if(stSheet&&stSheet.p===p.id)return `<div class="head"><div><p class="sub" style="margin:0">${esc(p.short)}</p><h1>Formula sheet</h1></div><div class="row"><button class="btn sm" id="shPrint">Print</button><button class="btn sm" id="shBack">Back</button></div></div><section class="card">${stSheet.parts.map(x=>`<h3 style="margin:18px 0 6px">${esc(x.n)}</h3><div class="md">${mdHtml(x.src)}</div>`).join('')||'<p class="empty">Loading...</p>'}</section>`;
+  const have=stHave[p.id]||{};const n=Object.values(have).filter(Boolean).length;const bms=(S.bookmarks||[]).slice().reverse();
   return `<div class="head"><div><h1>Study</h1><p class="sub">Every lesson as notes, a mind map, formulas, most-asked questions, worked sums, a practice paper, a quiz and flashcards.</p></div></div>
   <div class="chips">${S.syl.map(x=>`<button class="chip" style="--pc:${pcol(x.id)}" aria-pressed="${x.id===p.id}" data-stp="${x.id}"><i></i>${esc(x.short)}</button>`).join('')}</div>
   <p class="sub" style="margin-top:12px">${stHave[p.id]?`${n} of ${p.ch.length} lessons ready for ${esc(p.short)}.`:'Checking which lessons are ready...'}</p>${stMsg?`<p class="sub" style="color:var(--warn)">${esc(stMsg)}</p>`:''}
+  <form class="srch" id="stSearch"><input name="q" value="${esc(stQ)}" placeholder="Search all 98 lessons, e.g. buyback debt equity, EOQ, place of supply"><button class="btn pri">Search</button></form>
+  ${stRes?`<section class="card" style="margin-top:12px"><div class="row sp"><h2>Results for "${esc(stQ)}"</h2><button class="btn sm ghost" id="stClear">Clear</button></div>${stRes.length?stRes.map(r=>`<div class="res" data-stopen="${r.p}|${r.ch}"><strong>${esc(r.title)}</strong> <span class="chip" style="--pc:${pcol(r.p)}"><i></i>${esc(paper(r.p).short)}</span><br><small>${esc(r.text.replace(/[*#>|]/g,'').slice(0,180))}...</small></div>`).join(''):'<p class="empty">Nothing found. Try fewer or different words.</p>'}</section>`:''}
+  <div class="row" style="margin-top:12px"><button class="btn" id="stSheet">${ic('pencil')} ${esc(p.short)} formula sheet</button></div>
+  ${bms.length?`<section class="card" style="margin-top:12px"><h2>Saved<span class="hi">${ic('pin')}</span></h2><div class="list">${bms.slice(0,8).map(b=>`<div class="it"><div class="t"><span>${esc(chapName(b.ch))}</span><small>${esc(paper(b.p).short)} · ${esc((STABS.find(s=>s[0]===b.tab)||['','Notes'])[1])}</small></div><button class="btn sm" data-bm="${b.p}|${b.ch}|${b.tab}">Open</button><button class="x" data-bmdel="${b.ch}|${b.tab}" aria-label="Remove">&times;</button></div>`).join('')}</div></section>`:''}
   <div class="lessons">${p.ch.map(c=>{const ok=have[c.id];return `<button class="lesson ${ok===false?'off':''}" data-stc="${c.id}" ${ok===false?'aria-disabled="true"':''}><strong>${esc(c.n)}</strong><small>${ok===false?'Coming soon':ok?'Open lesson':'...'}</small></button>`}).join('')}</div>`;
 }
+function cloudify(){const m=$('#hmap');if(!m)return;const cols=['#ffb1ee','#8fd3f4','#c8ea6c','#ffd966','#a895ff','#ff9b85'];let k=0;
+  m.querySelectorAll('li').forEach(li=>{if(li.querySelector(':scope>.node'))return;const sp=document.createElement('span');sp.className='node';[...li.childNodes].forEach(n=>{if(!(n.nodeType===1&&(n.tagName==='UL'||n.tagName==='OL')))sp.appendChild(n)});if(!sp.textContent.trim())return;li.insertBefore(sp,li.firstChild);sp.style.setProperty('--dl',(k++%7)*.6+'s')});
+  m.querySelectorAll(':scope>ul>li>ul>li').forEach((li,i)=>li.style.setProperty('--c',cols[i%cols.length]));
+  m.querySelectorAll(':scope>ul>li>ul>li ul>li').forEach(li=>{li.style.setProperty('--c',getComputedStyle(li.closest(':scope>ul>li>ul>li')||li).getPropertyValue('--c'))})}
 function bindStudy(){
-  probePaper(stP);
+  probePaper(stP);cloudify();bindStats();
+  const sf=$('#stSearch');if(sf)sf.onsubmit=async e=>{e.preventDefault();stQ=new FormData(sf).get('q').trim();if(!stQ){stRes=null;render();return}stRes=[];render();const docs=await coachSearch(stQ,40);const seen=new Set();stRes=docs.filter(d=>{const k=d.ch;if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);render()};
+  const sc=$('#stClear');if(sc)sc.onclick=()=>{stQ='';stRes=null;render()};
+  const sh=$('#stSheet');if(sh)sh.onclick=async()=>{const p=paper(stP);stSheet={p:p.id,parts:[]};render();const parts=[];for(const c of p.ch){try{const pk=await loadPack(p.id,c.id);const s=pk.sec['formulas and key rules'];if(s)parts.push({n:c.n,src:s})}catch(e){}}stSheet={p:p.id,parts};render()};
+  const sb=$('#shBack');if(sb)sb.onclick=()=>{stSheet=null;render()};
+  const sp=$('#shPrint');if(sp)sp.onclick=()=>{try{window.print()}catch(e){toast('Printing is not available here')}};
+  const bm=$('#stBm');if(bm)bm.onclick=()=>{S.bookmarks=S.bookmarks||[];const i=S.bookmarks.findIndex(b=>b.ch===stCh&&b.tab===stTab);if(i>=0)S.bookmarks.splice(i,1);else S.bookmarks.push({p:stP,ch:stCh,tab:stTab,d:ymd()});save();toast(i>=0?'Removed from saved':'Saved');render()};
+  $$('[data-bm]').forEach(b=>b.onclick=async()=>{const [p,ch,tab]=b.dataset.bm.split('|');try{const pk=await loadPack(p,ch);stP=p;stCh=ch;stPack=pk;stTab=tab;stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));render();window.scrollTo(0,0)}catch(e){}});
+  $$('[data-bmdel]').forEach(b=>b.onclick=()=>{const [ch,tab]=b.dataset.bmdel.split('|');S.bookmarks=(S.bookmarks||[]).filter(x=>!(x.ch===ch&&x.tab===tab));save();render()});
   $$('[data-stp]').forEach(b=>b.onclick=()=>{stP=b.dataset.stp;stCh='';stPack=null;stMsg='';render()});
   $$('[data-stc]').forEach(b=>b.onclick=async()=>{if(b.getAttribute('aria-disabled'))return;stMsg='';try{const pk=await loadPack(stP,b.dataset.stc);stCh=b.dataset.stc;stPack=pk;stTab='notes';stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));mergePack(stP,stCh,pk);window.scrollTo(0,0);render()}catch(e){stMsg='That lesson could not be opened. It may not be written yet.';render()}});
   const bk=$('#stBack');if(bk)bk.onclick=()=>{stCh='';stPack=null;render()};
@@ -1068,11 +1124,12 @@ function vStats(){const A=S.answers||[];const n=A.length,ok=A.filter(a=>a.ok).le
   const wrong=A.filter(a=>!a.ok).slice(-8).reverse();
   return `<div class="head"><div><h1>Analytics</h1><p class="sub">How you've been answering, across Study quizzes, Practice and Library.</p></div></div>
   <div class="kpis"><div class="kpi"><b>${n}</b><span>questions answered</span></div><div class="kpi"><b>${acc}%</b><span>right overall</span></div><div class="kpi"><b>${n-ok}</b><span>wrong, to learn from</span></div><div class="kpi"><b style="display:flex;align-items:center;gap:6px">${streak}<span class="hi" style="margin:0">${ic('flame')}</span></b><span>day streak</span></div><div class="kpi"><b>${Math.floor(mins/60)}h</b><span>focus time logged</span></div></div>
+  ${(()=>{const t=ymd(),wk=d=>daysBetween(d,t)>=0&&daysBetween(d,t)<7,pw=d=>daysBetween(d,t)>=7&&daysBetween(d,t)<14;const sum=f=>[S.sessions.filter(s=>f(s.date)).reduce((a,s)=>a+s.min,0),S.items.filter(i=>f(i.date)&&i.done).length,S.items.filter(i=>f(i.date)).length,A.filter(a=>f(a.d)).length,A.filter(a=>f(a.d)&&a.ok).length,Object.values(S.prog).filter(pr=>['s','r1','r2','r3'].some(k=>pr[k]&&f(pr[k]))).length];const a=sum(wk),b=sum(pw);const arrow=(x,y)=>x>y?'▲':x<y?'▼':'=';return `<section class="card week-rep" style="margin-top:16px"><h2>This week vs last week</h2><div class="list"><div class="it"><div class="t"><span>Focus time</span></div><span class="num">${Math.floor(a[0]/60)}h ${a[0]%60}m</span><small class="sub">${arrow(a[0],b[0])} ${Math.floor(b[0]/60)}h ${b[0]%60}m</small></div><div class="it"><div class="t"><span>Plan tasks done</span></div><span class="num">${a[1]}/${a[2]}</span><small class="sub">${arrow(a[1],b[1])} ${b[1]}/${b[2]}</small></div><div class="it"><div class="t"><span>Questions answered</span></div><span class="num">${a[3]} (${a[3]?Math.round(a[4]/a[3]*100):0}% right)</span><small class="sub">${arrow(a[3],b[3])} ${b[3]}</small></div><div class="it"><div class="t"><span>Chapters studied or revised</span></div><span class="num">${a[5]}</span><small class="sub">${arrow(a[5],b[5])} ${b[5]}</small></div></div></section>`})()}
   <div class="grid g2" style="margin-top:16px"><section class="card"><h2>Accuracy by paper</h2>${byP.map(x=>`<div class="hbar" style="--pc:${pcol(x.p.id)}"><span>${esc(x.p.short)}</span><div class="bar"><b style="width:${x.acc||0}%"></b></div><span class="num">${x.acc===null?'—':x.acc+'%'}</span></div>`).join('')}<p class="sub">Aim for 70%+ in every paper before mocks.</p></section>
   <section class="card"><h2>Last 14 days</h2><div class="spark14">${last14.map(x=>`<div title="${nice(x.d)}: ${x.n} answered, ${x.acc}% right"><em style="height:${Math.max(4,Math.round(x.n/maxN*90))}px;opacity:${x.n?.35+x.acc/150:.25}"></em><small>${parseYmd(x.d).getDate()}</small></div>`).join('')}</div><p class="sub">Bar height = questions answered; darker = more right.</p></section></div>
   <div class="grid g2" style="margin-top:16px"><section class="card"><h2>Chapters to fix first</h2>${weakCh.length?`<div class="list">${weakCh.map(w=>`<div class="it"><div class="t"><span>${esc(chapName(w.ch))}</span><small>${esc(paper(w.p)?paper(w.p).short:'')} · ${w.n} answered</small></div><span class="pill ${w.acc<50?'bad':''} num">${w.acc}%</span><button class="btn sm" data-stopen="${w.p}|${w.ch}">Study</button></div>`).join('')}</div>`:'<p class="empty">Answer at least 3 questions in a chapter to see it here.</p>'}</section>
   <section class="card"><h2>Recent wrong answers</h2>${wrong.length?wrong.map(a=>`<div class="wrongq"><strong>${esc(a.q)}</strong><p style="margin:6px 0 0"><span class="bad">You picked:</span> ${esc(a.picked)}</p><p style="margin:2px 0 0"><span class="good">Right answer:</span> ${esc(a.right)}</p>${a.why?`<p class="sub" style="margin:4px 0 0">${esc(a.why)}</p>`:''}</div>`).join(''):'<p class="empty">No wrong answers yet. Either you are a genius or you have not started.</p>'}</section></div>`}
-function bindStats(){$$('[data-stopen]').forEach(b=>b.onclick=async()=>{const [p,ch]=b.dataset.stopen.split('|');stP=p;try{const pk=await loadPack(p,ch);stCh=ch;stPack=pk;stTab='quiz';stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));go('study')}catch(e){stCh='';go('study')}})}
+function bindStats(){$$('[data-stopen]').forEach(b=>b.onclick=async()=>{const [p,ch]=b.dataset.stopen.split('|');stP=p;try{const pk=await loadPack(p,ch);stCh=ch;stPack=pk;stTab=b.closest('.res')||b.classList.contains('res')?'notes':'quiz';stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));stRes=null;go('study');render();window.scrollTo(0,0)}catch(e){stCh='';go('study')}})}
 
 /* ---------- on-device AI: small open model running in the browser, no API ---------- */
 const LLM_LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js';
@@ -1303,7 +1360,7 @@ function vPrefs(){
   <section class="card" style="margin-top:16px"><h2>Your own pet and sounds</h2><p class="sub">Pick a picture or sound files saved on this device to replace the built-in pet and sounds. They stay on this device only.</p>
     <div class="list" style="margin-top:8px">${ASSET_KINDS.map(([k,l,acc])=>`<div class="it"><div class="t"><span>${l}</span><small>${ASSET[k]?'Using your file':'Using the built-in one'}</small></div>${ASSET[k]&&k!=='pet'?`<button class="btn sm" data-aplay="${k}">Play</button>`:''}<label class="btn sm" style="cursor:pointer">Choose<input type="file" accept="${acc}" data-aset="${k}" hidden></label>${ASSET[k]?`<button class="x" data-adel="${k}" aria-label="Remove">&times;</button>`:''}</div>`).join('')}</div></section>
   <section class="card" style="margin-top:16px"><h2>Your data</h2><p class="sub" id="where">${dbReady?'Your plan and progress are saved to your own account and follow you across devices. Uploaded files stay on the device you added them from.':'Your plan and progress are saved in this browser on this device.'}</p>
-    <div class="row" style="margin-top:10px"><button class="btn" id="sCopy">Copy a backup</button>${askReset?'<span>Erase everything?</span><button class="btn" id="sYes">Yes, erase</button><button class="btn ghost" id="sNo">Keep it</button>':'<button class="btn ghost" id="sReset">Erase everything</button>'}</div></section>`;
+    <div class="row" style="margin-top:10px"><button class="btn" id="sFile">Download backup file</button><label class="btn" style="cursor:pointer">Restore from file<input type="file" id="sRestore" accept=".json,application/json" hidden></label><button class="btn" id="sCopy">Copy a backup</button>${askReset?'<span>Erase everything?</span><button class="btn" id="sYes">Yes, erase</button><button class="btn ghost" id="sNo">Keep it</button>':'<button class="btn ghost" id="sReset">Erase everything</button>'}</div></section>`;
 }
 function bindPrefs(){
   $('#sName').onchange=e=>{S.settings.name=e.target.value.trim();save()};
@@ -1319,6 +1376,8 @@ function bindPrefs(){
   $('#sExam').onchange=e=>{S.settings.exam=e.target.value;save();toast('Exam date saved')};
   $('#sTheme').onchange=e=>{S.settings.theme=e.target.value;applyTheme();save()};
   $$('[data-target]').forEach(i=>i.onchange=()=>{S.settings.targets[i.dataset.target]=Math.min(100,Math.max(40,+i.value||50));save()});
+  $('#sFile').onclick=()=>{try{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ca-planner-backup-'+ymd()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded')}catch(e){toast('Downloads are blocked here. Use Copy a backup.')}};
+  $('#sRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j||!j.settings||!j.syl)throw 0;adopt(j);save();applyTheme();applySkin();toast('Backup restored');render()}catch(x){toast('That file is not a planner backup')}};
   $('#sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied. Paste it somewhere safe.')}catch(e){toast('Copying was blocked by the browser')}};
   const r=$('#sReset');if(r)r.onclick=()=>{askReset=true;render()};
   const y=$('#sYes');if(y)y.onclick=()=>{askReset=false;adopt(null);save();applyTheme();toast('Erased');render()};
