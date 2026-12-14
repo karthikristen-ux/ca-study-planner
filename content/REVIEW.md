@@ -140,3 +140,9 @@ The lesson writers flag anything they were not fully sure of. Check these before
 ## GST (p3), chapters 26-28
 - Secondary sources: Finance Act, 2026 changes (from 1 November 2026) touch sections 15, 34, 54 and 101A, not 39, 49, 50, 51 or 52. CGST (Amendment) Rules, 2026 (Notification 05/2026-CT): GSTR-3B after GSTR-1/IFF from 1 November 2026; GSTR-7A changes from 1 January 2027; GSTR-9/9C relaxations extended to FY 2025-26 onwards. Flagged in the files; no question depends on them.
 - TCS 0.5% (last known) and interest 18% stated in notes, "assume" in questions; late fees only as "assume Rs 50 per day, cap Rs 10,000"; GSTR-9 optional below Rs 2 crore and GSTR-9C above Rs 5 crore; QRMP GSTR-3B 22nd/24th stated as current (also in a flashcard); Government-to-Government TDS exemption from memory; rule 86B concept only.
+
+## Extra MCQ bank, Accounts chapters 1-8 (bank/x-p1a.json)
+- p1c1-m5: SME-exchange-listed company with net worth under Rs 250 crore follows AS (from the lesson's wording).
+- p1c3-m11: non-company holding entity of a Level II entity treated as Level II (lesson's group test).
+- p1c7-m9: under-provision against a reasonable bonus estimate treated as a change in estimate, not a prior period item.
+- p1c7-m17: forward contract assumed to hedge a USD payable.
