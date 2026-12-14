@@ -15,20 +15,26 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .iso-solid.xp-fluid>.iso-top{fill:var(--anatomy-lo)}
 .iso-solid.xp-on>.iso-fill,.iso-solid.xp-on>.iso-top,.iso-solid.xp-on>.iso-shade{fill:var(--anatomy-lit)}
 .xp-err{font:13px ui-monospace,monospace;color:var(--anatomy-muted);padding:40px 0;text-align:center}
+/* phone widths: long titles and readouts wrap instead of running into the other corner */
+@media (max-width:420px){.iso-plate-corner[data-corner="title"]{left:72px;white-space:normal;text-align:right;line-height:1.35}.iso-plate-corner[data-corner="readout"]{left:0;white-space:normal;text-align:right;line-height:1.4}.iso-plate-corner[data-corner="hint"]{bottom:33px}}
 </style></head>
 <body class="iso" data-theme="light"><main class="iso-page" id="root"><p class="xp-err">Loading the explainer...</p></main>
 <script type="module">
-import { render, k } from "./x.js?v=1";
 const q = new URLSearchParams(location.search);
+// the app passes v=<n>; bumping it there fetches fresh machines and specs past any cached copy
+const v = (q.get("v") || "1").replace(/[^\w.-]/g, "");
+const { render, k } = await import(`./x.js?v=${v}`);
 const id = q.get("c") || "p4c3";
 document.body.dataset.theme = q.get("t") === "dark" ? "dark" : "light";
 document.getElementById("iso-css").textContent = k.ISO_CSS;
 const root = document.getElementById("root");
 try {
-  const mod = await import(`./specs/${id.slice(0, 2)}.js?v=1`);
+  const mod = await import(`./specs/${id.slice(0, 2)}.js?v=${v}`);
   const spec = mod.default[id];
   if (!spec) throw new Error("No explainer for this chapter yet.");
   document.title = spec.title + " explainer";
   render(root, spec);
+  // inside the app, tell the page how tall the figure is so its frame fits without an inner scroll
+  if (parent !== window) { const post = () => parent.postMessage({ xpH: document.documentElement.scrollHeight }, location.origin); new ResizeObserver(post).observe(document.body); post(); }
 } catch (e) { root.innerHTML = `<p class="xp-err">${String(e.message || e)}</p>`; console.error(e); }
 </script></body></html>
