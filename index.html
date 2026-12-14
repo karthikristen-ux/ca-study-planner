@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>CA Inter Study Planner</title>
-<meta name="claude:search" content="A personal study planner for the ICAI CA Intermediate exam. The dashboard shows today's plan; you keep a timetable and date-wise plan, tick chapters of all six papers in ICAI book order, and open lessons with interactive isometric explainer figures, notes, mind maps and quizzes. A study-buddy chat answers everyday messages and builds or adjusts the plan, even offline. It also has a mock-test log, focus timer, flashcards and a dartboard of targets. Bold pastel look with black pill buttons, a sidebar and a pixel pet. Also called a CA prep tracker or exam planner.">
+<meta name="claude:search" content="A personal study planner for the ICAI CA Intermediate exam. The dashboard shows today's plan; you keep a timetable and date-wise plan, tick chapters of all six papers in ICAI book order, and open lessons with interactive isometric explainer figures, notes, mind maps and quizzes. A study-buddy chat answers everyday messages and builds or adjusts the plan, even offline. It also has a mock-test log, focus timer, flashcards and a dartboard of targets. Bold pastel look with black pill buttons, a sidebar and a pixel pet with emote buttons that gives a short guide the first time you open each page. Also called a CA prep tracker or exam planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -459,6 +459,55 @@ input,textarea{cursor:text}
 #pet.docked #petBtn{transform:scale(.45);transform-origin:100% 100%;animation:none!important;opacity:.95}
 #pet.docked{gap:0}
 #pet.docked .part{font-size:14px;bottom:30px}
+/* pet: bubble beside the pet, menu, emotes and guides */
+#petBub{position:absolute;bottom:calc(100% + 8px);right:0;width:max-content;z-index:3}
+#petBub.wide{width:min(310px,calc(100vw - 16px));max-width:none;padding:12px 14px}
+.pm-h,.tip-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.pm-h b,.tip-h b{font:800 13px/1.2 "Unbounded","DM Sans",sans-serif}
+.tip-h span{font:600 12px/1 "DM Sans",sans-serif;color:var(--mute);white-space:nowrap}
+.pm-x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:99px;font-size:22px;line-height:1;margin:-6px -6px -6px 0}
+.pm-x:hover{background:var(--soft)}
+.pm-x:focus-visible{outline:2px solid var(--ink)}
+.pm-t{margin:0 0 10px;font-weight:600}
+.pm-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tip-t{margin:0;font:500 15px/1.42 "DM Sans",sans-serif}
+.tip-b{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:12px}
+.emos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.emos.set{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));max-width:640px}
+.emo{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:7px 2px 6px;border:2px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);font:700 11.5px/1 "DM Sans",sans-serif;box-shadow:0 2px 0 var(--edge);transition:transform .15s var(--pop)}
+.emo .ei{height:26px;display:flex;align-items:center;justify-content:center}
+.emo svg{display:block}
+.emo:hover{transform:translateY(-2px)}
+.emo:active{transform:translateY(1px);box-shadow:none}
+.emo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.part.px{display:block;line-height:0;font-size:0}
+#pet .part,#pet .emo-hand{z-index:4}
+.part.px svg{display:block}
+.part.conf{animation:emoConf 1.4s cubic-bezier(.15,.7,.35,1) both}
+.part.fall{animation:emoFall 1.1s ease-in both}
+.part.vein{animation:emoVein .42s var(--pop) 4 alternate both}
+.part.q{animation:emoQ 2.6s ease-out both}
+.emo-hand{position:absolute;right:72px;bottom:30px;transform-origin:50% 100%;animation:emoWave .3s ease-in-out 7 alternate both;pointer-events:none;line-height:0}
+#pet[data-emo] #petBtn{animation:none}
+#pet[data-emo=wave] #petBtn{animation:hop .5s ease 2}
+#pet[data-emo=dance] #petBtn{animation:emoDance .64s ease-in-out infinite;transform-origin:50% 100%}
+#pet[data-emo=love] #petBtn{animation:emoPulse .7s ease-in-out infinite}
+#pet[data-emo=party] #petBtn{animation:hop .38s ease 6}
+#pet[data-emo=nap] #petBtn{animation:breathe 2.4s ease-in-out infinite;transform-origin:bottom}
+#pet[data-emo=sad] #petBtn{animation:emoDroop 1.5s ease-in-out infinite;transform-origin:bottom}
+#pet[data-emo=angry] #petBtn{animation:shake .1s linear 16}
+#pet[data-emo=think] #petBtn{animation:emoTilt 2.6s ease-in-out both;transform-origin:50% 90%}
+@keyframes emoDance{0%,100%{transform:rotate(-8deg)}25%{transform:translateY(-7px)}50%{transform:rotate(8deg)}75%{transform:translateY(-7px)}}
+@keyframes emoPulse{50%{transform:scale(1.07)}}
+@keyframes emoDroop{50%{transform:scaleY(.93) translateY(1px)}}
+@keyframes emoTilt{15%,85%{transform:rotate(-9deg)}}
+@keyframes emoWave{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes emoConf{0%{opacity:1;transform:translate(0,0) rotate(0)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+@keyframes emoFall{0%{opacity:0;transform:translateY(-3px)}20%{opacity:1}100%{opacity:0;transform:translateY(38px)}}
+@keyframes emoVein{from{transform:scale(.55);opacity:.7}to{transform:scale(1.15);opacity:1}}
+@keyframes emoQ{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.tip-spot{outline:3px solid var(--hot)!important;outline-offset:5px;animation:tipRing 1.4s ease-in-out infinite}
+@keyframes tipRing{50%{outline-offset:9px}}
 /* today's plan on the dashboard */
 .dplan{margin-top:16px}
 .dp-list{display:grid;gap:10px;margin-top:14px}
@@ -502,7 +551,7 @@ input,textarea{cursor:text}
 </div>
 <nav id="tabs" aria-label="Sections"></nav>
 <div id="sheet"><div class="card"><div class="list" id="sheetList"></div></div></div>
-<div id="pet"><div id="petBub" hidden aria-live="polite"></div><button id="petBtn" aria-label="Your study buddy. Tap for a boost, drag to move"></button></div>
+<div id="pet"><div id="petBub" hidden aria-live="polite"></div><button id="petBtn" aria-label="Your study buddy. Tap for emotes and help, drag to move"></button></div>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -1700,7 +1749,7 @@ function vPrefs(){
     <div class="row" style="margin-top:10px">${S.syl.map(p=>`<label class="f" style="flex:1 1 90px"><span class="chip" style="--pc:${pcol(p.id)}"><i></i>${esc(p.short)}</span><input type="number" min="40" max="100" data-target="${p.id}" value="${esc(s.targets[p.id])}"></label>`).join('')}</div></section>
   ${remote?`<section class="card" style="margin-top:16px"><h2>Tutor access code</h2><p class="sub">Only needed if the site owner set one.</p><input id="sCode" type="password" autocomplete="off" placeholder="Access code" style="margin-top:8px;width:min(320px,100%)"></section>`:''}
   <section class="card" style="margin-top:16px"><h2>Setup</h2><p class="sub">Answer the first-day questions again and rebuild your plan. Tasks you added yourself are kept.</p><button class="btn" id="sRedo" style="margin-top:8px">Redo setup and plan</button></section>
-  <section class="card" style="margin-top:16px"><h2>Your study buddy</h2><p class="sub">A pixel pet you can drag anywhere. Double-tap it to tuck it into the corner as a small icon, and double-tap again to bring it back. It cheers when you finish things, brings water every 45 minutes, and laughs when you get one wrong.</p><div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Name<input id="sPetName" maxlength="14" value="${esc(s.petName||'Mochi')}"></label><label class="f">Show the pet<select id="sPet"><option value="1" ${s.pet!==false?'selected':''}>Yes</option><option value="0" ${s.pet===false?'selected':''}>No</option></select></label><label class="f">Sounds<select id="sSound"><option value="1" ${s.sound!==false?'selected':''}>On</option><option value="0" ${s.sound===false?'selected':''}>Off</option></select></label><label class="f">Laugh at wrong answers<select id="sTease"><option value="1" ${s.tease!==false?'selected':''}>Yes, roast me</option><option value="0" ${s.tease===false?'selected':''}>No, be gentle</option></select></label></div></section>
+  <section class="card" style="margin-top:16px"><h2>Your study buddy</h2><p class="sub">A pixel pet you can drag anywhere. Tap it for its menu: emotes, help for the page you are on, and how to use it. Double-tap it to tuck it into the corner as a small icon, and double-tap again to bring it back. It cheers when you finish things, brings water every 45 minutes, and laughs when you get one wrong.</p><div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Name<input id="sPetName" maxlength="14" value="${esc(s.petName||'Mochi')}"></label><label class="f">Show the pet<select id="sPet"><option value="1" ${s.pet!==false?'selected':''}>Yes</option><option value="0" ${s.pet===false?'selected':''}>No</option></select></label><label class="f">Sounds<select id="sSound"><option value="1" ${s.sound!==false?'selected':''}>On</option><option value="0" ${s.sound===false?'selected':''}>Off</option></select></label><label class="f">Laugh at wrong answers<select id="sTease"><option value="1" ${s.tease!==false?'selected':''}>Yes, roast me</option><option value="0" ${s.tease===false?'selected':''}>No, be gentle</option></select></label><label class="f">Guides on new pages<select id="sTips"><option value="1" ${s.tips!==false?'selected':''}>On</option><option value="0" ${s.tips===false?'selected':''}>Off</option></select></label></div><div class="row" style="margin-top:12px"><button class="btn" id="sPetHow">How to use the pet</button><button class="btn" id="sTipsAgain">Show all guides again</button></div><p class="lbl">Emotes</p><div class="emos set">${emoBtns()}</div></section>
   <section class="card" style="margin-top:16px"><h2>Your own pet and sounds</h2><p class="sub">Pick a picture or sound files saved on this device to replace the built-in pet and sounds. They stay on this device only.</p>
     <div class="list" style="margin-top:8px">${ASSET_KINDS.map(([k,l,acc])=>`<div class="it"><div class="t"><span>${l}</span><small>${ASSET[k]?'Using your file':'Using the built-in one'}</small></div>${ASSET[k]&&k!=='pet'?`<button class="btn sm" data-aplay="${k}">Play</button>`:''}<label class="btn sm" style="cursor:pointer">Choose<input type="file" accept="${acc}" data-aset="${k}" hidden></label>${ASSET[k]?`<button class="x" data-adel="${k}" aria-label="Remove">&times;</button>`:''}</div>`).join('')}</div></section>
   <section class="card" style="margin-top:16px"><h2>Your data</h2><p class="sub" id="where">${dbReady?'Your plan and progress are saved to your own account and follow you across devices. Uploaded files stay on the device you added them from.':'Your plan and progress are saved in this browser on this device.'}</p>
@@ -1717,6 +1766,10 @@ function bindPrefs(){
   $('#sPet').onchange=e=>{S.settings.pet=e.target.value==='1';save();$('#pet').style.display=S.settings.pet?'':'none'};
   $('#sSound').onchange=e=>{S.settings.sound=e.target.value==='1';save();if(S.settings.sound)sfx('happy')};
   $('#sTease').onchange=e=>{S.settings.tease=e.target.value==='1';save()};
+  $('#sTips').onchange=e=>{S.settings.tips=e.target.value==='1';save();toast(S.settings.tips?'Guides are on':'Guides are off')};
+  $('#sPetHow').onclick=()=>tipStart('pet');
+  $('#sTipsAgain').onclick=()=>{S.settings.tipsSeen={};S.settings.tips=true;save();tipLast=null;toast('Guides will show again on each page');render()};
+  $$('#view [data-emo]').forEach(b=>b.onclick=()=>{if(S.settings.pet===false)return toast('Turn on Show the pet first');petEmote(b.dataset.emo)});
   $('#sExam').onchange=e=>{S.settings.exam=e.target.value;save();toast('Exam date saved')};
   $('#sTheme').onchange=e=>{S.settings.theme=e.target.value;applyTheme();save()};
   $$('[data-target]').forEach(i=>i.onchange=()=>{S.settings.targets[i.dataset.target]=Math.min(100,Math.max(40,+i.value||50));save()});
@@ -1740,14 +1793,14 @@ let petT=null;
 const waterN=()=>S.water&&S.water.d===ymd()?S.water.n:0;
 const lastWater=()=>{try{localStorage.setItem('caplanner.water',Date.now())}catch(e){}};
 const PETS={cat:{name:'Mochi',label:'Pixel cat',pal:{}},puppy:{name:'Biscuit',label:'Pixel puppy',pal:{t:'#e0a25e',d:'#8a5a2b',i:'#8a5a2b'}},bunny:{name:'Cotton',label:'Pixel bunny',pal:{t:'#e6e1ea',d:'#e6e1ea',i:'#f4b6b6'}}};
-function petRows(m){let r=dogRows(m);const kind=S.settings.petKind||'cat';
+function petRows(m){let r=dogRows(m==='nap'?'blink':m);const kind=S.settings.petKind||'cat';
   if(kind==='puppy'){r.splice(0,5,'......................','...kkkkkkkkkkkk.......','..kwwwwwwwwwwwwk......','.kdkwwwwwwwwwwkdk.....','kddkwwwwwwwwwwkddk....');[5,6].forEach(i=>{r[i]='kd'+r[i].slice(2,18)+'dk'+r[i].slice(20)});r[7]='.k'+r[7].slice(2,18)+'k'+r[7].slice(19)}
   if(kind==='bunny'){r.splice(0,5,'...kk..........kk.....','..kiik........kiik....','..kiik........kiik....','..kiikkkkkkkkkkiik....','..kwwwwwwwwwwwwwwk....');for(let i=11;i<19;i++)r[i]=r[i].slice(0,18)+'....';r[16]=r[16].slice(0,18)+'kwk.';r[17]=r[17].slice(0,18)+'kwk.';r[18]='.kttttwwwwwwwwttttkk..';r=['...kk..........kk.....','..kiik........kiik....','..kiik........kiik....'].concat(r)}
-  return r}
+  return petFace(r,m)}
 const ASSET={};const ASSET_KINDS=[['pet','Pet picture (PNG, GIF or WebP)','image/*'],['happy','Happy sound (right answer, done task)','audio/*'],['laugh','Laugh sound (wrong answer)','audio/*'],['cry','Sad sound (missed flashcard)','audio/*'],['water','Water reminder sound','audio/*'],['tap','Tap sound','audio/*']];
 async function loadAssets(){if(!idb)await openDB();const all=(await txs('a','readonly',s=>s.getAll()))||[];Object.keys(ASSET).forEach(k=>{URL.revokeObjectURL(ASSET[k]);delete ASSET[k]});all.forEach(a=>{if(a&&a.blob)ASSET[a.id]=URL.createObjectURL(a.blob)});petIdle()}
 function petDraw(m){const b=$('#petBtn');if(!b)return;if(ASSET.pet){b.innerHTML='<img src="'+ASSET.pet+'" alt="" draggable="false" style="width:96px;height:96px;object-fit:contain;display:block;pointer-events:none">'+(m==='water'?'<span class="glass">'+px(GLASS,5)+'</span>':'');b.className=m;return}const kind=(PETS[S.settings.petKind]||PETS.cat);b.innerHTML=px(petRows(m==='water'?'idle':m),4,'',kind.pal)+(m==='water'?'<span class="glass">'+px(GLASS,5)+'</span>':'');b.className=m}
-function petSay(t,html){const u=$('#petBub');if(!u)return;if(t&&S.settings.petDock&&!html)return;if(!t){u.hidden=true;u.textContent='';return}u.hidden=false;u.textContent=t;if(html){const d=document.createElement('div');d.className='row';d.style.marginTop='8px';d.innerHTML=html;u.appendChild(d)}}
+function petSay(t,html){const u=$('#petBub');if(!u)return;if(petMode==='tip')return;const ph=$('#pet');if(t&&S.settings.petDock&&!html&&!(ph&&ph.dataset.pop))return;u.className='';u.style.left=u.style.right=u.style.top=u.style.bottom='';if(!t){u.hidden=true;u.textContent='';petMode=null;return}u.hidden=false;u.textContent=t;if(html){const d=document.createElement('div');d.className='row';d.style.marginTop='8px';d.innerHTML=html;u.appendChild(d)}petMode='say';petBubPos()}
 function petPart(sym,n){const host=$('#pet');for(let i=0;i<n;i++){const s=document.createElement('span');s.className='part';s.style.setProperty('--dx',(Math.random()*110-75).toFixed(0)+'px');s.style.animationDelay=(i*.13)+'s';s.textContent=sym;host.appendChild(s);setTimeout(()=>s.remove(),2300)}}
 let actx=null;
 function tone(f0,f1,t0,dur,type,vol){const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t0);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.12,t0+.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+.02)}
@@ -1760,9 +1813,14 @@ function sfx(kind){if(S.settings.sound===false)return;const own=ASSET[kind==='po
   else if(kind==='cry'){meow(t,520,600,330,.75,.12);meow(t+.8,480,540,300,.7,.1)}
   else if(kind==='pop'){meow(t,480,760,520,.42,.13)}
   else if(kind==='water'){[0,.16].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(300+i*120,t+d);o.frequency.exponentialRampToValueAtTime(900+i*200,t+d+.09);g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(.18,t+d+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d+.14);o.connect(g).connect(out);o.start(t+d);o.stop(t+d+.16)})}
+  else if(kind==='dance'){[523,659,784,659,880,784].forEach((f,i)=>bell(f,t+i*.11,.28,.08))}
+  else if(kind==='party'){[659,784,988,1319].forEach((f,i)=>bell(f,t+i*.07,.5,.09));bell(1568,t+.34,.45,.05)}
+  else if(kind==='grr'){const o=actx.createOscillator(),g=actx.createGain(),l=actx.createOscillator(),lg=actx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(95,t+.6);l.frequency.value=22;lg.gain.value=.04;l.connect(lg).connect(g.gain);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.05);g.gain.setValueAtTime(.06,t+.45);g.gain.exponentialRampToValueAtTime(0.0001,t+.65);o.connect(g).connect(out);o.start(t);l.start(t);o.stop(t+.7);l.stop(t+.7)}
+  else if(kind==='snore'){[0,1.3].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(130,t+d);o.frequency.linearRampToValueAtTime(95,t+d+.9);g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(.08,t+d+.3);g.gain.exponentialRampToValueAtTime(0.0001,t+d+1);o.connect(g).connect(out);o.start(t+d);o.stop(t+d+1.05)})}
+  else if(kind==='hmm'){meow(t,300,340,280,.55,.08)}
 }catch(e){}}
 function petIdle(){petDraw('idle');petSay('')}
-function pet(m){sceneStop();const st=S.settings,host=$('#pet');if(!host)return;host.style.display=st.pet===false?'none':'';if(st.pet===false)return;clearTimeout(petT);
+function pet(m){if(m==='water'&&(petMode==='tip'||petMode==='menu'))return;sceneStop();emoStop();clearInterval(petTalk.iv);const st=S.settings,host=$('#pet');if(!host)return;host.style.display=st.pet===false?'none':'';if(st.pet===false)return;clearTimeout(petT);
   if(m==='water'){sfx('water');petDraw('water');petSay((st.petName||'Mochi')+' brought water. glass?','<button class="btn sm pri" id="wYes">drank it</button><button class="btn sm" id="wNo">later</button>');
     $('#wYes').onclick=()=>{const d=ymd();S.water={d,n:waterN()+1};save();lastWater();pet('yay');if(route()==='today')render()};$('#wNo').onclick=()=>{lastWater();petIdle()};return}
   if(m==='lol'&&st.tease===false){petDraw('idle');petSay('close. read the why, then go again.')}
@@ -1775,7 +1833,7 @@ function pet(m){sceneStop();const st=S.settings,host=$('#pet');if(!host)return;h
 function petPlace(x,y){const host=$('#pet'),r=host.getBoundingClientRect();x=Math.min(innerWidth-r.width-4,Math.max(4,x));y=Math.min(innerHeight-r.height-4,Math.max(4,y));host.style.left=x+'px';host.style.top=y+'px';host.style.right='auto';host.style.bottom='auto'}
 let sceneT=[],petBusy=false;
 function sceneStop(){sceneT.forEach(clearTimeout);sceneT=[];const host=$('#pet');if(!host)return;host.style.transition='';delete host.dataset.scene;delete host.dataset.flip}
-function petScene(){const host=$('#pet'),b=$('#petBtn');if(!host||S.settings.petDock||petBusy||document.hidden||S.settings.pet===false||!$('#petBub').hidden)return;if(b.className!=='idle'&&b.className!=='blink')return;
+function petScene(){const host=$('#pet'),b=$('#petBtn');if(!host||S.settings.petDock||petBusy||document.hidden||S.settings.pet===false||!$('#petBub').hidden||host.dataset.emo||petMode)return;if(b.className!=='idle'&&b.className!=='blink')return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const later=(ms,f)=>sceneT.push(setTimeout(f,ms));const end=ms=>later(ms,()=>{sceneStop();petDraw('idle')});
   const k=pick(['walk','walk','sleep','yawn','look','zoom','spin','peek']);
@@ -1791,16 +1849,224 @@ function petDrag(){const host=$('#pet'),b=$('#petBtn');let d=null;const place=pe
   try{const s=JSON.parse(localStorage.getItem('caplanner.petpos')||'null');if(s&&!S.settings.petDock)requestAnimationFrame(()=>place(s.x*innerWidth,s.y*innerHeight))}catch(e){}
   b.style.touchAction='none';
   b.onpointerdown=e=>{e.preventDefault();sceneStop();petBusy=true;const r=host.getBoundingClientRect();d={sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,moved:false};b.setPointerCapture(e.pointerId)};
-  b.onpointermove=e=>{if(!d||S.settings.petDock)return;if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>7)d.moved=true;if(d.moved)place(e.clientX-d.ox,e.clientY-d.oy)};
-  b.onpointerup=()=>{if(!d)return;if(d.moved){const r=host.getBoundingClientRect();try{localStorage.setItem('caplanner.petpos',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(e){}}else{const now=Date.now();if(now-(petDrag.last||0)<340){clearTimeout(petDrag.t);petDrag.last=0;petDock(!S.settings.petDock)}else{petDrag.last=now;petDrag.t=setTimeout(()=>{if(!S.settings.petDock)pet('tap');else{sfx('pop');petPart('✨',2)}},340)}}d=null;petBusy=false};
+  b.onpointermove=e=>{if(!d||S.settings.petDock)return;if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>7)d.moved=true;if(d.moved){place(e.clientX-d.ox,e.clientY-d.oy);petBubPos()}};
+  b.onpointerup=()=>{if(!d)return;if(d.moved){const r=host.getBoundingClientRect();try{localStorage.setItem('caplanner.petpos',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(e){}}else{const now=Date.now();if(now-(petDrag.last||0)<340){clearTimeout(petDrag.t);petDrag.last=0;petDock(!S.settings.petDock)}else{petDrag.last=now;petDrag.t=setTimeout(petTap,340)}}d=null;petBusy=false};
   b.onpointercancel=()=>{d=null;petBusy=false};
-  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet('tap')}};
+  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();petTap()}};
   window.addEventListener('resize',()=>{const r=host.getBoundingClientRect();if(host.style.left)place(r.left,r.top)})}
 function initPet(){const host=$('#pet');host.classList.toggle('docked',!!S.settings.petDock);host.style.display=S.settings.pet===false?'none':'';petIdle();petDrag();
   try{if(!localStorage.getItem('caplanner.water'))lastWater()}catch(e){}
   setInterval(()=>{const b=$('#petBtn');if(b.className==='idle'){petDraw('blink');setTimeout(()=>{if(b.className==='blink')petDraw('idle')},170)}},4200);
   setInterval(petScene,11000);
   setInterval(()=>{let t=0;try{t=+localStorage.getItem('caplanner.water')||0}catch(e){}if(t&&Date.now()-t>45*60000&&$('#petBub').hidden&&!document.hidden)pet('water')},60000)}
+
+/* ---------- pet: emotes, menu and first-visit guides ---------- */
+Object.assign(PAL,{p:'#a26bff',o:'#ff9f43',l:'#3ccf7a'});
+const PXI={k:'currentColor'};
+const PX_HAND=['..k.k.k.','.kykykyk','.kykykyk','kkyyyyyk','kyyyyyyk','.kyyyyyk','..kyyyk.','...kkk..'],
+  PX_NOTE=['...pp..','...ppp.','...p.pp','...p..p','...p...','.ppp...','pppp...','.pp....'],
+  PX_HAT=['...y...','..yyy..','...k...','..kyk..','..krk..','.kyyyk.','.krrrk.','kkkkkkk'],
+  PX_ZZ=['.....bbb','......b.','.....bbb','bbbbb...','...b....','..b.....','.b......','bbbbb...'],
+  PX_Z=['bbbb','..b.','.b..','bbbb'],
+  PX_DROP=['..b..','..b..','.bbb.','bbbbb','bhbbb','bbbbb','.bbb.'],
+  PX_TEAR=['.b.','bbb','bbb','.b.'],
+  PX_VEIN=['.rr.rr.','r.r.r.r','rr...rr','.......','rr...rr','r.r.r.r','.rr.rr.'],
+  PX_Q=['.ppp.','p...p','....p','..pp.','..p..','.....','..p..'];
+const EMOS=[['wave','Wave',PX_HAND],['dance','Dance',PX_NOTE],['love','Love',HEART],['party','Party',PX_HAT],['nap','Nap',PX_ZZ],['sad','Sad',PX_DROP],['angry','Angry',PX_VEIN],['think','Think',PX_Q]];
+var petMode=null,emoT=[],tipSt=null,tipLast=null,tipEl=null;
+const emoBtns=()=>EMOS.map(([k,l,a])=>`<button type="button" class="emo" data-emo="${k}" aria-label="${l}"><span class="ei">${px(a,3,'',PXI)}</span><span>${l}</span></button>`).join('');
+const prand=(a,b)=>a+Math.random()*(b-a);
+
+/* faces drawn on top of any pet kind, found from the row that holds the eyes */
+function petFace(r,m){
+  if(!['happy','party','love','mad','sad','think'].includes(m))return r;
+  r=r.slice();const E=r.findIndex(x=>x.includes('keh'));if(E<0)return r;
+  const set=(y,x,c,any)=>{if(y<0||y>=r.length)return;const ch=r[y][x];if(any||ch==='w'||ch==='t')r[y]=r[y].slice(0,x)+c+r[y].slice(x+1)};
+  const mouth=(a,b,c)=>{if(a)r[E+3]=a;if(b)r[E+4]=b;if(c)r[E+5]=c};
+  const SMILE=['..kttwwkwwwwkwwttk....','...kttwwkkkkwwttk.....'],FROWN=['..kttwwwkkkkwwwttk....','...kttwkwwwwkwttk.....'];
+  if(m==='happy'||m==='party'){[5,7,12,14].forEach(x=>set(E,x,'k',1));[6,13].forEach(x=>{set(E,x,'w',1);set(E-1,x,'k')});
+    if(m==='happy')mouth(...SMILE);else mouth('..kttwwkkkkkkwwttk....','...kttwkmmmmkwttk.....','....kktkggggktkk......')}
+  else if(m==='love'){[5,6,7,12,13,14].forEach(x=>set(E,x,'r',1));[5,7,12,14].forEach(x=>set(E-1,x,'r'));[6,13].forEach(x=>set(E+1,x,'r'));mouth(...SMILE)}
+  else if(m==='mad'){[[E-2,5],[E-2,6],[E-1,7],[E-1,12],[E-2,13],[E-2,14]].forEach(([y,x])=>set(y,x,'k'));mouth(...FROWN)}
+  else if(m==='sad'){[[E+1,5],[E+2,5],[E+1,14],[E+2,14]].forEach(([y,x])=>set(y,x,'b'));mouth(...FROWN)}
+  else if(m==='think'){[12,13,14].forEach(x=>set(E-2,x,'k'));mouth('..kttwwwwkkwwwwttk....','...kttwwwwwwwwttk.....')}
+  return r}
+
+/* effects that float around the pet */
+function petFx(html,cls,o){const host=$('#pet');if(!host)return;o=o||{};const s=document.createElement('span');s.className='part px emo-fx '+(cls||'');s.innerHTML=html;
+  if(o.at){s.style.right=o.at[0]+'px';s.style.bottom=o.at[1]+'px'}const v=o.v||{};for(const k in v)s.style.setProperty('--'+k,v[k]);
+  if(o.d)s.style.animationDelay=o.d+'ms';host.appendChild(s);setTimeout(()=>s.remove(),(o.life||2300)+(o.d||0))}
+function petPx(rows,n,o){o=o||{};for(let i=0;i<n;i++)petFx(px(rows,o.s||3,'',PXI),o.cls,{at:o.at,v:{dx:(o.dx?o.dx(i):prand(-75,35)).toFixed(0)+'px'},d:i*(o.gap||140),life:o.life})}
+function petConfetti(n){const c='rybplo';for(let i=0;i<n;i++){const k=c[i%c.length];petFx(px([k+k,k+k],3,'',PXI),'conf',{at:[prand(26,50),prand(56,72)],v:{dx:prand(-110,70).toFixed(0)+'px',dy:prand(-130,-40).toFixed(0)+'px',rot:prand(-300,300).toFixed(0)+'deg'},d:i*28,life:1500})}}
+function petTears(){[[59,50],[31,50]].forEach(a=>petFx(px(PX_TEAR,2,'',PXI),'fall',{at:a,life:1200}))}
+function emoStop(){emoT.forEach(clearTimeout);emoT=[];const host=$('#pet');if(!host)return;delete host.dataset.emo;$$('#pet .emo-fx').forEach(e=>e.remove());if(host.dataset.pop){delete host.dataset.pop;if(S.settings.petDock)host.classList.add('docked');petBubPos()}}
+function petTalk(){const b=$('#petBtn');if(!b||ASSET.pet)return;clearInterval(petTalk.iv);let n=0;petTalk.iv=setInterval(()=>{n++;petDraw(n%2?'pop':'idle');if(n>=8){clearInterval(petTalk.iv);petDraw('idle')}},140)}
+
+/* emotes: quiet means play the motion without a speech line (used inside the guides) */
+function petEmote(k,quiet){const host=$('#pet'),b=$('#petBtn');if(!host||!b||S.settings.pet===false)return;
+  if(petMode==='menu')petMenuClose();sceneStop();emoStop();clearTimeout(petT);clearInterval(petTalk.iv);
+  const later=(ms,f)=>emoT.push(setTimeout(f,ms)),say=t=>{if(!quiet)petSay(t)},nm=S.settings.name||'bestie';
+  if(S.settings.petDock){host.classList.remove('docked');host.dataset.pop='1'}
+  host.dataset.emo=k;let dur=2600;
+  if(k==='wave'){petDraw('happy');sfx('pop');const h=document.createElement('span');h.className='emo-fx emo-hand';h.innerHTML=px(PX_HAND,3,'',PXI);host.appendChild(h);say(pick(['hiii '+nm+'!','hello hello!','hey you. hi!']));dur=2300}
+  else if(k==='dance'){sfx('dance');let n=0;const step=()=>{petDraw(n%2?'happy':'party');host.dataset.flip=n%2?'1':'0';n++};step();for(let i=1;i<10;i++)later(i*320,step);petPx(PX_NOTE,6,{gap:420,dx:()=>prand(-90,30)});say(pick(['dance break!','vibing between chapters','study, dance, repeat']));dur=3300}
+  else if(k==='love'){petDraw('love');sfx('happy');petPx(HEART,6,{gap:230});say(pick(['love you, future CA','you are doing so well','sending you the biggest hug']));dur=2800}
+  else if(k==='party'){petDraw('party');sfx('party');petConfetti(14);later(650,()=>petDraw('happy'));later(1200,()=>{petDraw('party');petConfetti(10)});say(pick(['party time!','we celebrate every chapter','woo! you earned this']));dur=2600}
+  else if(k==='nap'){petDraw('nap');sfx('snore');[0,1100,2200,3300].forEach(t=>later(t,()=>petPx(PX_Z,1,{s:2,dx:()=>prand(-40,-10)})));say(pick(['zzz... five more minutes','power nap, then revision','dreaming about debits and credits']));dur=4600}
+  else if(k==='sad'){petDraw('sad');sfx('cry');[0,550,1100,1650].forEach(t=>later(t,petTears));say(pick(['sad hours','I need a hug','why is the syllabus so long']));dur=2800}
+  else if(k==='angry'){petDraw('mad');sfx('grr');petFx(px(PX_VEIN,3,'',PXI),'vein',{at:[2,64],life:2000});say(pick(['grr. who made this syllabus','angry, but still studying','do not talk to me until this chapter is done']));dur=2300}
+  else if(k==='think'){petDraw('think');sfx('hmm');petFx(px(PX_Q,3,'',PXI),'q',{at:[16,92],life:2600});say(pick(['hmm... which proviso was that?','thinking very hard','hmm. EOQ or reorder level?']));dur=2800}
+  else{emoStop();return}
+  petBubPos();
+  later(dur,()=>{emoStop();delete host.dataset.flip;if(petMode==='say')petSay('');petDraw('idle')})}
+
+/* the bubble sits beside the pet and stays on screen */
+function petPanel(html,mode){const u=$('#petBub');if(!u)return null;u.className='wide '+mode;u.innerHTML=html;u.hidden=false;petMode=mode;petBubPos();return u}
+function petBubPos(){const u=$('#petBub'),host=$('#pet'),b=$('#petBtn');if(!u||!host||u.hidden)return;u.style.left=u.style.right=u.style.top=u.style.bottom='';
+  const h=host.getBoundingClientRect(),v=host.classList.contains('docked')&&b?b.getBoundingClientRect():h,W=u.offsetWidth,H=u.offsetHeight,vw=innerWidth,vh=innerHeight;
+  if(v.left+v.width/2<vw/2){const L=Math.max(8-h.left,Math.min(v.left-h.left,vw-8-W-h.left));u.style.right='auto';u.style.left=L+'px'}
+  else u.style.right=Math.min(h.right-v.right,h.right-W-8)+'px';
+  const up=v.top-8,down=vh-v.bottom-8;
+  if(up<H+8&&down>up){u.style.bottom='auto';u.style.top=(v.bottom-h.top+8)+'px'}else u.style.bottom=(h.bottom-v.top+8)+'px'}
+
+/* tap the pet: its menu */
+function petMenu(){const st=S.settings,host=$('#pet');if(!host||st.pet===false)return;sceneStop();emoStop();clearTimeout(petT);clearInterval(petTalk.iv);
+  const u=petPanel(`<div class="pm-h"><b>${esc(st.petName||'Mochi')}</b><button type="button" class="pm-x" data-pm="close" aria-label="Close the menu">&times;</button></div><p class="pm-t">${esc(pick(TAP))}</p><div class="emos">${emoBtns()}</div><div class="pm-a"><button type="button" class="btn sm" data-pm="help">Help for this page</button><button type="button" class="btn sm" data-pm="how">How to use me</button><button type="button" class="btn sm ghost" data-pm="dock">${st.petDock?'Bring me back':'Tuck me away'}</button></div>`,'menu');
+  if(!u)return;
+  $$('[data-emo]',u).forEach(x=>x.onclick=()=>petEmote(x.dataset.emo));
+  $$('[data-pm]',u).forEach(x=>x.onclick=()=>{const a=x.dataset.pm;petMenuClose();if(a==='help')tipHelp();else if(a==='how')tipStart('pet');else if(a==='dock')petDock(!S.settings.petDock)});
+  sfx('pop');petDraw('yay');setTimeout(()=>{const b=$('#petBtn');if(b&&b.className==='yay')petDraw('idle')},1000);
+  clearTimeout(petMenu.t);petMenu.t=setTimeout(petMenuClose,30000)}
+function petMenuClose(){clearTimeout(petMenu.t);if(petMode!=='menu')return;petMode=null;const u=$('#petBub');if(u){u.hidden=true;u.innerHTML='';u.className=''}}
+function petTap(){if(tipSt){tipGo(1);return}if(petMode==='menu'){petMenuClose();return}petMenu()}
+function petExtras(){
+  document.addEventListener('pointerdown',e=>{if(petMode==='menu'&&!e.target.closest('#pet'))petMenuClose()},true);
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tipSt)tipEnd(false);else if(petMode==='menu')petMenuClose()});
+  window.addEventListener('resize',()=>{petBubPos();if(tipSt)tipSpot(false)})}
+
+/* first-visit guides: the pet walks you through each page once */
+var TIPS={
+pet:{title:'Meet your buddy',steps:[
+ {t:"Hi {name}! I'm {pet}, your study buddy. Want a quick tour of how I work?",emo:'wave',next:'Show me'},
+ {t:'Tap me any time to open my menu: emotes, help for the page you are on, and a little boost.',el:'#pet'},
+ {t:'Drag me anywhere on the screen. Double-tap me to tuck me into the corner, and double-tap again to bring me back.',emo:'dance'},
+ {t:'I cheer when you finish tasks, bring you water every 45 minutes and react to your quiz answers.',emo:'love'},
+ {t:"The first time you open a page, I'll show you around it. Missed something? Tap me and choose Help for this page.",emo:'party'}]},
+today:{title:'Today',steps:[
+ {t:'This is your home page. The top card counts down to your exam and shows how far you are in each paper. Tap a paper to see it in Syllabus.',el:'#hero'},
+ {t:"Today's plan lists what to do today. Tick the box when a task is done. Open lesson jumps straight to that chapter, and the clock starts a focus timer.",el:'#dplan'},
+ {t:'Focus timer: pick a paper and press Start, or Pomodoro 25 for 25 minutes of focus and a 5-minute break. Stop and log saves your study time.',el:()=>{const e=$('#tStart')||$('#clock');return e&&e.closest('.card')}},
+ {t:'Daily 5 gives you five quick MCQs from chapters you have already studied. Two minutes a day keeps old chapters fresh.',el:'#daily5^.card'},
+ {t:'Quick recall brings chapters back 1, 3, 7 and 21 days after you study them. Do the quick quiz, then tick it.',el:'#recall',need:1},
+ {t:'Missed tasks show up here. Move each one to today or tomorrow, or drop it. Nothing moves unless you choose.',el:()=>tipFind('h:Behind by')||tipFind('h:On track'),need:1}]},
+plan:{title:'Plan',pre:()=>{if(planTab!=='dates'){planTab='dates';render()}},steps:[
+ {t:'Your plan has three views: Date-wise plan, Weekly timetable and Month. Switch between them here.',el:'[data-ptab]^.chips'},
+ {t:'To add a task, pick a day, tap a paper, choose a chapter and what it is: first study, a revision or a test. Then press Add to plan.',el:'#pDates^.card'},
+ {t:'Already wrote a plan somewhere? Open Paste a plan you already wrote and add one task per line, starting with the date.',el:'#paste^details',need:1},
+ {t:'Every planned day is listed here. Tick a task when it is done, or tap × to remove it. Nothing is rescheduled unless you do it.',el:'h:Coming up',need:1},
+ {t:"Short on time? Go to Ask AI and type 'make a plan' or 'I have 3 hours today', and I'll fix your plan for you."}]},
+syllabus:{title:'Syllabus',steps:[
+ {t:'Pick a paper here. The number shows how much of it you have studied.',el:'[data-sylp]^.chips'},
+ {t:'Every chapter is listed in ICAI book order, and each book starts again at chapter 1, just like the study material.',el:'table.sy'},
+ {t:'Each chapter has a square for every round: Study, then revisions R1, R2 and R3. Tap a square when you finish that round.',el:'.cell^tr'},
+ {t:'Edit chapters lets you rename or add a chapter if ICAI changes something.',el:'#sylEd'}]},
+board:{title:'Dartboard',steps:[
+ {t:'This is your dartboard of targets. Tap the board to pin a sticky note. The centre is this week, the middle ring this month and the outer ring later.',el:'#boardWrap'},
+ {t:'Drag a note to move it. Tap a note to mark it hit or remove it.',el:'#boardWrap'},
+ {t:'All targets lists every note, so you can see what is left at a glance.',el:()=>{const h=$$('#view h2').filter(x=>x.textContent.trim()==='All targets').pop();return h?h.closest('.card'):null},need:1}]},
+study:{title:'Study',steps:[
+ {t:'Pick a paper. Every chapter has a full lesson: an explainer, notes, a mind map, formulas, most-asked questions, sums, a quiz and flashcards.',el:'[data-stp]^.chips'},
+ {t:'Search all 98 lessons by topic, like EOQ or place of supply.',el:'#stSearch'},
+ {t:'Tap a lesson to open it. They follow the ICAI books, chapter by chapter.',el:'.lessons'},
+ {t:'Each paper has a formula sheet you can read or print.',el:'#stSheet'},
+ {t:'Lessons you save show up here, so you can jump straight back in.',el:'h:Saved',need:1}]},
+lesson:{title:'Lessons',steps:[
+ {t:'Every lesson has tabs: Explainer, Notes, Mind map, Formulas, Most asked, Sums, Practice paper, Quiz and Flashcards.',el:'.stabs'},
+ {t:'Press Listen to hear the notes read aloud. Tap any line to jump there.',el:'#lsPlay',need:1},
+ {t:'Save keeps this tab in your Saved list on the Study page.',el:'#stBm'},
+ {t:'Pack it adds this chapter to your last-day pack, the only thing you read just before the paper.',el:'#stPack'}]},
+practice:{title:'Practice',steps:[
+ {t:'Pick a paper here, then a chapter below.',el:'[data-prp]^.chips'},
+ {t:'Start MCQ session gives you questions from that chapter. Every answer shows the reason.',el:'#prMcq'},
+ {t:()=>'Take a written test sets a paper you write by hand, then marks photos of your answers.'+(sample?'':' It needs the AI tutor, so it stays grey until that is connected.'),el:'#prWr'},
+ {t:'Your mistakes are saved under What to work on. Tick one when you have fixed it.',el:'h:What to work on',need:1}]},
+mcq:{title:'MCQ session',steps:[
+ {t:'Tap the answer you think is right. You will see straight away if it is right, with the reason.',el:'.opt^.card'},
+ {t:'I react to every answer. If my teasing is too much, turn off Laugh at wrong answers in Settings.',emo:'think'},
+ {t:'Back to Practice ends the session. Your score is saved.',el:'#prBack'}]},
+library:{title:'Library',steps:[
+ {t:'Add your own notes here: upload a PDF with selectable text or a .txt file, or paste text and press Save notes.',el:'h:Add material'},
+ {t:()=>'Open any material to get a summary, a quiz or flashcards from it, or ask questions about it.'+(sample?'':' These need the AI tutor.'),el:'h:Your material',need:1}]},
+tutor:{title:'Ask AI',steps:[
+ {t:'Chat with me here. Say hi, ask a doubt, or ask for key points, like Law chapter 3.',el:'#fChat'},
+ {t:"Ask me to make or change your plan: 'make a plan', 'plan for tomorrow' or 'I have 3 hours today'. Tap the buttons under my replies.",el:'#msgs'},
+ {t:'Not now? Park a doubt here and come back to it later.',el:'#fDoubt^details',need:1},
+ {t:'Want answers about anything, not just your notes? Turn on the full AI here. It downloads once.',el:'#llmBox',need:()=>llmState==='off'&&!!tipFind('#llmBox')}]},
+exam:{title:'Exams',steps:[
+ {t:"Enter your paper dates here once ICAI's timetable is out.",el:'h:Your paper dates'},
+ {t:'This adds the exam-window plan to your Plan: what to do in the day and a half before each paper.',el:'#exPlan'},
+ {t:'Your last-day pack: chapters you packed in Study and cards you pinned. It is all you read just before each paper.',el:'h:Last-day pack'}]},
+stats:{title:'Analytics',steps:[
+ {t:'Compare this week with last week: focus time, plan tasks done, questions answered and chapters covered.',el:'h:This week vs last week'},
+ {t:'Accuracy by paper. Aim for 70% or more in every paper before you start mocks.',el:'h:Accuracy by paper'},
+ {t:'Your weakest chapters, with a button to study each one again.',el:'h:Chapters to fix first',need:1}]},
+tests:{title:'Tests',steps:[
+ {t:'Write a full 3-hour mock paper in ICAI format. The MCQs mark themselves, and you mark the written part against model answers.',el:'h:Take a full mock paper'},
+ {t:'Wrote a mock paper somewhere else? Log your marks here.',el:'#fTest^.card'},
+ {t:'Each group checks your latest mocks against the pass rule: 40 in every paper and 50% overall.',el:'h:Group I',need:1}]},
+mock:{title:'Full mock',steps:[
+ {t:'Your 3 hours start now. When the clock reaches zero, the paper is handed in for you.',el:'#mockClock'},
+ {t:'Part A is case-scenario MCQs, 2 marks each, with no negative marking. Tap an option to pick it. You can change it any time.',el:'h:Part A'},
+ {t:'Write Part B by hand on paper, with working notes, just like the real exam.',el:'h:Part B'},
+ {t:'Done? Press Finish and mark my paper. The MCQs mark themselves, and you mark Part B against the model answers.',el:'#mockSubmit'}]},
+mockres:{title:'Marking your mock',steps:[
+ {t:'Your MCQs are already marked. Now mark Part B: open each question to see the model answer, and give yourself marks only for steps you actually wrote. Be as strict as an examiner.',el:'h:Mark Part B'},
+ {t:'When every Part B answer has marks, a Save button appears. Saving adds this mock to Tests and Analytics.'},
+ {t:'MCQ review shows every question with your pick and the right answer.',el:'h:MCQ review'}]},
+cards:{title:'Flashcards',steps:[
+ {t:'Read the question, then tap Show answer.',el:'#cFlip^.card',need:1},
+ {t:'After you see the answer, tap Knew it or Missed it. Missed cards come back tomorrow, and cards you know come back later.'},
+ {t:'Pin to pack adds a card to your last-day pack.',el:'#cPin',need:1},
+ {t:'Make your own cards here.',el:'#fCard^.card'}]},
+prefs:{title:'Settings',steps:[
+ {t:'Rename me, hide me, turn my sounds off, or tell me to be gentle when you get one wrong. You can turn these guides off here too.',el:'h:Your study buddy'},
+ {t:'Redo setup answers the first-day questions again and rebuilds your plan.',el:'h:Setup'},
+ {t:'Back up your plan here, or restore it on a new phone.',el:'h:Your data'}]}
+};
+const tipSeen=()=>S.settings.tipsSeen||(S.settings.tipsSeen={});
+function tipKey(){const r=route();if(r==='tests'&&MOCK)return MOCK.done?'mockres':'mock';if(r==='study'){if($('#lessonBody'))return 'lesson';if($('#shBack'))return 'sheet'}if(r==='practice'&&$('#prBack')){const h=$('#view h1');return h&&/MCQ session/.test(h.textContent)?'mcq':'practest'}return r}
+function tipFind(s){let e=null;try{if(typeof s==='function')e=s();else if(s.slice(0,2)==='h:'){const t=s.slice(2).toLowerCase();const h=$$('#view h1,#view h2,#view h3,#view summary').find(x=>x.textContent.trim().toLowerCase().startsWith(t));e=h?(h.closest('.card,details')||h):null}else{const [a,up]=s.split('^');e=$(a);if(e&&up)e=e.closest(up)}}catch(x){e=null}return e&&e.getClientRects().length?e:null}
+const tipOk=s=>!s.need||(typeof s.need==='function'?s.need():!!tipFind(s.el));
+function tipBlocked(){if(!S.onboarded||$('#onb')||S.settings.pet===false||S.settings.tips===false)return 'off';const host=$('#pet'),sh=$('#sheet');if(tipSt||petMode||document.hidden||(sh&&sh.classList.contains('on'))||(host&&host.dataset.emo))return 'wait';return ''}
+function tipSoon(ms){clearTimeout(tipSoon.t);tipSoon.t=setTimeout(()=>{if(tipSt)return;const k=tipKey();if(k===tipLast)return;const b=tipBlocked();if(b==='wait'){tipSoon(1500);return}if(b)return;tipLast=k;const seen=tipSeen();if(!seen.pet)tipStart('pet');else if(TIPS[k]&&!seen[k])tipStart(k)},ms==null?700:ms)}
+function tipAfterRender(){if(typeof TIPS==='undefined'||!TIPS)return;if(tipSt){if(tipSt.key!=='pet'&&tipKey()!==tipSt.key)tipEnd(false,1);else tipSpot(false)}tipSoon()}
+function tipHelp(){const k=tipKey();const key=TIPS[k]?k:(TIPS[route()]?route():'');if(key)tipStart(key)}
+function tipStart(key){const g=TIPS[key];if(!g)return;if(S.settings.pet===false){toast('Turn on Show the pet in Settings to see the guides.');return}
+  if(tipSt)tipEnd(false,1);petMenuClose();sceneStop();emoStop();clearTimeout(petT);
+  tipSt={key,title:g.title,i:0,steps:[]};tipSeen()[key]=1;save();
+  if(g.pre)g.pre();
+  if(!tipSt)return;tipSt.steps=g.steps.filter(tipOk);if(!tipSt.steps.length){tipSt=null;return}
+  tipShow()}
+function tipShow(){if(!tipSt)return;const st=tipSt.steps[tipSt.i],n=tipSt.steps.length,last=tipSt.i===n-1;
+  const txt=(typeof st.t==='function'?st.t():st.t).replace(/\{name\}/g,S.settings.name||'there').replace(/\{pet\}/g,S.settings.petName||'Mochi');
+  const u=petPanel(`<div class="tip-h"><b>${esc(tipSt.title)}</b><span>${tipSt.i+1} of ${n}</span></div><p class="tip-t">${esc(txt)}</p><div class="tip-b">${last?'':'<button type="button" class="btn sm ghost" data-tip="skip">Skip</button>'}${tipSt.i?'<button type="button" class="btn sm" data-tip="back">Back</button>':''}<button type="button" class="btn sm pri" data-tip="next">${esc(st.next||(last?'Got it':'Next'))}</button></div>`,'tip');
+  if(!u)return;
+  $$('[data-tip]',u).forEach(x=>x.onclick=()=>{const a=x.dataset.tip;if(a==='next')tipGo(1);else if(a==='back')tipGo(-1);else tipEnd(false)});
+  tipSpot(true);
+  if(st.emo)petEmote(st.emo,true);else{emoStop();petTalk()}}
+function tipGo(d){if(!tipSt)return;const n=tipSt.i+d;if(n<0)return;if(n>=tipSt.steps.length){tipEnd(true);return}tipSt.i=n;tipShow()}
+function tipEnd(done,quiet){if(!tipSt)return;const k=tipSt.key;tipSt=null;if(tipEl)tipEl.classList.remove('tip-spot');tipEl=null;clearInterval(petTalk.iv);emoStop();
+  if(petMode==='tip'){petMode=null;const u=$('#petBub');if(u){u.hidden=true;u.innerHTML='';u.className=''}}petDraw('idle');
+  if(quiet)return;
+  if(k==='pet'){if(done){tipLast=null;tipSoon(600)}else toast('Tap the pet any time for help on a page.')}
+  else if(done){petSay(pick(['you are all set!','easy, right?','that is it. go get it!']));clearTimeout(petT);petT=setTimeout(petIdle,2400)}
+  else toast('Tap the pet any time for help on this page.')}
+function tipSpot(scroll){if(tipEl){tipEl.classList.remove('tip-spot');tipEl=null}const st=tipSt&&tipSt.steps[tipSt.i];if(!st||!st.el)return;const el=tipFind(st.el);if(!el)return;tipEl=el;el.classList.add('tip-spot');
+  if(!scroll||el.closest('#pet'))return;
+  const u=$('#petBub');let top=64,bot=innerHeight-84;if(u&&!u.hidden){const q=u.getBoundingClientRect();if(q.top>innerHeight*.35)bot=Math.min(bot,q.top-14);else top=Math.max(top,q.bottom+14)}
+  const r=el.getBoundingClientRect();if(r.top>=top&&r.bottom<=bot)return;
+  const y=r.height<=bot-top?r.top-(top+(bot-top-r.height)/2):r.top-top;
+  window.scrollTo({top:Math.max(0,scrollY+y),behavior:'smooth'})}
 
 /* ---------- render ---------- */
 const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],exam:[vExam,bindExam],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs]};
@@ -1811,12 +2077,12 @@ function render(){
   $$('[data-del-item]').forEach(x=>x.onclick=()=>{S.items=S.items.filter(i=>i.id!==x.dataset.delItem);save();render()});
   $$('[data-del-block]').forEach(x=>x.onclick=()=>{S.blocks=S.blocks.filter(i=>i.id!==x.dataset.delBlock);save();render()});
   $$('[data-move]').forEach(x=>x.onclick=()=>{const i=S.items.find(i=>i.id===x.dataset.move);if(i){i.date=x.dataset.to;save();render()}});
-  b();
+  b();tipAfterRender();
   if(lastPop){const e=$(lastPop);if(e&&e.getAttribute('aria-checked')==='true')e.classList.add('pop');lastPop=null}
 }
 function enter(){const v=$('#view');v.classList.add('enter');clearTimeout(enter.t);enter.t=setTimeout(()=>v.classList.remove('enter'),1300)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-applyTheme();applySkin();render();enter();initPet();if(!S.onboarded)setTimeout(openOnb,300);
+applyTheme();applySkin();render();enter();initPet();petExtras();if(!S.onboarded)setTimeout(openOnb,300);
 setTimeout(()=>{try{if(S.onboarded&&llmAllowed()&&!sample&&!LLM&&llmState==='off'&&localStorage.getItem('caplanner.llm'))llmLoad()}catch(e){}},2500);
 loadMats().then(()=>loadBank()).then(()=>loadAssets()).then(()=>{if(['library','practice'].includes(route()))render()});
 initSync(0);
