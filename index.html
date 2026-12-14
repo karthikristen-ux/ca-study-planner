@@ -252,7 +252,7 @@ h1{font-size:30px}
 --p1:#ff6b57;--p2:#5b8def;--p3:#e6a700;--p4:#12a150;--p5:#8b5cf6;--p6:#ec4899;--sh:0 5px 0 #111;--herobg:#c8ea6c}
 :root[data-theme=dark]{--bg:#15121c;--card:#221d2d;--ink:#fbf7ff;--mute:#b9b0c6;--line:#3a3348;--soft:#2c263a;--edge:#fbf7ff;--sh:0 5px 0 #fbf7ff;--herobg:#2f3a1c;
 --p1:#ff8d7c;--p2:#86abff;--p3:#ffcf4a;--p4:#5bd893;--p5:#b59cff;--p6:#ff86c0}
-body[data-r=plan]{--bg:#c8ea6c}body[data-r=syllabus]{--bg:#ffb1ee}body[data-r=board]{--bg:#a895ff}body[data-r=practice]{--bg:#8fd3f4}body[data-r=study]{--bg:#ffe08a}body[data-r=stats]{--bg:#c9b8ff}body[data-r=library]{--bg:#ffd966}body[data-r=tutor]{--bg:#ff9b85}body[data-r=tests]{--bg:#b7f0c1}body[data-r=cards]{--bg:#ffb1ee}body[data-r=prefs]{--bg:#f4efe6}
+body[data-r=plan]{--bg:#c8ea6c}body[data-r=syllabus]{--bg:#ffb1ee}body[data-r=board]{--bg:#a895ff}body[data-r=practice]{--bg:#8fd3f4}body[data-r=study]{--bg:#ffe08a}body[data-r=stats]{--bg:#c9b8ff}body[data-r=exam]{--bg:#ffd0a8}body[data-r=library]{--bg:#ffd966}body[data-r=tutor]{--bg:#ff9b85}body[data-r=tests]{--bg:#b7f0c1}body[data-r=cards]{--bg:#ffb1ee}body[data-r=prefs]{--bg:#f4efe6}
 body[data-r=plan] .hero,body[data-r=today] .hero{--herobg:#c8ea6c}
 :root[data-theme=dark] body{--bg:#15121c}
 body{background-image:none;background-color:var(--bg);transition:background-color .3s;font-family:"DM Sans",system-ui,sans-serif;font-size:15.5px}
@@ -572,8 +572,8 @@ function relevant(q,limit=4){
 }
 
 /* ---------- routing ---------- */
-const NAV=[['today','Today'],['plan','Plan'],['syllabus','Syllabus'],['board','Dartboard'],['study','Study'],['practice','Practice'],['library','Library'],['tutor','Ask AI'],['stats','Analytics'],['tests','Tests'],['cards','Flashcards'],['prefs','Settings']];
-const ICN={today:'today',plan:'plan',syllabus:'syl',board:'board',study:'study',practice:'practice',library:'lib',tutor:'tutor',stats:'stats',tests:'tests',cards:'cards',prefs:'prefs'};
+const NAV=[['today','Today'],['plan','Plan'],['syllabus','Syllabus'],['board','Dartboard'],['study','Study'],['practice','Practice'],['library','Library'],['tutor','Ask AI'],['exam','Exam mode'],['stats','Analytics'],['tests','Tests'],['cards','Flashcards'],['prefs','Settings']];
+const ICN={today:'today',plan:'plan',syllabus:'syl',board:'board',study:'study',practice:'practice',library:'lib',tutor:'tutor',exam:'target',stats:'stats',tests:'tests',cards:'cards',prefs:'prefs'};
 const route=()=>{const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'today'};
 function go(r){if(location.hash.slice(1)===r)render();else location.hash=r}
 function drawNav(){
@@ -968,7 +968,7 @@ function vStudy(){
       body=qs.length?qs.map((q,i)=>`<div class="q"><strong>${i+1}. ${esc(q.q)}</strong>${q.options.map((o,j)=>`<button class="opt ${q.pick!=null?(j===q.answer?'right':j===q.pick?'wrong':''):''}" data-sq="${i}" data-so="${j}" ${q.pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}${q.pick!=null?`<p class="sub">${esc(q.why)}</p>`:''}</div>`).join('')+(done?`<p><strong>Score <span class="num">${got}/${qs.length}</span></strong> <button class="btn sm" id="stRetry">Shuffle and retry</button></p>`:''):'<p class="empty">No quiz in this pack.</p>'}
     else if(stTab==='cards'){body=stPack.cards.length?`<div class="grid g2">${stPack.cards.map(c=>`<div class="card" style="box-shadow:none"><strong>${esc(c.front)}</strong><p class="sub" style="margin:8px 0 0">${esc(c.back)}</p></div>`).join('')}</div><p style="margin-top:14px"><button class="btn pri" id="stAddCards">Add these ${stPack.cards.length} to my flashcards</button></p>`:'<p class="empty">No flashcards in this pack.</p>'}
     else{const src=stPack.sec[t[2]]||'';body=src?`<div class="md ${stTab==='map'?'tree':''}">${mdHtml(stTab==='sums'||stTab==='paper'?solveify(src):src)}</div>`:'<p class="empty">This part is not written yet.</p>'}
-    return `<div class="head"><div><p class="sub" style="margin:0">${esc(p.short)}</p><h1>${esc(c?c.n:stPack.title)}</h1></div><button class="btn sm" id="stBack">All lessons</button></div>
+    return `<div class="head"><div><p class="sub" style="margin:0">${esc(p.short)}</p><h1>${esc(c?c.n:stPack.title)}</h1></div><div class="row"><button class="btn sm ${inPack('ch',stCh)?'pri':''}" id="stPack">${inPack('ch',stCh)?'In last-day pack':'Pack it'}</button><button class="btn sm" id="stBack">All lessons</button></div></div>
     <div class="stabs">${STABS.map(([k,l])=>`<button aria-pressed="${k===stTab}" data-stab="${k}">${l}</button>`).join('')}</div>
     <section class="card" style="margin-top:6px">${body}</section>
     <p class="note-ai">Written by AI for the May 2027 attempt and not reviewed by a CA. Check anything important against the ICAI study material.</p>`}
@@ -983,6 +983,7 @@ function bindStudy(){
   $$('[data-stp]').forEach(b=>b.onclick=()=>{stP=b.dataset.stp;stCh='';stPack=null;stMsg='';render()});
   $$('[data-stc]').forEach(b=>b.onclick=async()=>{if(b.getAttribute('aria-disabled'))return;stMsg='';try{const pk=await loadPack(stP,b.dataset.stc);stCh=b.dataset.stc;stPack=pk;stTab='notes';stQuiz=pk.mcq.map(q=>Object.assign({},q,{pick:null}));mergePack(stP,stCh,pk);window.scrollTo(0,0);render()}catch(e){stMsg='That lesson could not be opened. It may not be written yet.';render()}});
   const bk=$('#stBack');if(bk)bk.onclick=()=>{stCh='';stPack=null;render()};
+  const spk=$('#stPack');if(spk)spk.onclick=()=>{togglePack({type:'ch',id:stCh,p:stP,text:chapName(stCh)});render()};
   $$('[data-stab]').forEach(b=>b.onclick=()=>{stTab=b.dataset.stab;render()});
   $$('[data-sq]').forEach(b=>b.onclick=()=>{const q=stQuiz[+b.dataset.sq];q.pick=+b.dataset.so;logAns('study',stP,stCh,q,q.pick);pet(q.pick===q.answer?'yay':'lol');if(q.pick!==q.answer)addWeak([q.concept||chapName(stCh)],stP,stCh,'mcq');if(stQuiz.every(q=>q.pick!=null)){if(stQuiz.every(q=>q.pick===q.answer))setTimeout(()=>pet('love'),900);S.attempts.push({id:uid(),date:ymd(),p:stP,ch:stCh,got:stQuiz.filter(q=>q.pick===q.answer).length,of:stQuiz.length})}save();const y=window.scrollY;render();window.scrollTo(0,y)});
   const rt=$('#stRetry');if(rt)rt.onclick=()=>{stQuiz=stPack.mcq.map(q=>{const order=[0,1,2,3].sort(()=>Math.random()-.5);return Object.assign({},q,{options:order.map(i=>q.options[i]),answer:order.indexOf(+q.answer||0),pick:null})}).sort(()=>Math.random()-.5);render()};
@@ -1124,6 +1125,33 @@ async function llmAnswer(q,onText){const l=q.toLowerCase();
   if(!out){try{const g=res[0].generated_text;out=Array.isArray(g)?g[g.length-1].content:String(g)}catch(e){}}
   return out.trim()+(hits.length?'\n\nFrom: '+[...new Set(hits.map(d=>(paper(d.p)?paper(d.p).short:'')+' · '+d.title))].join('; '):'')+'\n(On-device AI can make mistakes. Check the lesson.)'}
 
+/* ---------- exam mode + last-day pack ---------- */
+const EXAM_ORDER=['p1','p2','p3','p4','p5','p6'];
+function examDates(){S.examDates=S.examDates||{};const first=S.settings.exam;EXAM_ORDER.forEach((p,i)=>{if(!S.examDates[p]&&first)S.examDates[p]=addDays(first,i*2)});return S.examDates}
+const inPack=(type,id)=>(S.pack||[]).some(x=>x.type===type&&x.id===id);
+function togglePack(item){S.pack=S.pack||[];const i=S.pack.findIndex(x=>x.type===item.type&&x.id===item.id);if(i>=0){S.pack.splice(i,1);toast('Removed from last-day pack')}else{S.pack.push(item);toast('Added to last-day pack');pet('yay')}save()}
+function exWindow(pid){const ed=examDates(),d=ed[pid];if(!d)return null;const order=EXAM_ORDER.filter(p=>ed[p]).sort((a,b)=>ed[a].localeCompare(ed[b]));const i=order.indexOf(pid);const prev=i>0?ed[order[i-1]]:null;
+  const p=paper(pid);const blocks=[];
+  if(prev)blocks.push({d:prev,t:'Evening, after '+paper(order[i-1]).short+' paper',w:'1 hour rest, then 2 to 3 hours',x:'No discussing or checking the paper you just wrote. Open '+p.short+' summaries: concepts and formulas only.'});
+  const gap=addDays(d,-1);
+  if(!prev||daysBetween(prev,d)>=2){blocks.push({d:gap,t:'Gap day, block 1',w:'about 4 hours',x:'Summaries and Remember boxes for every '+p.short+' chapter, heaviest chapters first.'});blocks.push({d:gap,t:'Gap day, block 2',w:'about 3 hours',x:'Your last-day pack below: read each question, sketch the approach, check.'});blocks.push({d:gap,t:'Gap day, block 3',w:'about 2 hours',x:'Amendments and attempt-specific points, then one timed MCQ set. Stop at a fixed time and sleep.'})}
+  blocks.push({d,t:'Exam morning',w:'2 to 3 hours, stop by late morning',x:'Formula sheet and your flagged list only. Nothing new. Leave early for the centre. Paper 2 to 5 pm.'});return blocks}
+function vExam(){const ed=examDates(),t=ymd();const order=EXAM_ORDER.slice().sort((a,b)=>(ed[a]||'9').localeCompare(ed[b]||'9'));const next=order.find(p=>ed[p]&&ed[p]>=t);const pack=S.pack||[];
+  const packFor=pid=>pack.filter(x=>x.p===pid);
+  return `<div class="head"><div><h1>Exam mode<span class="hi">${ic('target')}</span></h1><p class="sub">Your paper dates, the day and a half before each paper, and your last-day pack.</p></div></div>
+  <section class="card"><h2>Your paper dates</h2><p class="sub">Filled in every second day from your first paper. Change each one when ICAI's timetable is out.</p>
+   <div class="grid g2" style="margin-top:10px;gap:10px">${order.map(pid=>{const p=paper(pid),d=ed[pid];const left=d?daysBetween(t,d):null;return `<div class="row" style="justify-content:space-between;border:2px solid var(--edge);border-radius:16px;padding:8px 12px;background:var(--card)"><span class="chip" style="--pc:${pcol(pid)}"><i></i>${esc(p.short)}</span><input type="date" data-exd="${pid}" value="${esc(d||'')}" style="min-height:40px"><span class="sub num" style="min-width:70px;text-align:right">${left===null?'':left<0?'done':left===0?'today':left+' days'}</span></div>`}).join('')}</div>
+   <button class="btn" id="exPlan" style="margin-top:12px">Add the exam-window plan to my calendar</button></section>
+  ${next?`<section class="card" style="margin-top:16px"><div class="row sp"><h2>Next up: ${esc(paper(next).short)} on ${nice(ed[next])}</h2><span class="pill num">${daysBetween(t,ed[next])} days</span></div>
+   <div class="list" style="margin-top:6px">${(exWindow(next)||[]).map(b=>`<div class="it"><span class="fi">${ic(b.t.startsWith('Exam')?'target':b.t.startsWith('Evening')?'clock':'study')}</span><div class="t"><span><strong>${esc(b.t)}</strong> · ${nice(b.d)} · ${esc(b.w)}</span><small>${esc(b.x)}</small></div></div>`).join('')}</div></section>`:''}
+  <section class="card" style="margin-top:16px"><h2>Last-day pack<span class="hi">${ic('pin')}</span></h2><p class="sub">Flag chapters in Study (Pack it) and cards in Flashcards (Pin) while you revise. This is the only thing you read in the last day and a half.</p>
+   ${pack.length?S.syl.filter(p=>packFor(p.id).length).map(p=>`<h3 style="margin:14px 0 4px">${esc(p.short)} <span class="sub">(${packFor(p.id).length})</span></h3><div class="list">${packFor(p.id).map(x=>`<div class="it"><span class="fi">${ic(x.type==='ch'?'study':'cards')}</span><div class="t"><span>${esc(x.text)}</span>${x.back?`<small>${esc(x.back)}</small>`:''}</div>${x.type==='ch'?`<button class="btn sm" data-stopen="${x.p}|${x.id}">Open</button>`:''}<button class="x" data-unpack="${x.type}|${x.id}" aria-label="Remove">&times;</button></div>`).join('')}</div>`).join(''):'<p class="empty">Empty for now. Open a lesson in Study and tap "Pack it", or pin flashcards.</p>'}</section>`}
+function bindExam(){
+  $$('[data-exd]').forEach(i=>i.onchange=()=>{examDates()[i.dataset.exd]=i.value;if(i.dataset.exd===EXAM_ORDER.slice().sort((a,b)=>(S.examDates[a]||'9').localeCompare(S.examDates[b]||'9'))[0])S.settings.exam=i.value;save();render()});
+  $('#exPlan').onclick=()=>{const ed=examDates();const firstD=EXAM_ORDER.map(p=>ed[p]).filter(Boolean).sort()[0];const winStart=firstD?addDays(firstD,-1):'9';S.items=S.items.filter(x=>x.auto!=='exam'&&!(x.auto===true&&x.date>=winStart&&!x.done));let n=0;EXAM_ORDER.forEach(pid=>(exWindow(pid)||[]).forEach(b=>{S.items.push({id:uid(),date:b.d,p:pid,ch:'',kind:b.t.startsWith('Exam')?'test':'r3',title:paper(pid).short+': '+b.t+' ('+b.w+')',done:false,auto:'exam'});n++}));save();toast(n+' exam-window tasks added to your plan')};
+  $$('[data-unpack]').forEach(b=>b.onclick=()=>{const [type,id]=b.dataset.unpack.split('|');togglePack({type,id});render()});
+  bindStats()}
+
 /* ---------- Tutor ---------- */
 let chat=[],chatBusy=false;
 function aiChipWrap(){return '<span id="aiChipSlot">'+aiChip()+'</span>'}
@@ -1244,11 +1272,12 @@ function vCards(){
   const t=ymd();const due=S.cards.filter(c=>c.due<=t);const c=due[0];
   return `<div class="head"><div><h1>Flashcards</h1><p class="sub">Cards you know come back later; cards you miss come back tomorrow.</p></div><span class="chip"><span class="num">${due.length}</span> due &middot; <span class="num">${S.cards.length}</span> total</span></div>
   <section class="card cardsec ${showBack?'rev':''}" style="--pc:${c?pcol(c.p):'var(--mute)'}">${c?`<div class="row sp"><span class="chip" style="--pc:${pcol(c.p)}"><i></i>${esc(paper(c.p)?paper(c.p).short:'General')}</span>${c.ai?'<span class="sub">AI-written, check it</span>':c.st?'<span class="sub">Starter card</span>':''}</div><div class="flipbox"><div class="flipin"><div class="face">${esc(c.f)}</div><div class="face b">${esc(c.b)}</div></div></div>
-    <div class="row" style="justify-content:center"><button class="btn pri bFront" id="cFlip">Show answer</button><button class="btn bBack" id="cNo">Missed it</button><button class="btn pri bBack" id="cYes">Knew it</button><button class="btn ghost" id="cDel">Delete card</button></div>`:`<p class="empty">${S.cards.length?'Nothing due today. Come back tomorrow.':'No cards yet. Add one below, or make some from a file in Library.'}</p>`}</section>
+    <div class="row" style="justify-content:center"><button class="btn pri bFront" id="cFlip">Show answer</button><button class="btn bBack" id="cNo">Missed it</button><button class="btn pri bBack" id="cYes">Knew it</button><button class="btn ${c&&inPack('card',c.id)?'pri':''}" id="cPin">${c&&inPack('card',c.id)?'Pinned':'Pin to pack'}</button><button class="btn ghost" id="cDel">Delete card</button></div>`:`<p class="empty">${S.cards.length?'Nothing due today. Come back tomorrow.':'No cards yet. Add one below, or make some from a file in Library.'}</p>`}</section>
   <section class="card" style="margin-top:16px"><h2>Add a card</h2><form id="fCard" class="grid" style="margin-top:10px;gap:10px"><div class="row"><label class="f">Paper<select name="p">${paperOpts('',true)}</select></label></div>
     <label class="f">Front (question)<textarea name="f" required style="min-height:56px"></textarea></label><label class="f">Back (answer)<textarea name="b" required style="min-height:56px"></textarea></label><div><button class="btn pri">Add card</button></div></form></section>`;
 }
 function bindCards(){
+  const cp=$('#cPin');if(cp)cp.onclick=()=>{const c=S.cards.filter(c=>c.due<=ymd())[0];if(c){togglePack({type:'card',id:c.id,p:c.p||'',text:c.f,back:c.b});render()}};
   const c=S.cards.filter(c=>c.due<=ymd())[0];
   const fl=$('#cFlip');if(fl)fl.onclick=()=>{showBack=true;$('.cardsec').classList.add('rev')};
   const rate=ok=>{pet(ok?'yay':'cry');c.box=ok?Math.min(4,(c.box||0)+1):0;c.due=addDays(ymd(),ok?GAP[c.box]:1);showBack=false;save();render()};
@@ -1365,7 +1394,7 @@ function initPet(){const host=$('#pet');host.style.display=S.settings.pet===fals
   setInterval(()=>{let t=0;try{t=+localStorage.getItem('caplanner.water')||0}catch(e){}if(t&&Date.now()-t>45*60000&&$('#petBub').hidden&&!document.hidden)pet('water')},60000)}
 
 /* ---------- render ---------- */
-const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs]};
+const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],exam:[vExam,bindExam],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs]};
 function render(){
   const r=route();drawNav();clearInterval(tick1);document.body.dataset.r=r;
   const [v,b]=VIEWS[r];$('#view').innerHTML=v();
