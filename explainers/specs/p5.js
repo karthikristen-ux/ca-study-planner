@@ -172,7 +172,7 @@ export default {
       { text: "Revenue across the business is recognised on a cash basis, so most balances are misstated.", to: "C", why: "Material and pervasive misstatement: adverse." },
       { text: "A fire destroyed most accounting records and no alternative procedures are possible.", to: "D", why: "No sufficient appropriate evidence, and the possible effect is pervasive: disclaimer." },
       { text: "A few rounding differences in one note; nothing is material.", to: "A", why: "No material misstatement: unmodified." },
-      { text: "The auditor could not attend the stock count of one branch; its stock is material but not pervasive, and no other evidence exists.", to: "B", why: "Scope limitation, material but not pervasive: qualified." },
+      { text: "Auditor missed one branch's stock count; the stock is material, not pervasive, with no other evidence.", to: "B", why: "Scope limitation, material but not pervasive: qualified." },
       { text: "A material uncertainty about going concern is fully and properly disclosed.", to: "A", why: "Opinion stays unmodified, with a 'Material Uncertainty Related to Going Concern' section." },
     ],
     caption: "The opinion turns on two questions: is the matter material, and is its effect pervasive? Misstated statements give a qualified or adverse opinion; missing evidence gives a qualified opinion or a disclaimer. Pervasiveness decides between them.",

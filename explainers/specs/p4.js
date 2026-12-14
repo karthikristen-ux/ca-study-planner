@@ -73,7 +73,7 @@ export default {
     towers: [{ key: "setup", coin: 2500 }, { key: "carry", coin: 2500 }, { key: "total", coin: 2500 }],
     spike: { key: "batches", per: 2, max: 18 },
     dial: { key: "diff", mode: "signed", range: 27000, text: "Rs" },
-    readout: (q, m) => `Batch ${num(q)} · set-up ${rs(m.setup)} · carrying ${rs(m.carry)} · total ${rs(m.total)}`,
+    readout: (q, m) => `Batch ${num(q)} · set-up ${rs(m.setup)} · carrying ${rs(m.carry)}`,
     tour: [3000, 1000, 2000, 4000],
     keys: [
       { mark: "raised", label: "Spike: batches a year, one slip for every 2." },
@@ -97,7 +97,7 @@ export default {
   },
   p4c12: {
     type: "bench", fig: "Fig 12", title: "Fare and occupancy",
-    hint: "Hover to change how full the bus runs",
+    hint: "Hover to change the occupancy",
     x: { min: 50, max: 100, step: 1, start: 80, tick: 2, major: 5, mark: 80, markText: "80%" },
     model: (o) => { const pkm = 8000 * 50 * (o / 100), c = 336000 / pkm; return { cost40: c * 40, fare40: (c / 0.75) * 40, cpk: c, seats: 50 * (o / 100) }; },
     towers: [{ key: "cost40", coin: 5 }, { key: "fare40", coin: 5 }],
@@ -136,7 +136,7 @@ export default {
     towers: [{ key: "perUnit", coin: 6 }, { key: "price", coin: 6 }],
     pallet: { key: "crates", per: 1, max: 10 },
     dial: { key: "profit", mode: "gauge", range: 150000, text: "Rs" },
-    readout: (lvl, m) => `${lvl}% · cost Rs ${num(m.perUnit, 2)} a unit · price Rs ${m.price} · profit ${rs(m.profit)}`,
+    readout: (lvl, m) => `${lvl}% · cost Rs ${num(m.perUnit, 2)} a unit · profit ${rs(m.profit)}`,
     tour: [80, 60, 100],
     keys: [
       { mark: "raised", label: "Towers: cost per unit and selling price per unit; each coin is Rs 6. Crates: thousands of units." },

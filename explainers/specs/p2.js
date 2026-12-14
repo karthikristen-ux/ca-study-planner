@@ -5,7 +5,7 @@ const CHG = [
   { from: 0, to: 30, label: "File with the normal fee" },
   { from: 30, to: 60, label: "Registrar may allow, with additional fees" },
   { from: 60, to: 120, label: "Registrar may allow, with ad valorem fees" },
-  { from: 120, to: 150, label: "Only condonation by the Central Government (section 87)" },
+  { from: 120, to: 150, label: "Condonation by Central Government only" },
 ];
 // A date n days after y-m-d, as "15 Sep" (or "15 Sep 2026" with the year).
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -265,7 +265,7 @@ export default {
     caption: "An LLP is a body corporate, so its debts are its own: each partner is its agent, not the other partners' agent, and no one is liable merely for being a partner. A partner answers personally for his own wrongful act, and where business is carried on to defraud creditors the LLP and the partners who acted are liable without limit. If partners fall below two and business goes on for more than 6 months, the partner who knows is personally liable for obligations of that period, so Kavya answers with the LLP for the Rs 9 lakh owed to Bharat Agro since 15 September 2026.",
   },
   p2c13: {
-    type: "timeline", fig: "Fig 13", title: "Counting 15 days from a date",
+    type: "timeline", fig: "Part II, Fig 1", title: "Counting 15 days from a date",
     hint: "Hover to move through the days",
     span: [0, 22], step: 1, tick: 1, major: 5, unit: "days", start: 5,
     marks: [{ at: 1, label: "5 May" }, { at: 15, label: "19 May" }],
@@ -280,7 +280,7 @@ export default {
     caption: "Section 9: in a period counted 'from' a date the first day is left out, and in a period running 'to' a date the last day is included. A notice dated 4 May gives Devang 15 days from its date, so day 1 is 5 May and day 15 is 19 May. That day is a Sunday and the office is shut, so under section 10 his reply filed on Monday 20 May is in time. Section 10 does not apply where the Limitation Act governs the period; assume it does not here.",
   },
   p2c14: {
-    type: "sorter", fig: "Fig 14", title: "Which rule of interpretation?",
+    type: "sorter", fig: "Part II, Fig 2", title: "Which rule of interpretation?",
     hint: "Tap for the next case",
     bins: [
       { key: "A", label: "Literal rule", short: "Literal" },
@@ -300,7 +300,7 @@ export default {
     caption: "Courts start with the literal rule: clear words apply even when the result is harsh. If the plain meaning is absurd, the golden rule bends it only as far as needed; if the words bear two meanings, the mischief rule picks the one that cures the defect the Act was aimed at. Two clashing sections of one Act are read together so that both work, and general words that follow a list of one kind are confined to that kind (ejusdem generis), so a reading room is not a place of public amusement like a cinema.",
   },
   p2c15: {
-    type: "sorter", fig: "Fig 15", title: "Resident under FEMA?",
+    type: "sorter", fig: "Part II, Fig 3", title: "Resident under FEMA?",
     hint: "Tap for the next case",
     bins: [
       { key: "A", label: "Person resident in India", short: "Resident" },

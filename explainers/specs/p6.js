@@ -1,6 +1,63 @@
 // Financial Management and Strategic Management: chapter explainers. Facts follow the chapter's lesson pack.
 import { rs, num } from "../engine.js";
+const n2 = (v) => num(v, 2), n0 = (v) => num(v, v % 1 ? 1 : 0);
+// PV factors rounded to 3 places, as the tables in the pack are
+const pvf = (k, n) => Math.round(1000 / Math.pow(1 + k / 100, n)) / 1000;
+const walter = (r, p) => { const d = p / 10; return (d + (r / 12) * (10 - d)) / 0.12; };
 export default {
+  p6c1: {
+    type: "sorter", fig: "Fig 1", title: "Profit or wealth maximisation?",
+    hint: "Tap for the next feature",
+    bins: [
+      { key: "A", label: "Profit maximisation", short: "Profit" },
+      { key: "B", label: "Wealth maximisation", short: "Wealth" },
+    ],
+    cases: [
+      { text: "Says 'maximise profit' without saying before or after tax, total or per share, short or long run.", to: "A", why: "Profit is vague as an operational goal." },
+      { text: "Counts a rupee earned now and a rupee earned in year 5 the same.", to: "A", why: "It ignores the time value of money." },
+      { text: "Rates two projects with the same expected profit but different variability equally.", to: "A", why: "It ignores risk." },
+      { text: "Cuts R&D and maintenance to lift this year's figures.", to: "A", why: "Short-term actions can raise profit while hurting long-run value." },
+      { text: "Discounts expected cash flows at a rate that reflects their risk.", to: "B", why: "It uses cash flows, allows for time value by discounting and for risk through the rate." },
+      { text: "Is judged by the market price of the equity share.", to: "B", why: "The goal is the net present value of the owners' stake, which the share price reflects." },
+    ],
+    caption: "Wealth (value) maximisation is the accepted objective: maximise the net present value of the owners' stake, that is the market price of the equity share. Profit maximisation is simple and a test of efficiency, but it is vague and ignores both the timing and the risk of returns. Wealth maximisation does not ignore profit: profit is a means, value is the end.",
+  },
+  p6c2: {
+    type: "bench", fig: "Fig 2", title: "The cost of skipping a discount",
+    hint: "Hover to change the payment day",
+    x: { min: 15, max: 40, step: 1, start: 40, tick: 1, major: 5, mark: 40, markText: "net 40" },
+    model: (n) => ({ cost: (2 / 98) * (365 / (n - 10)) * 100, bank: 14 }),
+    towers: [{ key: "cost", coin: 10 }, { key: "bank", coin: 10 }],
+    dial: { key: "cost", mode: "gauge", range: 150, mark: 14, text: "% a year" },
+    readout: (n, m) => `Pay on day ${n} · giving up 2% costs ${n2(m.cost)}% a year`,
+    tour: [40, 30, 20, 15],
+    keys: [
+      { mark: "raised", label: "Tower 1: the yearly cost of giving up the 2% discount; each coin is 10%." },
+      { mark: "raised", label: "Tower 2: the bank's lending rate, 14%." },
+      { mark: "lit", label: "Dial: the cost of skipping the discount, with the bank's 14% marked." },
+    ],
+    caption: "Trivan Traders buys on 2/10, net 40: pay within 10 days and keep 2%, or pay in full by day 40. Skipping the discount buys 30 more days for 2% of the price, a cost of 2/98 x 365/30 = 24.83% a year. The bank lends at 14%, so Trivan should borrow and pay on day 10; paying earlier than day 40 without the discount only raises the cost.",
+  },
+  p6c3: {
+    type: "sorter", fig: "Fig 3", title: "What does each ratio test?",
+    hint: "Tap for the next ratio",
+    bins: [
+      { key: "A", label: "Liquidity", short: "Liquidity" },
+      { key: "B", label: "Long-term solvency", short: "Solvency" },
+      { key: "C", label: "Activity (turnover)", short: "Activity" },
+      { key: "D", label: "Profitability", short: "Profit" },
+    ],
+    cases: [
+      { text: "Current ratio: current assets Rs 18,00,000 / current liabilities Rs 6,00,000.", to: "A", why: "3 : 1, above the norm of about 2 : 1; very high is not always good." },
+      { text: "Quick ratio: Rs 11,00,000 (current assets less inventory) / Rs 6,00,000.", to: "A", why: "1.83 : 1, against a norm of about 1 : 1." },
+      { text: "Debt-equity: debentures Rs 12,50,000 / shareholders' funds Rs 25,00,000.", to: "B", why: "0.5 : 1, half a rupee of long-term debt per rupee of owners' funds." },
+      { text: "Interest coverage: EBIT Rs 9,00,000 / interest Rs 1,50,000.", to: "B", why: "6 times: profit covers the interest charge six times over." },
+      { text: "Debtors turnover: credit sales Rs 40,00,000 / debtors Rs 8,00,000.", to: "C", why: "5 times, so customers take 365 / 5 = 73 days to pay." },
+      { text: "Inventory turnover: cost of goods sold Rs 35,00,000 / inventory Rs 7,00,000.", to: "C", why: "5 times a year: stock is held for about 73 days." },
+      { text: "ROCE: EBIT Rs 9,00,000 / capital employed Rs 37,50,000.", to: "D", why: "24% before tax; ROE is Rs 5,00,000 / Rs 18,75,000 = 26.67%." },
+    ],
+    caption: "Orvia Ltd, on closing balances and a 365-day year. Liquidity ratios test short-term solvency, leverage ratios long-term solvency, turnover ratios how hard the assets work, and profitability ratios the return on sales and on capital. Its GP ratio is 30%, NP ratio 11.25%, EPS Rs 5 and P/E 12 times.",
+  },
   p6c4: {
     type: "balance", mode: "lever", fig: "Fig 4", title: "WACC is a balance point",
     hint: "Hover to change the share price",
@@ -14,5 +71,83 @@ export default {
     readout: (p, avg) => `Share price Rs ${num(p, 1)} · WACC ${num(avg, 2)}%`,
     tour: [24, 12, 24, 30],
     caption: "Halden Ltd: equity including retained earnings costs 15%, preference 10.5% and debentures 9% after 25% tax. With market value weights each source weighs what it is worth: 5,00,000 shares at the share price, preference Rs 11,00,000 and debentures Rs 21,00,000. At Rs 24 a share the fulcrum rests at 13.85%; book value weights give 13.35%. As the share price rises the dearest source weighs more, so WACC moves toward 15%.",
+  },
+  p6c5: {
+    type: "bench", fig: "Fig 5", title: "EBIT-EPS: three ways to fund",
+    hint: "Hover to change the EBIT",
+    x: { min: 6, max: 36, step: 0.5, start: 30, tick: 1, major: 6, mark: 18, markText: "18L" },
+    model: (x) => { const a = (0.75 * x) / 15, b = (0.75 * (x - 6)) / 10, c = (0.75 * x - 5) / 10; return { a, b, c, gap: b - a }; },
+    towers: [{ key: "a", coin: 0.125 }, { key: "b", coin: 0.125 }, { key: "c", coin: 0.125 }],
+    dial: { key: "gap", mode: "signed", range: 0.5, text: "Rs a share" },
+    readout: (x, m) => `EBIT Rs ${n0(x)} lakh · EPS A ${n2(m.a)} · B ${n2(m.b)} · C ${n2(m.c)}`,
+    tour: [30, 18, 20, 8],
+    keys: [
+      { mark: "raised", label: "Towers A, B and C: EPS with new equity, 12% debentures or 10% preference shares; each coin is Rs 0.125." },
+      { mark: "raised", label: "A and B tie at an EBIT of Rs 18 lakh, A and C at Rs 20 lakh: the indifference points." },
+      { mark: "lit", label: "Dial: EPS of Plan B minus Plan A, zero at Rs 18 lakh." },
+    ],
+    caption: "Nirvo Ltd needs Rs 50 lakh: 5,00,000 new shares (A), 12% debentures (B) or 10% preference shares (C), with tax at 25%. Debt and preference capital carry a fixed charge, so below the indifference points equity gives the higher EPS and above them leverage wins. At the expected EBIT of Rs 30 lakh Plan B gives the highest EPS, Rs 1.80, against Rs 1.75 for C and Rs 1.50 for A; its financial break-even is Rs 6 lakh.",
+  },
+  p6c6: {
+    type: "bench", fig: "Fig 6", title: "Leverage magnifies a change",
+    hint: "Hover to change the units sold",
+    x: { min: 30000, max: 70000, step: 500, start: 50000, tick: 1000, major: 5, mark: 50000, markText: "50k" },
+    model: (u) => { const c = 24 * u, ebit = c - 400000, ebt = ebit - 200000; return { c, ebit, ebt, eps: (ebt * 0.7) / 100000, dcl: c / ebt }; },
+    towers: [{ key: "c", coin: 100000 }, { key: "ebit", coin: 100000 }, { key: "ebt", coin: 100000 }],
+    dial: { key: "dcl", mode: "gauge", range: 6, text: "DCL" },
+    readout: (u, m) => `${num(u)} units · EPS Rs ${n2(m.eps)} · DCL ${n2(m.dcl)}`,
+    tour: [50000, 55000, 35000, 65000],
+    keys: [
+      { mark: "raised", label: "Towers: contribution, EBIT and EBT; each coin is Rs 1,00,000. Fixed costs of Rs 4,00,000 and interest of Rs 2,00,000 sit between them." },
+      { mark: "raised", label: "Those gaps stay fixed as sales move, so EBIT and EBT swing by larger percentages: that is leverage." },
+      { mark: "lit", label: "Dial: degree of combined leverage, contribution / EBT." },
+    ],
+    caption: "Vega Tools Ltd sells at Rs 60 with variable cost Rs 36, fixed costs Rs 4,00,000 and interest Rs 2,00,000 on its 10% debentures, tax 30%. At 50,000 units DOL = 12,00,000 / 8,00,000 = 1.5, DFL = 8,00,000 / 6,00,000 = 1.33 and DCL = 2, so a 10% rise in sales lifts EPS by 20%, from Rs 4.20 to Rs 5.04. Near the break-even point leverage climbs fast: at 30,000 units DCL is 6.",
+  },
+  p6c7: {
+    type: "bench", fig: "Fig 7", title: "NPV falls as the rate rises",
+    hint: "Hover to change the discount rate",
+    x: { min: 0, max: 20, step: 0.25, start: 10, tick: 0.5, major: 4, mark: 10, markText: "10%" },
+    model: (k) => { const pv = 200000 * pvf(k, 1) + 300000 * pvf(k, 2) + 250000 * pvf(k, 3); return { pv, cost: 600000, npv: pv - 600000 }; },
+    towers: [{ key: "pv", coin: 25000, base: 400000 }, { key: "cost", coin: 25000, base: 400000 }],
+    dial: { key: "npv", mode: "signed", range: 150000, text: "NPV" },
+    readout: (k, m) => `At ${num(k, k % 1 ? 2 : 0)}% · PV ${rs(m.pv)} · NPV ${rs(m.npv)}`,
+    tour: [10, 11, 12, 4],
+    keys: [
+      { mark: "raised", label: "Tower 1: present value of the three inflows at the rate set; each coin above the base is Rs 25,000." },
+      { mark: "raised", label: "Tower 2: the outlay, Rs 6,00,000." },
+      { mark: "lit", label: "Dial: NPV, which crosses zero at the IRR, about 11.6%." },
+    ],
+    caption: "Beacon Ltd's project costs Rs 6,00,000 and returns Rs 2,00,000, Rs 3,00,000 and Rs 2,50,000 over three years. At its 10% cost of capital the inflows are worth Rs 6,17,350, an NPV of Rs 17,350, so accept. NPV is +Rs 6,550 at 11% and -Rs 4,300 at 12%, so IRR = 11 + 6,550 / 10,850 = 11.60%; MIRR, which reinvests at 10%, is lower at 11.06%.",
+  },
+  p6c8: {
+    type: "bench", fig: "Fig 8", title: "Walter: retain or pay out?",
+    hint: "Hover to change the payout",
+    x: { min: 0, max: 100, step: 1, start: 40, tick: 2, major: 5, mark: 40, markText: "40%" },
+    model: (p) => ({ g: walter(15, p), n: walter(12, p), d: walter(10, p) }),
+    towers: [{ key: "g", coin: 2.5, base: 60 }, { key: "n", coin: 2.5, base: 60 }, { key: "d", coin: 2.5, base: 60 }],
+    dial: { key: "g", mode: "gauge", range: 120, mark: 83.33, text: "Rs" },
+    readout: (p, m) => `${p}% payout · Rs ${n2(m.g)} / ${n2(m.n)} / ${n2(m.d)}`,
+    tour: [0, 40, 100, 60],
+    keys: [
+      { mark: "raised", label: "Towers: share price of Growth Ltd (r 15%), Normal Ltd (r 12%) and Declining Ltd (r 10%); each coin above the base is Rs 2.50." },
+      { mark: "raised", label: "Readout: the three prices in the same order." },
+      { mark: "lit", label: "Dial: Growth Ltd's price, with Rs 83.33, its price at full payout, marked." },
+    ],
+    caption: "Walter's model, P = [D + (r / Ke)(E - D)] / Ke, with EPS Rs 10 and Ke 12% for all three firms. Growth Ltd earns 15% on what it retains, so its price falls from Rs 104.17 at nil payout to Rs 83.33 at full payout: it should retain everything. Declining Ltd earns 10%, so its price rises from Rs 69.44 to Rs 83.33: it should pay everything out. Normal Ltd earns exactly 12%, and its price stays at Rs 83.33 whatever it pays.",
+  },
+  p6c9: {
+    type: "cascade", fig: "Fig 9", title: "The operating cycle in days",
+    hint: "Tap for the next stage",
+    fmt: (v) => `${num(v)} days`,
+    stations: [
+      { label: "Raw material", parts: [{ label: "raw material storage", v: 45 }] },
+      { label: "Work in progress", parts: [{ label: "WIP period", v: 15 }] },
+      { label: "Finished goods", parts: [{ label: "finished goods storage", v: 30 }] },
+      { label: "Gross cycle", parts: [{ label: "debtors' collection", v: 60 }] },
+      { label: "Net operating cycle", parts: [{ label: "creditors' credit", v: -45 }] },
+    ],
+    summary: "45 + 15 + 30 + 60 = 150 days gross, less 45 days of creditors' credit = a net operating cycle of 105 days, 3.43 cycles a year.",
+    caption: "Falcon Ltd, 360-day year. Each stage is the average balance over the annual flow it belongs to, times 360: raw material Rs 4,50,000 of Rs 36,00,000 consumed is 45 days, and WIP, finished goods and debtors follow the same way. Creditors finance 45 days, so cash is tied up for 105 days, and working capital = cash operating cost Rs 84,00,000 x 105 / 360 = Rs 24,50,000.",
   },
 };
