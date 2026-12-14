@@ -183,3 +183,7 @@ Each figure re-uses its lesson pack's worked example, so the pack flags above ap
 - p5c9: uses the LLP audit thresholds flagged above.
 - p5c10: provisioning rates are not used.
 - p5c11: CARO clause numbers are left out.
+- GST (p3c14-p3c28): only pack figures are used. Shown as assumed, as in the packs: every 18% rate and the 5% GTA rate; D2 in rule 42 as 5% of C2 (p3c21); the Rs 20 lakh registration limit (p3c22); the 31 December annual-return due date (p3c24); TCS at 0.5% (p3c27); the GSTR-3B due date, the Rs 50 a day fee with its Rs 10,000 cap and 18% interest (p3c28); invoices for services "within 30 days" (p3c19).
+- GST, left out of the figures because the packs flag them: Council quorum detail, the Rs 50,000 employer-gift limit, Schedule III para 8(aa), composition thresholds, section 13(8)(b), section 10(1)(ca), the 45-day invoice limit, the Finance Act 2026 change to section 34(1), rule 138(14) exceptions, e-way bill blocking, section 129 penalties and validity, the Government-to-Government TDS exemption, and QRMP 22nd/24th due dates.
+- p3c14 lesson: corrected "neither can pass or block a proposal alone". By the pack's own figures the Centre alone can block (without it the States reach at most 66.67%), and States with more than a quarter of the weighted votes can block too. Check against the module.
+- Strategic Management (p6c10-p6c14): strategic-control types, Mendelow, Glueck and Jauch and the other flagged terms are not used. The BCG figure takes high growth as above 10% and high relative share as above 1.0, as the pack's sum does.
