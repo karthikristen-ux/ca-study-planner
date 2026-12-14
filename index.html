@@ -1408,11 +1408,14 @@ function petPart(sym,n){const host=$('#pet');for(let i=0;i<n;i++){const s=docume
 let actx=null;
 function tone(f0,f1,t0,dur,type,vol){const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t0);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.12,t0+.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+.02)}
 function sfx(kind){if(S.settings.sound===false)return;const own=ASSET[kind==='pop'?'tap':kind];if(own){try{const a=new Audio(own);a.volume=.8;a.play().catch(()=>{})}catch(e){}return}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime+.01;
-  if(kind==='happy'){[[784,988],[784,988],[784,1175]].forEach((n,i)=>{tone(n[0],n[0],t+i*.26,.1,'square',.09);tone(n[1],n[1],t+i*.26+.11,.12,'square',.09)})}
-  else if(kind==='laugh'){[880,740,880,740,880,660].forEach((f,i)=>tone(f,f*.86,t+i*.085,.07,'square',.09))}
-  else if(kind==='cry'){[0,.42,.84].forEach((d,i)=>tone(620-i*60,300-i*30,t+d,.36,'triangle',.14))}
-  else if(kind==='pop'){tone(380,120,t,.09,'sine',.25);tone(520,900,t+.1,.08,'sine',.12)}
-  else if(kind==='water'){tone(420,840,t,.1,'sine',.16);tone(520,1040,t+.14,.1,'sine',.16);tone(640,1280,t+.28,.12,'sine',.16)}
+  const out=actx.createGain();out.gain.value=.9;const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.connect(lp).connect(actx.destination);
+  const bell=(f,t0,dur,vol)=>{[1,2.01].forEach((m,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime((vol||.12)*(k?.25:1),t0+.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(out);o.start(t0);o.stop(t0+dur+.05)})};
+  const meow=(t0,f0,f1,f2,dur,vol)=>{const o=actx.createOscillator(),g=actx.createGain(),v=actx.createOscillator(),vg=actx.createGain();o.type='triangle';o.frequency.setValueAtTime(f0,t0);o.frequency.linearRampToValueAtTime(f1,t0+dur*.35);o.frequency.exponentialRampToValueAtTime(f2,t0+dur);v.frequency.value=6;vg.gain.value=f1*.02;v.connect(vg).connect(o.frequency);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.14,t0+.05);g.gain.setValueAtTime(vol||.14,t0+dur*.6);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(out);o.start(t0);v.start(t0);o.stop(t0+dur+.05);v.stop(t0+dur+.05)};
+  if(kind==='happy'){[523,659,784,1047].forEach((f,i)=>bell(f,t+i*.09,.55,.1))}
+  else if(kind==='laugh'){[0,.13,.26].forEach((d,i)=>meow(t+d,700-i*40,880-i*50,600-i*40,.11,.09))}
+  else if(kind==='cry'){meow(t,520,600,330,.75,.12);meow(t+.8,480,540,300,.7,.1)}
+  else if(kind==='pop'){meow(t,480,760,520,.42,.13)}
+  else if(kind==='water'){[0,.16].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(300+i*120,t+d);o.frequency.exponentialRampToValueAtTime(900+i*200,t+d+.09);g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(.18,t+d+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d+.14);o.connect(g).connect(out);o.start(t+d);o.stop(t+d+.16)})}
 }catch(e){}}
 function petIdle(){petDraw('idle');petSay('')}
 function pet(m){sceneStop();const st=S.settings,host=$('#pet');if(!host)return;host.style.display=st.pet===false?'none':'';if(st.pet===false)return;clearTimeout(petT);
