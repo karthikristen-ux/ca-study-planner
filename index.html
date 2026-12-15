@@ -719,6 +719,20 @@ section.myplan{margin-top:16px;margin-bottom:16px}
 .mslot{border-left:4px solid var(--pc);background:var(--soft);border-radius:10px;padding:10px;margin-top:10px}.mslot select,.mslot input[type=time]{width:auto}.mslot .chip .x{width:20px;height:20px;font-size:14px}
 .mpk{border-top:1px solid var(--line);padding:10px 0}
 @media(max-width:640px){.phbar{flex-direction:column}.ph{flex:none!important}.kslot .kt{flex-basis:50px;font-size:13px}#kpick{width:100%}}
+#gate{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+body.gated{overflow:hidden}body.gated #pet,body.gated #tabs,body.gated #rail{visibility:hidden}
+.gwrap{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.gcard{width:min(520px,100%);display:flex;flex-direction:column;gap:12px}.gcard h1{margin:0;font-size:clamp(24px,5vw,32px);line-height:1.15}.gcard .sub{margin:0}
+.gbadge{align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.gnews{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.gnews li{display:flex;flex-direction:column;gap:1px;background:var(--soft);border-radius:12px;padding:8px 12px}.gnews b{font-size:15px}.gnews span{color:var(--mute);font-size:14px;line-height:1.35}
+.gh{margin:6px 0 0;font-size:18px}
+.gseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:14px;padding:4px}.gseg button{border:0;background:transparent;border-radius:10px;padding:10px;font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:44px}.gseg button.on{background:var(--card,#fff);box-shadow:0 0 0 2px var(--ink)}
+#gForm{display:flex;flex-direction:column;gap:12px}#gForm .f{width:100%;flex:none}#gForm input:not([type=checkbox]){width:100%}
+.gpw{display:flex;gap:6px;align-items:center}.gpw input{flex:1;min-width:0}
+.gkeep{display:flex;gap:8px;align-items:center;font-size:14px}.gkeep input{width:20px;height:20px}
+.gbtn{width:100%;min-height:48px}.glink{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;align-self:center;padding:6px}
+#aPw[hidden]{display:none}
+.gnote{margin:0;color:var(--mute);font-size:13px;line-height:1.4}.gforgot p{margin:0 0 10px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -2014,7 +2028,7 @@ function vPrefs(){
   <section class="card" style="margin-top:16px"><h2>Target marks per paper</h2><p class="sub">These show on the dartboard and in Tests. A different target for each paper is normal.</p>
     <div class="row" style="margin-top:10px">${S.syl.map(p=>`<label class="f" style="flex:1 1 90px"><span class="chip" style="--pc:${pcol(p.id)}"><i></i>${esc(p.short)}</span><input type="number" min="40" max="100" data-target="${p.id}" value="${esc(s.targets[p.id])}"></label>`).join('')}</div></section>
   ${remote?`<section class="card" style="margin-top:16px"><h2>Tutor access code</h2><p class="sub">Only needed if the site owner set one.</p><input id="sCode" type="password" autocomplete="off" placeholder="Access code" style="margin-top:8px;width:min(320px,100%)"></section>`:''}
-  <section class="card" style="margin-top:16px"><h2>Mentor</h2><p class="sub">Kristen plans your days from the mentor side of this app. ${mRole()?'This device is signed in as the mentor.':'This device is signed in as the student.'}</p><button class="btn" data-go="mentor" style="margin-top:8px">${mRole()?'Open the mentor page':'Mentor sign-in'}</button></section>
+  ${acctCard()}<section class="card" style="margin-top:16px"><h2>Mentor</h2><p class="sub">Kristen plans your days from the mentor side of this app. ${mRole()?'This device is signed in as the mentor.':'To use it, sign out and sign in as Mentor.'}</p>${mRole()?'<button class="btn" data-go="mentor" style="margin-top:8px">Open the mentor page</button>':''}</section>
   <section class="card" style="margin-top:16px"><h2>Setup</h2><p class="sub">Answer the first-day questions again and rebuild your plan. Tasks you added yourself are kept.</p><button class="btn" id="sRedo" style="margin-top:8px">Redo setup and plan</button></section>
   <section class="card" style="margin-top:16px"><h2>Your study buddy</h2><p class="sub">A pixel pet you can drag anywhere. Tap it for its menu: emotes, help for the page you are on, and how to use it. Double-tap it to tuck it into the corner as a small icon, and double-tap again to bring it back. It cheers when you finish things, brings water every 45 minutes, and laughs when you get one wrong.</p><div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Name<input id="sPetName" maxlength="14" value="${esc(s.petName||'Mochi')}"></label><label class="f">Show the pet<select id="sPet"><option value="1" ${s.pet!==false?'selected':''}>Yes</option><option value="0" ${s.pet===false?'selected':''}>No</option></select></label><label class="f">Sounds<select id="sSound"><option value="1" ${s.sound!==false?'selected':''}>On</option><option value="0" ${s.sound===false?'selected':''}>Off</option></select></label><label class="f">Laugh at wrong answers<select id="sTease"><option value="1" ${s.tease!==false?'selected':''}>Yes, roast me</option><option value="0" ${s.tease===false?'selected':''}>No, be gentle</option></select></label><label class="f">Guides on new pages<select id="sTips"><option value="1" ${s.tips!==false?'selected':''}>On</option><option value="0" ${s.tips===false?'selected':''}>Off</option></select></label></div><div class="row" style="margin-top:12px"><button class="btn" id="sPetHow">How to use the pet</button><button class="btn" id="sTipsAgain">Show all guides again</button></div><p class="lbl">Emotes</p><div class="emos set">${emoBtns()}</div></section>
   <section class="card" style="margin-top:16px"><h2>Your own pet and sounds</h2><p class="sub">Pick a picture or sound files saved on this device to replace the built-in pet and sounds. They stay on this device only.</p>
@@ -2025,7 +2039,7 @@ function vPrefs(){
 function bindPrefs(){
   $('#sName').onchange=e=>{S.settings.name=e.target.value.trim();save()};
   const sc=$('#sCode');if(sc){try{sc.value=localStorage.getItem('caplanner.code')||''}catch(e){}sc.onchange=()=>{try{localStorage.setItem('caplanner.code',sc.value.trim())}catch(e){}toast('Saved')}}
-  $('#sRedo').onclick=()=>openOnb();
+  $('#sRedo').onclick=()=>openOnb();bindAcct();
   $$('[data-aset]').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;if(f.size>15*1048576)return toast('That file is over 15 MB');await txs('a','readwrite',s=>s.put({id:i.dataset.aset,blob:f,name:f.name}));await loadAssets();toast('Saved');render();if(i.dataset.aset==='pet')pet('yay');else sfx(i.dataset.aset==='tap'?'pop':i.dataset.aset)});
   $$('[data-adel]').forEach(b=>b.onclick=async()=>{await txs('a','readwrite',s=>s.delete(b.dataset.adel));await loadAssets();render()});
   $$('[data-aplay]').forEach(b=>b.onclick=()=>sfx(b.dataset.aplay==='tap'?'pop':b.dataset.aplay));
@@ -2990,7 +3004,7 @@ function bindPapers(){$$('[data-paptab]').forEach(b=>b.onclick=()=>{papTab=b.dat
 
 /* ----- Mentor: inbox of her notes, a day planner, and publishing ----- */
 let mTab='inbox',mDate=null,mSrv=null,mShare='',mArm='';
-const mRole=()=>{try{return localStorage.getItem('caplanner.role')==='mentor'}catch(e){return false}};
+const mRole=()=>{const a=AUTH.get();return !!(a&&a.role==='mentor')};
 const mGet=(k,d)=>{try{return JSON.parse(localStorage.getItem('caplanner.'+k)||'null')||d}catch(e){return d}};
 const mPut=(k,v)=>{try{localStorage.setItem('caplanner.'+k,JSON.stringify(v))}catch(e){toast('This device is out of space')}};
 function mInbox(o){const L=mGet('mbox',[]);if(!L.some(x=>x.ts===o.ts&&x.from===o.from))L.push(Object.assign({got:Date.now()},o));mPut('mbox',L.slice(-200))}
@@ -3011,10 +3025,7 @@ function mParse(text){const out={mc:[],wr:[]};String(text||'').replace(/\r/g,'')
   else{const ai=L.findIndex(l=>/^(model\s+)?ans(wer)?\s*[:-]/i.test(l));out.wr.push({q:(ai>0?L.slice(0,ai):L).filter(l=>!/^marks?\s*[:-]/i.test(l)).join('\n').replace(/^(q(uestion)?\s*\d*[.:)]\s*)/i,''),a:ai>=0?[L[ai].replace(/^(model\s+)?ans(wer)?\s*[:-]\s*/i,'')].concat(L.slice(ai+1)).join('\n'):'',marks:mk?+mk.replace(/\D/g,'')||0:0})}});return out}
 function mTopicPick(i,sl){const pp=paper(sl.p);if(!pp)return '<span class="sub">Pick a paper to add topics</span>';
   return `<select data-mch="${i}" aria-label="Chapter"><option value="">Chapter...</option>${pp.ch.map(c=>`<option value="${c.id}">${esc((chMeta(c).tag?chMeta(c).tag+' ':'')+chMeta(c).title).slice(0,60)}</option>`).join('')}</select><select data-mtp="${i}" aria-label="Topic" disabled><option value="">Topic...</option></select><button type="button" class="btn sm" data-mta="${i}">Add</button>`}
-function vMentor(){if(!mRole()){const has=!!localStorage.getItem('caplanner.mpin');
-    return `<div class="head"><div><h1>Mentor sign-in</h1><p class="sub">For the person who plans her days. She uses the app as the student.</p></div></div>
-    <section class="card" style="max-width:520px"><h2>${has?'Enter the mentor passcode':'Create a mentor passcode'}</h2><form id="mIn" class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Passcode<input type="password" name="a" minlength="4" required autocomplete="current-password"></label>${has?'':'<label class="f">Again<input type="password" name="b" minlength="4" required></label>'}<button class="btn pri">${has?'Sign in':'Create and sign in'}</button></form>
-      <p class="note-ai">The passcode is kept on this device only. Real accounts need a database, which this app does not have yet.</p></section>`}
+function vMentor(){if(!mRole())return `<div class="head"><div><h1>Mentor</h1><p class="sub">The mentor side is for Kristen.</p></div></div><section class="card" style="max-width:560px"><h2>You are signed in as the student</h2><p class="sub">To plan as Kristen on this device, sign out and sign in as Mentor with the mentor password.</p><button class="btn pri" id="mSw" style="margin-top:10px">Sign out and switch to mentor</button></section>`;
   if(mSrv===null){mSrv=false;fetch('/mentor-api/ping',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){mSrv=j;if(route()==='mentor')myKeep()}}).catch(()=>{})}
   if(!TIX)tixLoad().then(()=>{if(route()==='mentor')myKeep()}).catch(()=>{});
   const tabs=[['inbox','Inbox'],['day','Plan a day'],['send','Publish']],box=mGet('mbox',[]).slice().reverse(),d=mDate||addDays(ymd(),1),day=mDraft(d);
@@ -3046,10 +3057,10 @@ function vMentor(){if(!mRole()){const has=!!localStorage.getItem('caplanner.mpin
       <p class="note-ai">${mSrv?'Save to the website writes mentor/feed.json in the project. Push live sends it to the live site, and her app picks it up when she opens it.':'A link works from anywhere: send it on WhatsApp and she taps it once. To publish straight to the site, run the mentor server on your computer (see README).'}</p></section>`}
   return `<div class="head"><div><h1>Mentor</h1><p class="sub">Read what she sends, plan her day, and send it back.</p></div><button class="btn sm ghost" id="mOut">Sign out</button></div>
   <div class="chips" role="tablist" id="mTabs">${tabs.map(([k,l])=>`<button class="chip" aria-pressed="${mTab===k}" data-mtab="${k}">${l}${k==='inbox'&&box.length?' <span class="num">'+box.length+'</span>':''}</button>`).join('')}</div><div style="margin-top:14px">${body}</div>`}
-function bindMentor(){const f=$('#mIn');if(f){f.onsubmit=async e=>{e.preventDefault();const a=f.elements.a.value,b=f.elements.b?f.elements.b.value:null,h=await mHash(a),old=localStorage.getItem('caplanner.mpin');
+function bindMentor(){const sw=$('#mSw');if(sw){sw.onclick=()=>{signOut();gType='mentor';gate()};return}const f=$('#mIn');if(f){f.onsubmit=async e=>{e.preventDefault();const a=f.elements.a.value,b=f.elements.b?f.elements.b.value:null,h=await mHash(a),old=localStorage.getItem('caplanner.mpin');
     if(old){if(old!==h)return toast('Wrong passcode')}else{if(a!==b)return toast('The two passcodes do not match');localStorage.setItem('caplanner.mpin',h)}localStorage.setItem('caplanner.role','mentor');toast('Signed in as mentor');render()};return}
   const d=mDate||addDays(ymd(),1),get=()=>mDraft(d),put=day=>{mSave(d,day)},re=()=>myKeep();
-  $('#mOut').onclick=()=>{localStorage.removeItem('caplanner.role');go('today')};
+  $('#mOut').onclick=signOut;
   $$('[data-mtab]').forEach(b=>b.onclick=()=>{mTab=b.dataset.mtab;mShare='';render()});
   const op=$('#mOpen');if(op)op.onclick=async()=>{try{const o=await kUnpack($('#mPaste').value);if(o.t!=='s2m')throw 0;mInbox(o);toast('Added to the inbox');re()}catch(e){toast('That message could not be read. Ask her to send it again.')}};
   $$('[data-mdelpk]').forEach(b=>b.onclick=()=>{const L=mGet('mbox',[]).slice().reverse();L.splice(+b.dataset.mdelpk,1);mPut('mbox',L.reverse());re()});
@@ -3091,7 +3102,59 @@ const NAVX=()=>{const L=NAV.filter(n=>n[0]!=='mentor');return mRole()?[['mentor'
 setTimeout(()=>{tixLoad().then(()=>{if(dpEnsure()&&route()==='today')myKeep()}).catch(()=>{});kFetch(true)},400);
 
 const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],exam:[vExam,bindExam],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs],papers:[vPapers,bindPapers],mentor:[vMentor,bindMentor]};
-function render(){if(kHashIn())return;
+/* ---------- sign-in: student or mentor, password kept on this device ---------- */
+const AUTH={get(){try{return JSON.parse(localStorage.getItem('caplanner.auth')||sessionStorage.getItem('caplanner.auth')||'null')}catch(e){return null}},
+  set(role,keep){const v=JSON.stringify({role,at:Date.now()});try{localStorage.removeItem('caplanner.auth');sessionStorage.removeItem('caplanner.auth');(keep?localStorage:sessionStorage).setItem('caplanner.auth',v);if(role==='mentor')localStorage.setItem('caplanner.role','mentor');else localStorage.removeItem('caplanner.role')}catch(e){}},
+  out(){try{localStorage.removeItem('caplanner.auth');sessionStorage.removeItem('caplanner.auth');localStorage.removeItem('caplanner.role')}catch(e){}}};
+const AKEY={student:'caplanner.spin',mentor:'caplanner.mpin'},UPD='2026-12-15';
+const aPin=r=>{try{return localStorage.getItem(AKEY[r])}catch(e){return null}};
+const aHash=(r,pw)=>mHash(r==='mentor'?pw:'student|'+pw);
+function authOk(){const a=AUTH.get();return !!(a&&AKEY[a.role]&&aPin(a.role))}
+let gType=null,gForgot=false,gShow=false;
+function gateHtml(){const old=!!S.onboarded,seen=(()=>{try{return localStorage.getItem('caplanner.upd')===UPD}catch(e){return true}})(),upd=old&&!seen;
+  if(!gType){const a=(()=>{try{return localStorage.getItem('caplanner.lastrole')}catch(e){return null}})();gType=a==='mentor'?'mentor':'student'}
+  const has=!!aPin(gType),nm=S.settings.name,who=gType==='mentor'?'Kristen':(nm||'you');
+  const news=[['Message from Kristen','Today opens with his plan for the day: topics for each paper, times from 6:30 am, and a test.'],['Pick your plan each day','Kristen\'s plan, the default plan or your own. Change any block in "Change my day".'],['Full plan','All 140 days to the exam in four phases, with goals for each month.'],['Papers','Past exam papers, RTPs, MTPs and book-back questions for every chapter.'],['Send to Kristen','Remarks, topic requests, files and syllabus changes go to him as one WhatsApp link.'],['Edit the syllabus','Rename or hide any subsection, or add your own.'],['PDFs always save','Every PDF you add to the Library is kept, even scanned ones.'],['Sign in','Your planner now has a password, so only you open it on this device.']];
+  return `<div class="gwrap"><div class="gcard card" role="dialog" aria-modal="true" aria-labelledby="gT">
+    ${upd?`<span class="gbadge">Update</span><h1 id="gT">What is new in your planner</h1><p class="sub">Everything you have done so far is kept: your plan, ticks, tests and notes.</p>
+      <ul class="gnews">${news.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>
+      <h2 class="gh">${has?'Sign in to continue':'Make a password to continue'}</h2>`
+    :`<h1 id="gT">${has?(gType==='mentor'?'Welcome back, Kristen':nm?'Welcome back, '+esc(nm):'Welcome back'):'CA Inter Study Planner'}</h1><p class="sub">${has?'Sign in to open your planner.':'Choose who you are and make a password. It stays on this device.'}</p>`}
+    <div class="gseg" role="radiogroup" aria-label="Sign in as">${[['student','Student'],['mentor','Mentor']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${gType===k}" class="${gType===k?'on':''}" data-gtype="${k}">${l}</button>`).join('')}</div>
+    ${gForgot?`<div class="gforgot"><p>The password only locks this planner on this device. Resetting it keeps all of ${gType==='mentor'?'the mentor data':'your data'}: plan, ticks, tests and notes.</p><div class="row"><button class="btn pri" id="gReset">Reset the ${gType} password</button><button class="btn ghost" id="gBack">Back</button></div></div>`
+    :`<form id="gForm" autocomplete="on">
+      <input type="text" name="u" autocomplete="username" value="${gType}" hidden>
+      <label class="f">${has?'Password':'New password'}<span class="gpw"><input type="${gShow?'text':'password'}" name="a" required minlength="4" autocomplete="${has?'current-password':'new-password'}" placeholder="${has?'Your '+gType+' password':'At least 4 characters'}"><button type="button" class="btn sm ghost" id="gEye" aria-pressed="${gShow}">${gShow?'Hide':'Show'}</button></span></label>
+      ${has?'':`<label class="f">Type it again<input type="${gShow?'text':'password'}" name="b" required minlength="4" autocomplete="new-password"></label>`}
+      <label class="gkeep"><input type="checkbox" name="k" checked> Keep me signed in on this device</label>
+      <button class="btn pri gbtn" type="submit">${has?'Sign in as '+(gType==='mentor'?'mentor':'student'):'Create password and '+(upd?'continue':'start')}</button>
+      ${has?'<button type="button" class="glink" id="gForgotB">Forgot password?</button>':''}
+      <p class="gnote">${gType==='mentor'?'Mentor is for Kristen: read what '+(nm?esc(nm):'she')+' sends and plan her days.':'Student is for '+esc(who)+': your plan, tests and notes.'} The password is saved only in this browser, so each phone or laptop has its own.</p>
+    </form>`}
+  </div></div>`}
+function gate(){let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}document.body.classList.add('gated');g.innerHTML=gateHtml();
+  $$('[data-gtype]').forEach(b=>b.onclick=()=>{gType=b.dataset.gtype;gForgot=false;gate();const i=$('#gForm [name=a]');i&&i.focus()});
+  const eye=$('#gEye');if(eye)eye.onclick=()=>{const a=$('#gForm [name=a]').value,b=$('#gForm [name=b]');const bv=b?b.value:'';gShow=!gShow;gate();$('#gForm [name=a]').value=a;if(b)$('#gForm [name=b]').value=bv};
+  const fb=$('#gForgotB');if(fb)fb.onclick=()=>{gForgot=true;gate()};
+  const bk=$('#gBack');if(bk)bk.onclick=()=>{gForgot=false;gate()};
+  const rs=$('#gReset');if(rs)rs.onclick=()=>{try{localStorage.removeItem(AKEY[gType])}catch(e){}gForgot=false;gate();toast('Password removed. Make a new one.')};
+  const f=$('#gForm');if(f)f.onsubmit=async e=>{e.preventDefault();const a=f.elements.a.value,b=f.elements.b?f.elements.b.value:null,keep=f.elements.k.checked;
+    if(a.length<4)return toast('Use at least 4 characters');const h=await aHash(gType,a),old=aPin(gType);
+    if(old){if(old!==h){f.elements.a.value='';f.elements.a.focus();return toast('Wrong password')}}else{if(a!==b)return toast('The two passwords do not match');try{localStorage.setItem(AKEY[gType],h)}catch(e){return toast('This browser cannot save a password')}}
+    AUTH.set(gType,keep);try{localStorage.setItem('caplanner.lastrole',gType);localStorage.setItem('caplanner.upd',UPD)}catch(e){}
+    g.remove();document.body.classList.remove('gated');gShow=false;
+    if(gType==='mentor'&&!/^#(tok|in)=/.test(location.hash))location.hash='#mentor';
+    render();toast(gType==='mentor'?'Signed in as mentor':'Signed in'+(S.settings.name?', '+S.settings.name:''));if(!S.onboarded&&gType==='student')setTimeout(openOnb,300)}};
+function signOut(){AUTH.out();gType=null;gForgot=false;location.hash='#today';render()}
+function acctCard(){const a=AUTH.get()||{},r=a.role==='mentor'?'mentor':'student';
+  return `<section class="card" style="margin-top:16px" id="acct"><h2>Account</h2><p class="sub">Signed in as the ${r}${r==='student'&&S.settings.name?' ('+esc(S.settings.name)+')':''}. The password is kept on this device only.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" id="aPwB">Change password</button><button class="btn ghost" id="aOut">Sign out</button></div>
+  <form id="aPw" class="row" hidden style="margin-top:10px;align-items:flex-end"><label class="f">Current password<input type="password" name="o" required autocomplete="current-password"></label><label class="f">New password<input type="password" name="a" required minlength="4" autocomplete="new-password"></label><label class="f">Type it again<input type="password" name="b" required minlength="4" autocomplete="new-password"></label><button class="btn pri" type="submit">Save</button></form></section>`}
+function bindAcct(){const b=$('#aPwB'),f=$('#aPw'),o=$('#aOut');if(!b)return;b.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.elements.o.focus()};o.onclick=signOut;
+  f.onsubmit=async e=>{e.preventDefault();const r=(AUTH.get()||{}).role==='mentor'?'mentor':'student';if(await aHash(r,f.elements.o.value)!==aPin(r))return toast('The current password is wrong');
+    if(f.elements.a.value.length<4)return toast('Use at least 4 characters');if(f.elements.a.value!==f.elements.b.value)return toast('The two new passwords do not match');
+    localStorage.setItem(AKEY[r],await aHash(r,f.elements.a.value));f.reset();f.hidden=true;toast('Password changed')}}
+function render(){if(!authOk()){gate();return}if(kHashIn())return;
   const r=route();drawNav();clearInterval(tick1);document.body.dataset.r=r;
   const [v,b]=VIEWS[r];$('#view').innerHTML=v();
   $$('[data-tick]').forEach(x=>x.onclick=()=>toggleItem(x.dataset.tick));
@@ -3103,7 +3166,7 @@ function render(){if(kHashIn())return;
 }
 function enter(){const v=$('#view');v.classList.add('enter');clearTimeout(enter.t);enter.t=setTimeout(()=>v.classList.remove('enter'),1300)}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-applyTheme();applySkin();render();enter();initPet();petExtras();zoomFix();if(!S.onboarded)setTimeout(openOnb,300);
+applyTheme();applySkin();render();enter();initPet();petExtras();zoomFix();if(!S.onboarded&&authOk())setTimeout(openOnb,300);
 setTimeout(()=>{try{if(S.onboarded&&llmAllowed()&&!sample&&!LLM&&llmState==='off'&&localStorage.getItem('caplanner.llm'))llmLoad()}catch(e){}},2500);
 loadMats().then(()=>loadBank()).then(()=>loadAssets()).then(()=>{if(['library','practice'].includes(route()))render()});
 initSync(0);

@@ -19,7 +19,7 @@ There is no server database. Plans and notes travel as links and as one file in 
 
 **Student to mentor.** Her remarks, subsection changes, "Ask Kristen" requests and shared files collect on her device. "Send to Kristen" turns them into a short readable message with a link (`#tok=...`). She sends it on WhatsApp; Kristen taps the link (or pastes it on the Mentor page) and it lands in his inbox.
 
-**Mentor sign-in.** Settings, Mentor, then set a passcode. The passcode only guards the Mentor page on that device; it is not an account.
+**Sign-in.** The app opens on a sign-in screen: choose Student or Mentor and enter the password (the first time, make one). Someone who already used the app sees an Update screen listing what is new, then makes a password; nothing they did is lost. Passwords are stored as hashes in that browser only, so each device has its own; they lock the app on that device and are not accounts. "Forgot password?" resets the password and keeps the data. Settings, Account has Change password and Sign out.
 
 **Mentor to student.** On the Mentor page Kristen plans a day: blocks and times, topics, a message, MCQs and written questions (typed or from the question bank), and PDF links. Then either:
 
