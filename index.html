@@ -3161,9 +3161,11 @@ const AUTH={get(){try{return JSON.parse(localStorage.getItem('caplanner.auth')||
   out(){try{localStorage.removeItem('caplanner.auth');sessionStorage.removeItem('caplanner.auth');localStorage.removeItem('caplanner.role')}catch(e){}}};
 const AKEY={student:'caplanner.spin',mentor:'caplanner.mpin'},UPD='2026-12-15';
 const aPin=r=>{try{return localStorage.getItem(AKEY[r])}catch(e){return null}};
+const UKEY={student:'caplanner.suser',mentor:'caplanner.muser'},aUser=r=>{try{return localStorage.getItem(UKEY[r])||''}catch(e){return ''}};
+const uClean=v=>String(v||'').trim().toLowerCase(),uOk=v=>/^[a-z0-9._-]{3,20}$/.test(v);
 const aHash=(r,pw)=>mHash(r==='mentor'?pw:'student|'+pw);
 function authOk(){const a=AUTH.get();return !!(a&&AKEY[a.role]&&aPin(a.role))}
-let gType=null,gForgot=false,gShow=false;
+let gType=null,gForgot=false,gShow=false,gU=null;
 function gateHtml(){const iv=invPending();if(iv&&!gType)gType='mentor';const old=!!S.onboarded&&!iv,seen=(()=>{try{return localStorage.getItem('caplanner.upd')===UPD}catch(e){return true}})(),upd=old&&!seen;
   if(!gType){const a=(()=>{try{return localStorage.getItem('caplanner.lastrole')}catch(e){return null}})();gType=a==='mentor'?'mentor':'student'}
   const has=!!aPin(gType),nm=S.settings.name,who=gType==='mentor'?kName():(nm||'you');
@@ -3175,39 +3177,43 @@ function gateHtml(){const iv=invPending();if(iv&&!gType)gType='mentor';const old
       <h2 class="gh">${has?'Sign in to continue':'Make a password to continue'}</h2>`
     :`<h1 id="gT">${has?(gType==='mentor'?'Welcome back, '+esc(kName()):nm?'Welcome back, '+esc(nm):'Welcome back'):'CA Inter Study Planner'}</h1><p class="sub">${has?'Sign in to open your planner.':'Choose who you are and make a password. It stays on this device.'}</p>`}
     <div class="gseg" role="radiogroup" aria-label="Sign in as">${[['student','Student'],['mentor','Mentor']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${gType===k}" class="${gType===k?'on':''}" data-gtype="${k}">${l}</button>`).join('')}</div>
-    ${gForgot?`<div class="gforgot"><p>The password only locks this planner on this device. Resetting it keeps all of ${gType==='mentor'?'the mentor data':'your data'}: plan, ticks, tests and notes.</p><div class="row"><button class="btn pri" id="gReset">Reset the ${gType} password</button><button class="btn ghost" id="gBack">Back</button></div></div>`
+    ${gForgot?`<div class="gforgot"><p>The username and password only lock this planner on this device. Resetting them keeps all of ${gType==='mentor'?'the mentor data':'your data'}: plan, ticks, tests and notes.</p><div class="row"><button class="btn pri" id="gReset">Reset the ${gType} username and password</button><button class="btn ghost" id="gBack">Back</button></div></div>`
     :`<form id="gForm" autocomplete="on">
-      <input type="text" name="u" autocomplete="username" value="${gType}" hidden>
+      <label class="f">${has&&aUser(gType)?'Username':'Choose a username'}<input type="text" name="u" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(gU!==null?gU:aUser(gType))}" placeholder="${gType==='mentor'?'like kristen':'like '+esc(uClean((S.settings.name||'priya').split(' ')[0]).replace(/[^a-z0-9._-]/g,'')||'priya')}"></label>
       <label class="f">${has?'Password':'New password'}<span class="gpw"><input type="${gShow?'text':'password'}" name="a" required minlength="4" autocomplete="${has?'current-password':'new-password'}" placeholder="${has?'Your '+gType+' password':'At least 4 characters'}"><button type="button" class="btn sm ghost" id="gEye" aria-pressed="${gShow}">${gShow?'Hide':'Show'}</button></span></label>
       ${has?'':`<label class="f">Type it again<input type="${gShow?'text':'password'}" name="b" required minlength="4" autocomplete="new-password"></label>`}
       <label class="gkeep"><input type="checkbox" name="k" checked> Keep me signed in on this device</label>
-      <button class="btn pri gbtn" type="submit">${has?'Sign in as '+(gType==='mentor'?'mentor':'student'):'Create password and '+(upd?'continue':'start')}</button>
-      ${has?'<button type="button" class="glink" id="gForgotB">Forgot password?</button>':''}
-      <p class="gnote">${gType==='mentor'?'Mentor is for '+esc(kName())+': read what '+((iv&&iv.from)||nm?esc((iv&&iv.from)||nm):'she')+' sends and plan her days.':'Student is for '+esc(who)+': your plan, tests and notes.'} The password is saved only in this browser, so each phone or laptop has its own.</p>
+      <button class="btn pri gbtn" type="submit">${has?'Sign in as '+(gType==='mentor'?'mentor':'student'):'Create account and '+(upd?'continue':'start')}</button>
+      ${has?'<button type="button" class="glink" id="gForgotB">Forgot username or password?</button>':''}
+      <p class="gnote">${gType==='mentor'?'Mentor is for '+esc(kName())+': read what '+((iv&&iv.from)||nm?esc((iv&&iv.from)||nm):'she')+' sends and plan her days.':'Student is for '+esc(who)+': your plan, tests and notes.'} Username and password are saved only in this browser, so each phone or laptop has its own.${has&&!aUser(gType)?' Choose a username once; next time you sign in with it.':''}</p>
     </form>`}
   </div></div>`}
 function gate(){let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}document.body.classList.add('gated');g.innerHTML=gateHtml();
-  $$('[data-gtype]').forEach(b=>b.onclick=()=>{gType=b.dataset.gtype;gForgot=false;gate();const i=$('#gForm [name=a]');i&&i.focus()});
+  $$('[data-gtype]').forEach(b=>b.onclick=()=>{gType=b.dataset.gtype;gForgot=false;gU=null;gate();const i=$('#gForm [name=u]');i&&(i.value?$('#gForm [name=a]').focus():i.focus())});
+  const ui=$('#gForm [name=u]');if(ui)ui.oninput=()=>{gU=ui.value};
   const eye=$('#gEye');if(eye)eye.onclick=()=>{const a=$('#gForm [name=a]').value,b=$('#gForm [name=b]');const bv=b?b.value:'';gShow=!gShow;gate();$('#gForm [name=a]').value=a;if(b)$('#gForm [name=b]').value=bv};
   const fb=$('#gForgotB');if(fb)fb.onclick=()=>{gForgot=true;gate()};
   const bk=$('#gBack');if(bk)bk.onclick=()=>{gForgot=false;gate()};
-  const rs=$('#gReset');if(rs)rs.onclick=()=>{try{localStorage.removeItem(AKEY[gType])}catch(e){}gForgot=false;gate();toast('Password removed. Make a new one.')};
-  const f=$('#gForm');if(f)f.onsubmit=async e=>{e.preventDefault();const a=f.elements.a.value,b=f.elements.b?f.elements.b.value:null,keep=f.elements.k.checked;
+  const rs=$('#gReset');if(rs)rs.onclick=()=>{try{localStorage.removeItem(AKEY[gType]);localStorage.removeItem(UKEY[gType])}catch(e){}gForgot=false;gU=null;gate();toast('Removed. Make a new username and password.')};
+  const f=$('#gForm');if(f)f.onsubmit=async e=>{e.preventDefault();const u=uClean(f.elements.u.value),a=f.elements.a.value,b=f.elements.b?f.elements.b.value:null,keep=f.elements.k.checked,ou=aUser(gType);
+    if(!uOk(u)){f.elements.u.focus();return toast('Username: 3 to 20 letters or numbers (dot, dash and underscore allowed)')}
     if(a.length<4)return toast('Use at least 4 characters');const h=await aHash(gType,a),old=aPin(gType);
-    if(old){if(old!==h){f.elements.a.value='';f.elements.a.focus();return toast('Wrong password')}}else{if(a!==b)return toast('The two passwords do not match');try{localStorage.setItem(AKEY[gType],h)}catch(e){return toast('This browser cannot save a password')}}
+    if(old){if(old!==h||(ou&&ou!==u)){f.elements.a.value='';f.elements.a.focus();return toast('Wrong username or password')}}else{if(a!==b)return toast('The two passwords do not match');try{localStorage.setItem(AKEY[gType],h)}catch(e){return toast('This browser cannot save a password')}}
+    try{localStorage.setItem(UKEY[gType],u)}catch(e){}gU=null;
     AUTH.set(gType,keep);const acc=gType==='mentor'?mAccept():'';try{localStorage.setItem('caplanner.lastrole',gType);localStorage.setItem('caplanner.upd',UPD)}catch(e){}
     g.remove();document.body.classList.remove('gated');gShow=false;
     if(gType==='mentor'&&!/^#(tok|in)=/.test(location.hash))location.hash='#mentor';
     render();toast(acc?'You are '+acc+'\'s mentor now':gType==='mentor'?'Signed in as mentor':'Signed in'+(S.settings.name?', '+S.settings.name:''));if(!S.onboarded&&gType==='student')setTimeout(openOnb,300)}};
 function signOut(){AUTH.out();gType=null;gForgot=false;location.hash='#today';render()}
 function acctCard(){const a=AUTH.get()||{},r=a.role==='mentor'?'mentor':'student';
-  return `${r==='student'?invCard():''}<section class="card" style="margin-top:16px" id="acct"><h2>Account</h2><p class="sub">Signed in as the ${r}${r==='student'&&S.settings.name?' ('+esc(S.settings.name)+')':''}. The password is kept on this device only.</p>
-  <div class="row" style="margin-top:8px"><button class="btn" id="aPwB">Change password</button><button class="btn ghost" id="aOut">Sign out</button></div>
-  <form id="aPw" class="row" hidden style="margin-top:10px;align-items:flex-end"><label class="f">Current password<input type="password" name="o" required autocomplete="current-password"></label><label class="f">New password<input type="password" name="a" required minlength="4" autocomplete="new-password"></label><label class="f">Type it again<input type="password" name="b" required minlength="4" autocomplete="new-password"></label><button class="btn pri" type="submit">Save</button></form></section>`}
+  return `${r==='student'?invCard():''}<section class="card" style="margin-top:16px" id="acct"><h2>Account</h2><p class="sub">Signed in as <b>${esc(aUser(r)||r)}</b>, the ${r}${r==='student'&&S.settings.name?' ('+esc(S.settings.name)+')':''}. Username and password are kept on this device only.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" id="aPwB">Change username or password</button><button class="btn ghost" id="aOut">Sign out</button></div>
+  <form id="aPw" class="row" hidden style="margin-top:10px;align-items:flex-end"><label class="f">Username<input type="text" name="u" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(aUser(r))}"></label><label class="f">Current password<input type="password" name="o" required autocomplete="current-password"></label><label class="f">New password<input type="password" name="a" minlength="4" autocomplete="new-password" placeholder="Leave empty to keep"></label><label class="f">Type it again<input type="password" name="b" minlength="4" autocomplete="new-password"></label><button class="btn pri" type="submit">Save</button></form></section>`}
 function bindAcct(){const mi=$('#miSend');if(mi)mi.onclick=kInvite;const b=$('#aPwB'),f=$('#aPw'),o=$('#aOut');if(!b)return;b.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.elements.o.focus()};o.onclick=signOut;
   f.onsubmit=async e=>{e.preventDefault();const r=(AUTH.get()||{}).role==='mentor'?'mentor':'student';if(await aHash(r,f.elements.o.value)!==aPin(r))return toast('The current password is wrong');
-    if(f.elements.a.value.length<4)return toast('Use at least 4 characters');if(f.elements.a.value!==f.elements.b.value)return toast('The two new passwords do not match');
-    localStorage.setItem(AKEY[r],await aHash(r,f.elements.a.value));f.reset();f.hidden=true;toast('Password changed')}}
+    const u=uClean(f.elements.u.value),na=f.elements.a.value;if(!uOk(u))return toast('Username: 3 to 20 letters or numbers (dot, dash and underscore allowed)');
+    if(na){if(na.length<4)return toast('Use at least 4 characters');if(na!==f.elements.b.value)return toast('The two new passwords do not match');localStorage.setItem(AKEY[r],await aHash(r,na))}
+    const uc=u!==aUser(r);localStorage.setItem(UKEY[r],u);f.hidden=true;toast(na&&uc?'Username and password changed':na?'Password changed':uc?'Username changed to '+u:'Saved');render()}}
 function render(){if(/^#inv=/.test(location.hash)&&kHashIn())return;if(!authOk()){gate();return}if(kHashIn())return;
   const r=route();drawNav();clearInterval(tick1);document.body.dataset.r=r;
   const [v,b]=VIEWS[r];$('#view').innerHTML=v();
