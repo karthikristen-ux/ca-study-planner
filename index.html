@@ -2899,7 +2899,7 @@ async function kUnpack(code){code=String(code||'').trim();const m=code.match(/[#
   const u8=b64u.dec(code.slice(1));let raw=u8;if(code[0]==='z'){if(!window.DecompressionStream)throw new Error('This browser is too old to open the code');raw=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
   return JSON.parse(new TextDecoder().decode(raw))}
 function kLine(x){const ts=(x.tids||[]).map(id=>{const t=tInfo(id);return (chTag(t.ch)?chTag(t.ch)+' ':'')+t.title});
-  if(x.kind==='req')return 'Plan request'+(x.date?' for '+nice(x.date):'')+(x.start?', start '+ampm(x.start):'')+(x.hours?', '+x.hours+' h':'')+(ts.length?'. Topics: '+ts.join('; '):'')+(x.text?'. Note: '+x.text:'');
+  if(x.kind==='req')return 'Portions'+(x.date?' for '+nice(x.date):'')+(x.start?', '+ampm(x.start)+(x.end?' to '+ampm(x.end):''):'')+(!x.end&&x.hours?', '+x.hours+' h':'')+(x.text?':\n'+x.text:'')+(ts.length?(x.text?'\n':': ')+'Picked topics: '+ts.join('; '):'');
   if(x.kind==='remark')return 'Remark'+(x.date?' ('+nice(x.date)+')':'')+': '+x.text;
   if(x.kind==='sub')return 'Subsection change: '+x.text;
   if(x.kind==='file')return 'File: '+x.name+(x.text?' ('+Math.round(x.text.length/1000)+'k characters of text)':'');
@@ -2961,10 +2961,15 @@ function bindKItems(){$$('[data-kread]').forEach(b=>b.onclick=()=>{const [p,ch,i
 /* ----- Plan > Make my own plan: ask Kristen to plan these topics ----- */
 let kaText='',kaDate=null;
 function kAskCard(){const d=kaDate||myD(),M=myGet(myD()),picks=M?M.picks:[],un=(S.outbox||[]).filter(x=>!x.sent);
-  return `<section class="card" id="kask" style="margin-top:16px"><h2>Ask ${esc(kName())} to plan it</h2><p class="sub">Send ${esc(kName())} the topics you want to study. He sends back a timetable, the order to study them in, and questions to practise.</p>
-    <div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">For<input type="date" id="kaDate" value="${esc(d)}"></label><label class="f">I wake at<input type="time" id="kaSt" value="${esc((S.dpSet&&S.dpSet.st)||'06:30')}"></label><label class="f">Hours of study<input type="number" id="kaH" min="1" max="14" value="${esc(S.settings.hours||8)}"></label></div>
-    <p class="lbl" style="margin-top:10px">Topics</p>${picks.length?`<p class="sub" style="margin:0 0 6px">Your <span class="num">${picks.length}</span> picked ${picks.length===1?'topic goes':'topics go'} with it: ${esc(picks.slice(0,6).map(x=>x.t||tInfo(x.tid).title).join(', '))}${picks.length>6?' and more':''}.</p>`:`<p class="sub" style="margin:0 0 6px">Pick topics above, or type them here.</p>`}
-    <textarea id="kaText" placeholder="Type or paste topics, one per line. Like: AS 9 revenue recognition">${esc(kaText)}</textarea>
+  return `<section class="card" id="kask" style="margin-top:16px"><h2>Ask ${esc(kName())} to plan it</h2><p class="sub">Send ${esc(kName())} your portions for the day. You get back a timetable, the order to study them in, and questions to practise.</p>
+    <div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">For<input type="date" id="kaDate" value="${esc(d)}"></label><label class="f">Start at<input type="time" id="kaSt" value="${esc(S.settings.kaSt||'10:00')}"></label><label class="f">End at<input type="time" id="kaEn" value="${esc(S.settings.kaEn||'17:00')}"></label></div>
+    <p class="lbl" style="margin-top:10px">Portions</p>${picks.length?`<p class="sub" style="margin:0 0 6px">Your <span class="num">${picks.length}</span> picked ${picks.length===1?'topic goes':'topics go'} with it: ${esc(picks.slice(0,6).map(x=>x.t||tInfo(x.tid).title).join(', '))}${picks.length>6?' and more':''}.</p>`:`<p class="sub" style="margin:0 0 6px">Pick topics above, or type them here.</p>`}
+    <textarea id="kaText" placeholder="One paper per line, like:
+Acc - foreign exchange, AS 19
+Law - ch 6 charges, ch 2
+Costing - ch 2
+FM - investment decisions
+Audit - revise ch 6, start ch 7" style="min-height:130px">${esc(kaText)}</textarea>
     <div class="row" style="margin-top:8px"><label class="btn sm ghost" style="cursor:pointer">Read topics from a file<input type="file" id="kaFile" accept=".txt,.md,.pdf,text/plain,application/pdf" hidden></label><span class="sub" style="margin:0">A .txt list or a PDF with selectable text</span></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="kaAdd">Add to message</button><button class="btn pri" id="kaSend" ${un.length?'':'disabled'}>Send to ${esc(kName())}${un.length?' (<span class="num">'+un.length+'</span>)':''}</button></div>
     ${un.length?`<div class="list" style="margin-top:10px">${un.map(x=>`<div class="it"><div class="t"><span>${esc(kLine(x)).slice(0,240)}</span><small>${new Date(x.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div><button class="x" data-kdel="${x.id}" aria-label="Remove">&times;</button></div>`).join('')}</div>`:''}
@@ -2972,7 +2977,7 @@ function kAskCard(){const d=kaDate||myD(),M=myGet(myD()),picks=M?M.picks:[],un=(
 function bindKAsk(){if(!$('#kask'))return;const ta=$('#kaText');ta.oninput=()=>{kaText=ta.value};const dd=$('#kaDate');dd.onchange=()=>{kaDate=dd.value};
   const fi=$('#kaFile');fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{toast('Reading '+f.name);const tx=(await readFile(f)).replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean).join('\n');if(!tx)return toast('No readable text in that file');kaText=(kaText?kaText+'\n':'')+tx.slice(0,4000);myKeep();toast('Added the text from '+f.name)}catch(e){toast(e.message||'Could not read the file')}};
   $('#kaAdd').onclick=()=>{const d=$('#kaDate').value,M=myGet(myD()),tids=M?M.picks.map(x=>x.tid).filter(Boolean):[],tx=$('#kaText').value.trim();if(!tids.length&&!tx)return toast('Pick topics or type them first');
-    kNote('req',{date:d,start:$('#kaSt').value,hours:+$('#kaH').value||0,tids,text:tx.slice(0,4000)});kaText='';myKeep();toast('Added. Press Send when you are ready');pet('yay')};
+    const st=$('#kaSt').value||'10:00',en=$('#kaEn').value||'17:00';if(hm(en)<=hm(st))return toast('End time must be after the start time');S.settings.kaSt=st;S.settings.kaEn=en;kNote('req',{date:d,start:st,end:en,hours:Math.round((hm(en)-hm(st))/6)/10,tids,text:tx.slice(0,4000)});kaText='';myKeep();toast('Added. Press Send when you are ready');pet('yay')};
   $('#kaSend').onclick=()=>kSend();
   $$('[data-kdel]').forEach(b=>b.onclick=()=>{S.outbox=(S.outbox||[]).filter(x=>x.id!==b.dataset.kdel);save();myKeep()})}
 
@@ -3017,11 +3022,38 @@ async function mHash(pin){const b=await crypto.subtle.digest('SHA-256',new TextE
 const MK=[['study','Study'],['prac','Practice'],['test','Test'],['brk','Break'],['warm','Warm up'],['rev','Revision'],['bb','Book-back'],['pyq','Past paper'],['rtp','RTP'],['mtp','MTP'],['wrap','Wrap up'],['other','Other']];
 function mDefault(d){if(!TIX)return [];const keep=S.dp;if(!S.dp)S.dp=dpBuild();const L=dpSlots(d);if(!keep)S.dp=keep;
   return L.map(x=>({s:x.s,e:x.e,k:x.k==='catch'?'other':x.k,p:x.p||'',title:x.items&&x.items.length?'':x.title||'',note:'',tids:(x.items||[]).filter(i=>(i.k||'s')==='s').map(i=>i.id)}))}
-function mFromReq(r){const st=r.start||'06:30',hrs=Math.max(2,Math.min(14,+r.hours||8)),by={};(r.tids||[]).forEach(id=>{const p=String(id).slice(0,2);(by[p]=by[p]||[]).push(id)});
-  const ps=Object.keys(by),out=[];let t=hm(st);const add=(k,m,o)=>{out.push(Object.assign({s:hhmm(t),e:hhmm(t+m),k,p:'',title:'',note:'',tids:[]},o));t+=m};
-  add('warm',30,{title:'Warm up: recall yesterday'});const per=ps.length?Math.max(60,Math.round((hrs*60-120)/ps.length/30)*30):0;
-  ps.forEach((p,i)=>{add('study',per,{p,tids:by[p]});if(i<ps.length-1)add('brk',i===0?30:60,{title:i===0?'Break':'Lunch'})});
-  if(r.text)add('other',60,{title:'Topics she typed',note:r.text});add('prac',60,{title:'Practice questions on today\'s topics'});add('test',45,{title:'Test: MCQs and one written answer'});add('wrap',30,{title:'Revise the day, send remarks'});return out}
+/* her typed portions: "Acc - AS 11, AS19" / "Law - ch 6 charges" / "Audit - revise ch 6" + "Start reading ch 7" */
+function mPaperOf(l){l=String(l).toLowerCase().trim();
+  if(/^(acc|accounts?|accounting|adv\.? acc|fa|fr)\b/.test(l))return 'p1';if(/^(law|company law|corporate law|cl)\b/.test(l))return 'p2';
+  if(/^(tax|taxation|income[- ]?tax|it|gst|dt|idt)\b/.test(l))return 'p3';if(/^(cost|costing|cma|cost accounting)\b/.test(l))return 'p4';
+  if(/^(audit|auditing)\b/.test(l))return 'p5';if(/^(fm|sm|fm[- ]?sm|fm ?& ?sm|financial management|strategic management|eco)\b/.test(l))return 'p6';return ''}
+function mChId(p,n,l){n=+n;if(!n)return '';l=String(l).toLowerCase();let id=p+'c'+n;
+  if(p==='p3'&&/\bgst\b/.test(l))id='p3c'+(13+n);if(p==='p6'&&/\bsm\b/.test(l))id='p6c'+(9+n);if(p==='p2'&&/part\s*(ii|2)\b/.test(l))id='p2c'+(11+n);
+  return TIX&&TIX.ch[id]?id:''}
+function mParts(l){return String(l).replace(/^[^-:–]*[-:–]\s*/,m=>mPaperOf(m)?'':m).split(/[,;&+]|\band\b/).map(x=>x.trim()).filter(Boolean)}
+function mPartTids(p,part,l){if(!TIX)return [];const out=[],add=id=>{if(id&&!out.includes(id))out.push(id)},chAll=c=>(TIX.ch[c]||[]).forEach(r=>add(c+'~'+r[0])),mine=Object.keys(TIX.ch).filter(c=>c.startsWith(p+'c'));
+  let m,re=/\bas\s*-?\s*(\d{1,2})\b/gi,hit=0;while((m=re.exec(part))){hit=1;const n=m[1];mine.forEach(c=>TIX.ch[c].forEach(r=>{if(new RegExp('^AS '+n+'\\b').test(r[1]))add(c+'~'+r[0])}))}
+  re=/\bch(?:apter|\.)?\s*(\d{1,2})\b/gi;while((m=re.exec(part))){hit=1;const c=mChId(p,m[1],l+' '+part);if(c)chAll(c)}
+  if(!hit){const w=part.toLowerCase().replace(/\b(revise|revision|start|reading|read|finish|complete|full|chapter|sums?|theory|questions?|practice)\b/g,'').replace(/\s+/g,' ').trim();
+    if(w.length>=4){const stem=w.replace(/s\b/g,''),P=S.syl.find(x=>x.id===p),ch=P&&P.ch.find(c=>String(c.n).toLowerCase().replace(/s\b/g,'').includes(stem));if(ch)chAll(ch.id);
+      else mine.forEach(c=>TIX.ch[c].forEach(r=>{if(r[1].toLowerCase().replace(/s\b/g,'').includes(stem))add(c+'~'+r[0])}))}}
+  return out}
+function mFromReq(r){const st=r.start||'10:00',en=r.end||hhmm(hm(st)+Math.round((+r.hours||7)*60)),span=Math.max(120,hm(en)-hm(st)),G=[],gp={},other=[];
+  const grp=(p,k)=>gp[k]||(gp[k]=(G.push({p,k,tids:[],lines:[],w:0}),G[G.length-1]));
+  (r.tids||[]).forEach(id=>{const p=String(id).slice(0,2),g=grp(p,p);if(!g.tids.includes(id)){g.tids.push(id);g.w+=.5}});
+  let last=null;String(r.text||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(l=>{const p=mPaperOf(l);let g;
+    if(p)g=grp(p,p==='p6'&&/^\s*sm\b/i.test(l)?'p6s':p);else if(last)g=last;else{other.push(l);return}last=g;g.lines.push(l);
+    const ctx=g.k==='p6s'?'sm '+l:l;mParts(l).forEach(part=>{const f={p1:1.4,p3:1.3,p4:1.2,p6:g.k==='p6s'?.6:1.2}[g.p]||1;g.w+=(/\brevis/i.test(part)?.6:1)*f;mPartTids(g.p,part,ctx).forEach(id=>{if(!g.tids.includes(id))g.tids.push(id)})})});
+  G.forEach(g=>{g.tids=g.tids.slice(0,18);if(!g.w)g.w=1});
+  const lunch=span>=300?45:0,tail=30,oth=other.length?30:0,study=Math.max(30*G.length,span-lunch-tail-oth),W=G.reduce((a,g)=>a+g.w,0)||1;
+  let mins=G.map(g=>Math.max(30,Math.round(study*g.w/W/15)*15));const diff=study-mins.reduce((a,b)=>a+b,0);if(mins.length)mins[mins.indexOf(Math.max(...mins))]+=diff;
+  let li=-1;if(lunch&&G.length>1){let c=0,best=1e9;mins.forEach((m,i)=>{c+=m;if(i<G.length-1&&Math.abs(c-study/2)<best){best=Math.abs(c-study/2);li=i}})}
+  const out=[];let t=hm(st);const add=(k,m,o)=>{out.push(Object.assign({s:hhmm(t),e:hhmm(t+m),k,p:'',title:'',note:'',tids:[]},o));t+=m};
+  G.forEach((g,i)=>{add('study',mins[i],{p:g.p,tids:g.tids,note:g.lines.join('\n'),title:g.tids.length?'':g.lines.join('; ')});if(i===li)add('brk',lunch,{title:'Lunch'})});
+  if(lunch&&li<0)add('brk',lunch,{title:'Lunch'});
+  if(oth)add('other',oth,{title:'Other topics she typed',note:other.join('\n')});
+  add('test',20,{title:'Test: MCQs on today\'s topics'});add('wrap',10,{title:'Recap from memory and send remarks'});return out}
+
 function mParse(text){const out={mc:[],wr:[]};String(text||'').replace(/\r/g,'').split(/\n\s*\n/).forEach(b=>{const L=b.split('\n').map(s=>s.trim()).filter(Boolean);if(!L.length)return;const q=(L[0].replace(/^(q(uestion)?\s*\d*[.:)]\s*)/i,''));
   const op=L.filter(l=>/^[A-Da-d][).:]\s+/.test(l)).map(l=>l.replace(/^[A-Da-d][).:]\s+/,''));const an=L.find(l=>/^ans(wer)?\s*[:-]/i.test(l)),why=L.find(l=>/^(why|explanation|reason)\s*[:-]/i.test(l)),mk=L.find(l=>/^marks?\s*[:-]/i.test(l));
   if(op.length===4){const a=an?an.replace(/^ans(wer)?\s*[:-]\s*/i,'').trim():'A',i='ABCD'.indexOf(a[0].toUpperCase());out.mc.push({q,options:op,answer:i<0?0:i,why:why?why.replace(/^(why|explanation|reason)\s*[:-]\s*/i,''):''})}
