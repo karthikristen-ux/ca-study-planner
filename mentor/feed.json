@@ -1,11 +1,11 @@
 {
  "v": 1,
  "from": "Kristen",
- "updated": "2026-12-15T00:30:00+05:30",
+ "updated": "2026-12-15T10:00:00+05:30",
  "goals": [
   {
-   "title": "This week: Ch 1 of Accounts, Law and Tax with their book-back questions, and a start on Costing, Audit and FM",
-   "by": "2026-12-20"
+   "title": "Carry to tomorrow: AS 11 foreign branch sums; Law Ch 2 section 8, promoters, articles; FM capital rationing, replacement, MIRR, risk; Costing material losses and turnover; Audit SA 580, SA 450, final review",
+   "by": "2026-12-16"
   },
   {
    "title": "By 31 December: Accounts Ch 1 to 3, Law Part I Ch 1 to 3, Income-tax Ch 1 to 3, Costing Ch 1 and 2, Audit Ch 1 and 2, FM Ch 1 and 2",
@@ -18,385 +18,399 @@
  ],
  "days": {
   "2026-12-15": {
-   "msg": "Good morning! Day 1 of 140.\n\nToday you start three papers: Accounts Ch 1 (what Accounting Standards are and how they are made), Law Ch 1 (what a company is and its types) and Tax Ch 1 (basic concepts under the new Income-tax Act, 2025).\n\nGo topic by topic: read it, close the notes, say or write three lines from memory, then tick it. Take the breaks, they are part of the plan. At 3:45 write the three written answers on paper, and at 4:45 take today's test.\n\nIf you have already done any of these topics, tick them and tell me in your remarks tonight. I will move you ahead tomorrow.",
-   "start": "06:30",
-   "ts": 1797300000000,
+   "msg": "Good morning! Today is 10 am to 5 pm with lunch at 1:30.\n\nYou set today's portions, so I put them in this order: Accounts first while you are fresh (AS 11 and AS 19), then Law (Charges and Ch 2 cases), FM capital budgeting before lunch, Costing sums right after lunch, then Audit and SM.\n\nEach block starts with what is asked most in the exam. Open each block's note for the minute-by-minute order. Some parts will not fit today; they move to tomorrow.\n\nFrom tomorrow, add your portions under Plan, Make my own plan, Ask Kristen to plan it, and press Send. I will send the plan back.",
+   "start": "10:00",
+   "ts": 1797310000000,
    "slots": [
     {
-     "s": "06:30",
-     "e": "07:00",
-     "k": "warm",
-     "title": "Warm up: look through today's timetable and open Accounts Ch 1",
-     "note": "Glass of water first."
-    },
-    {
-     "s": "07:00",
-     "e": "09:30",
+     "s": "10:00",
+     "e": "11:30",
      "k": "study",
      "p": "p1",
      "tids": [
-      "p1c1~what-an-accounting-standard-is",
-      "p1c1~objectives",
-      "p1c1~benefits",
-      "p1c1~limitations",
-      "p1c1~standard-setting-bodies-in-india",
-      "p1c1~standard-setting-process-icai"
+      "p1c7~as-11-effects-of-changes-in-foreign-exchange-rat",
+      "p1c5~as-19-leases"
      ],
-     "note": "Learn the four aspects of an AS: recognition, measurement, presentation, disclosure. Write the 9 steps of the standard-setting process from memory at the end."
+     "note": "10:00-10:40 AS 11 transactions: spot rate on the day, monetary items to the closing rate at year end, differences to P&L. Do one purchase/sale/loan sum with three rates and journal entries.\n10:40-11:00 Forward contracts: hedging (amortise the premium) vs speculation. One short sum.\n11:00-11:05 Integral vs non-integral: just the rule (FCTR).\n11:05-11:30 AS 19: five signs of a finance lease; lessee finance lease sum (lower of FV and PV of MLP, schedule, depreciation); short note operating vs finance lease."
     },
     {
-     "s": "09:30",
-     "e": "10:00",
-     "k": "brk",
-     "title": "Breakfast break"
-    },
-    {
-     "s": "10:00",
-     "e": "12:00",
+     "s": "11:30",
+     "e": "12:30",
      "k": "study",
      "p": "p2",
      "tids": [
-      "p2c1~nature-of-a-company",
-      "p2c1~lifting-the-corporate-veil",
-      "p2c1~classes-by-liability",
-      "p2c1~classes-by-members-and-capital"
+      "p2c6~meaning-of-charge-section-2-16",
+      "p2c6~duty-to-register-section-77",
+      "p2c6~registration-by-the-charge-holder-section-78",
+      "p2c6~constructive-notice-section-80",
+      "p2c6~satisfaction-sections-82-and-83",
+      "p2c6~penalties-and-rectification",
+      "p2c2~doctrines",
+      "p2c2~registered-office-section-12-and-alterations"
      ],
-     "note": "Make a table: type of company, section number, minimum and maximum members. Learn the case names for lifting the veil."
+     "note": "11:30-12:05 Ch 6: section 77 time limits (30 days; 60 with additional fees; further 60 with ad valorem fees); effect of non-registration 77(3) and 77(4), the most asked; then sections 78, 82-83, 80, 87 and fixed vs floating.\n12:05-12:30 Ch 2: indoor management (Turquand and exceptions), ultra vires (Ashbury), shifting the registered office."
     },
     {
-     "s": "12:00",
-     "e": "13:00",
+     "s": "12:30",
+     "e": "13:30",
+     "k": "study",
+     "p": "p6",
+     "tids": [
+      "p6c7~capital-budgeting",
+      "p6c7~estimating-relevant-cash-flows",
+      "p6c7~non-discounting-techniques",
+      "p6c7~discounting-techniques",
+      "p6c7~npv-vs-irr-conflict"
+     ],
+     "note": "10 min relevant cash flows (ignore sunk cost; include opportunity cost and working capital; leave out interest).\n25 min one full project appraisal sum: after-tax cash flow table, payback, NPV, PI, decision.\n15 min IRR by interpolation.\n10 min NPV vs IRR conflict."
+    },
+    {
+     "s": "13:30",
+     "e": "14:15",
      "k": "brk",
      "title": "Lunch"
     },
     {
-     "s": "13:00",
-     "e": "15:30",
+     "s": "14:15",
+     "e": "15:15",
      "k": "study",
-     "p": "p3",
+     "p": "p4",
      "tids": [
-      "p3c1~framework-of-income-tax-law",
-      "p3c1~charge-of-tax-section-4",
-      "p3c1~tax-year-section-3",
-      "p3c1~person-section-2-77",
-      "p3c1~assessee-section-2-11",
-      "p3c1~income-section-2-49",
-      "p3c1~agricultural-income-section-2-5"
+      "p4c2~material-control-and-its-documents",
+      "p4c2~valuing-material-received",
+      "p4c2~economic-order-quantity-eoq",
+      "p4c2~stock-levels",
+      "p4c2~selective-control-techniques",
+      "p4c2~pricing-material-issues"
      ],
-     "note": "This is the new Income-tax Act, 2025, so learn the new section numbers: 2(77) person, 2(11) assessee, 2(49) income, 2(5) agricultural income, 3 tax year, 4 charge of tax."
+     "note": "15 min EOQ = √(2AO/C) and the quantity discount sum.\n15 min stock levels: write all five formulas first (re-order, minimum, maximum, average, danger).\n20 min one stores ledger under FIFO and weighted average.\n10 min cost per unit from an invoice (trade discount off, cash discount ignored); ABC if time."
     },
     {
-     "s": "15:30",
-     "e": "15:45",
-     "k": "brk",
-     "title": "Tea break"
+     "s": "15:15",
+     "e": "16:15",
+     "k": "study",
+     "p": "p5",
+     "tids": [
+      "p5c6~the-experienced-auditor-test",
+      "p5c6~ownership-and-custody",
+      "p5c6~assembly-of-the-final-audit-file",
+      "p5c6~permanent-and-current-files",
+      "p5c7~subsequent-events-sa-560",
+      "p5c7~going-concern-sa-570"
+     ],
+     "note": "15:15-15:35 Revise Ch 6: write from memory, then check: experienced auditor test, ownership of working papers, assembly 60 days, retention 7 years, permanent vs current file.\n15:35-16:15 Start Ch 7: SA 560 adjusting vs non-adjusting and the three periods; SA 570 going concern indicators."
     },
     {
-     "s": "15:45",
+     "s": "16:15",
      "e": "16:45",
-     "k": "prac",
-     "title": "Written answers: the three questions under Written questions",
-     "note": "Write on paper as in the exam, then open the model answer and mark yourself."
+     "k": "study",
+     "p": "p6",
+     "tids": [
+      "p6c10~strategic-intent",
+      "p6c10~levels-of-strategy",
+      "p6c10~business-policy-and-strategy",
+      "p6c10~strategic-management"
+     ],
+     "note": "Vision vs mission (write one answer); levels of strategy; strategy is partly proactive, partly reactive; importance and limitations."
     },
     {
      "s": "16:45",
-     "e": "17:30",
+     "e": "17:00",
      "k": "test",
-     "title": "Today's test: 22 MCQs on today's topics",
-     "note": "Press Start today's test. Read the explanation for every wrong answer."
-    },
-    {
-     "s": "17:30",
-     "e": "18:00",
-     "k": "wrap",
-     "title": "Revise the day and send remarks to Kristen",
-     "note": "Which topic was hardest? Anything you want to change tomorrow?"
+     "title": "Today's test and remarks to Kristen",
+     "note": "Take the 22 MCQs, then write three lines per paper from memory and send remarks. The four written questions can be done tonight on paper."
     }
    ],
    "mcq": [
     {
      "p": "p1",
-     "q": "An Accounting Standard covers four aspects of a transaction or event. Which of these is NOT one of them?",
+     "q": "Under AS 11, which item is restated at the closing rate at the year end?",
      "options": [
-      "Recognition",
-      "Measurement",
-      "Taxation",
-      "Disclosure"
+      "Inventory bought from a foreign supplier",
+      "Machinery imported during the year",
+      "A trade payable to a foreign supplier, still unpaid",
+      "Equity share capital"
      ],
      "answer": 2,
-     "why": "The four aspects are recognition, measurement, presentation and disclosure. Tax is not one of them."
+     "why": "Only monetary items (receivables, payables, loans, cash) go to the closing rate. Inventory and machinery at historical cost stay at the transaction-date rate."
     },
     {
      "p": "p1",
-     "q": "Under AS 2, which cost formula for inventories is NOT allowed?",
+     "q": "A forward contract is taken to hedge an existing foreign currency payable. How is the premium on the contract treated under AS 11?",
      "options": [
-      "FIFO",
-      "Weighted average",
-      "LIFO",
-      "Specific identification, for items that are not interchangeable"
+      "Charged fully to P&L in the year the contract is taken",
+      "Amortised as expense or income over the life of the contract",
+      "Added to the cost of the asset bought",
+      "Ignored until the contract is settled"
+     ],
+     "answer": 1,
+     "why": "For a hedging forward contract, the premium or discount is amortised over the life of the contract."
+    },
+    {
+     "p": "p1",
+     "q": "Exchange differences on translating a non-integral foreign operation go to:",
+     "options": [
+      "Profit and loss account",
+      "Foreign currency translation reserve, until disposal",
+      "Capital reserve",
+      "Cost of fixed assets"
+     ],
+     "answer": 1,
+     "why": "Non-integral: assets and liabilities at the closing rate, and the differences accumulate in a foreign currency translation reserve until the operation is disposed of."
+    },
+    {
+     "p": "p1",
+     "q": "In the lessee's books, an asset taken on a finance lease is recorded at:",
+     "options": [
+      "Fair value of the asset",
+      "Total of the minimum lease payments",
+      "Lower of fair value and present value of minimum lease payments",
+      "Present value of the lease rentals at the bank rate, always"
      ],
      "answer": 2,
-     "why": "AS 2 removes LIFO as an option. This is a standard example of how AS reduce alternatives."
+     "why": "AS 19: the asset and the liability are recorded at the lower of fair value and the PV of the minimum lease payments."
     },
     {
      "p": "p1",
-     "q": "A statute requires an accounting treatment that differs from an Accounting Standard. Which one prevails?",
+     "q": "Which of these does NOT point to a finance lease under AS 19?",
      "options": [
-      "The Accounting Standard",
-      "The statute",
-      "Whichever shows higher profit",
-      "The auditor decides"
-     ],
-     "answer": 1,
-     "why": "A standard cannot override the law. This is one of the limitations of Accounting Standards."
-    },
-    {
-     "p": "p1",
-     "q": "Under section 133 of the Companies Act, 2013, who prescribes the accounting standards for companies?",
-     "options": [
-      "The Council of the ICAI",
-      "The NFRA, on its own",
-      "The Central Government, as recommended by the ICAI after consulting the NFRA",
-      "SEBI"
+      "Ownership passes to the lessee at the end",
+      "The lessee has a bargain purchase option",
+      "The lease term is a small part of the asset's useful life",
+      "The asset is so specialised that only the lessee can use it"
      ],
      "answer": 2,
-     "why": "The Central Government prescribes the standards recommended by the ICAI, after consulting the National Financial Reporting Authority."
-    },
-    {
-     "p": "p1",
-     "q": "In which year did the ICAI set up its Accounting Standards Board?",
-     "options": [
-      "1949",
-      "1977",
-      "2013",
-      "2021"
-     ],
-     "answer": 1,
-     "why": "The ASB was set up in 1977 to formulate Accounting Standards."
-    },
-    {
-     "p": "p1",
-     "q": "In the ICAI standard-setting process, which document is issued for public comment?",
-     "options": [
-      "The preliminary draft",
-      "The Exposure Draft",
-      "The final standard",
-      "The study group report"
-     ],
-     "answer": 1,
-     "why": "The ASB finalises an Exposure Draft and issues it for public comment before the Council issues the standard."
-    },
-    {
-     "p": "p1",
-     "q": "How many standards do the Companies (Accounting Standards) Rules, 2021 notify?",
-     "options": [
-      "29",
-      "27",
-      "32",
-      "25"
-     ],
-     "answer": 1,
-     "why": "They notify 27 standards, numbered AS 1 to AS 29. AS 6 and AS 8 were withdrawn and merged into AS 10 and AS 26."
+     "why": "A finance lease usually covers the major part of the asset's life. A short term relative to useful life points to an operating lease."
     },
     {
      "p": "p2",
-     "q": "A company carries on even after all its first members have died. Which feature is this?",
+     "q": "Within how many days of creation must a company normally file the particulars of a charge with the Registrar?",
      "options": [
-      "Limited liability",
-      "Perpetual succession",
-      "Transferable shares",
-      "Common seal"
+      "15 days",
+      "30 days",
+      "60 days",
+      "90 days"
      ],
      "answer": 1,
-     "why": "Perpetual succession: the company continues despite changes in its membership."
+     "why": "Section 77: within 30 days. The Registrar may allow up to 60 days with additional fees, and then a further 60 days with ad valorem fees, on sufficient cause."
     },
     {
      "p": "p2",
-     "q": "Why was the corporate veil lifted in Gilford Motor Co v Horne?",
+     "q": "A bank did not register its charge, and the company is now being wound up. The bank:",
      "options": [
-      "Enemy character",
-      "The company was a sham formed to break a non-compete promise",
-      "Tax evasion",
-      "A misstatement in the prospectus"
+      "Keeps its security, as the charge was created validly",
+      "Ranks as an unsecured creditor, but its debt is still payable",
+      "Loses both the security and the debt",
+      "Gets paid before all other creditors"
      ],
      "answer": 1,
-     "why": "Horne formed a company to get around his non-compete covenant. The court treated it as a sham."
+     "why": "Sections 77(3) and 77(4): the unregistered charge is ignored by the liquidator and other creditors, but the debt itself survives."
     },
     {
      "p": "p2",
-     "q": "Under section 3A, members fall below the minimum and the business carries on. After how long does every member who knows of it become severally liable for debts contracted after that period?",
+     "q": "An outsider dealing with a company in good faith may assume that its internal procedures were followed. This is the:",
      "options": [
-      "3 months",
-      "6 months",
-      "1 year",
-      "30 days"
-     ],
-     "answer": 1,
-     "why": "Section 3A: more than six months. Liability is for debts contracted after those six months."
-    },
-    {
-     "p": "p2",
-     "q": "What is the maximum number of members of a private company, leaving out employee members and ex-employees who joined while employed?",
-     "options": [
-      "50",
-      "100",
-      "200",
-      "There is no limit"
+      "Doctrine of constructive notice",
+      "Doctrine of ultra vires",
+      "Doctrine of indoor management (Turquand rule)",
+      "Rule in Salomon's case"
      ],
      "answer": 2,
-     "why": "Section 2(68) limits a private company to 200 members. Joint holders count as one."
+     "why": "The Turquand rule (indoor management) protects outsiders from internal irregularities they could not know about."
     },
     {
      "p": "p2",
-     "q": "A private company is a subsidiary of a public company. What is it treated as?",
+     "q": "A company makes a contract beyond the objects in its memorandum. The contract is:",
      "options": [
-      "Still a private company",
-      "A public company",
-      "A small company",
-      "A One Person Company"
-     ],
-     "answer": 1,
-     "why": "A private company that is a subsidiary of a public company is deemed to be a public company."
-    },
-    {
-     "p": "p2",
-     "q": "Who can be the member of a One Person Company?",
-     "options": [
-      "A company",
-      "A minor",
-      "A natural person who is an Indian citizen and resident in India",
-      "A foreign citizen living in India"
+      "Valid if the board approves it",
+      "Valid if all members ratify it later",
+      "Void and cannot be ratified even by all members",
+      "Voidable at the option of the other party"
      ],
      "answer": 2,
-     "why": "The member of an OPC must be a natural person, an Indian citizen and resident in India. A minor cannot be a member or a nominee."
+     "why": "Ashbury Railway Carriage v Riche: an act ultra vires the memorandum is void and cannot be ratified."
     },
     {
-     "p": "p2",
-     "q": "When is the liability of the members of an unlimited company enforced?",
+     "p": "p6",
+     "q": "Which of these is NOT a relevant cash flow in a capital budgeting decision?",
      "options": [
-      "At any time, by creditors directly",
-      "Only on winding up, through the liquidator",
-      "Never",
-      "Only up to the share capital"
+      "Working capital released at the end of the project",
+      "Rent the firm gives up by using its own building (opportunity cost)",
+      "Survey fee already paid last year (sunk cost)",
+      "Tax saved on depreciation"
+     ],
+     "answer": 2,
+     "why": "Sunk costs are already spent whatever the decision, so they are ignored."
+    },
+    {
+     "p": "p6",
+     "q": "The internal rate of return (IRR) is the discount rate at which:",
+     "options": [
+      "NPV is highest",
+      "NPV is zero",
+      "Payback equals project life",
+      "PI equals zero"
      ],
      "answer": 1,
-     "why": "The liability has no limit, but it is enforced only on winding up, through the liquidator."
+     "why": "IRR is the rate that makes the PV of inflows equal to the PV of outflows, so NPV is zero."
     },
     {
-     "p": "p3",
-     "q": "What is a \"tax year\" under the Income-tax Act, 2025?",
+     "p": "p6",
+     "q": "Two mutually exclusive projects rank differently by NPV and by IRR. Which should be chosen?",
      "options": [
-      "The calendar year",
-      "The 12-month financial year starting on 1st April",
-      "The assessment year",
-      "Any 12 months the assessee chooses"
+      "The one with the higher IRR",
+      "The one with the higher NPV",
+      "The one with the shorter payback",
+      "Either; the methods are equal"
      ],
      "answer": 1,
-     "why": "Section 3: the tax year is the financial year from 1st April. Tax year 2026-27 runs from 1.4.2026 to 31.3.2027."
+     "why": "NPV measures the actual increase in wealth, so it prevails when the two methods conflict."
     },
     {
-     "p": "p3",
-     "q": "A new business is set up on 1st November 2026. What is its first tax year?",
+     "p": "p6",
+     "q": "A project's profitability index (PI) is 1.15. This means:",
      "options": [
-      "1.4.2026 to 31.3.2027",
-      "1.11.2026 to 31.3.2027",
-      "1.11.2026 to 31.10.2027",
-      "1.4.2027 to 31.3.2028"
+      "NPV is negative",
+      "NPV is positive; accept the project",
+      "IRR is 15%",
+      "Payback is 1.15 years"
      ],
      "answer": 1,
-     "why": "For a new business, the first tax year starts on the day it is set up and ends on the following 31st March."
+     "why": "PI = PV of inflows / PV of outflows. A PI above 1 means NPV is positive."
     },
     {
-     "p": "p3",
-     "q": "Which of these is NOT a separate \"person\" under section 2(77)?",
+     "p": "p4",
+     "q": "The Economic Order Quantity is:",
      "options": [
-      "A minor",
-      "A deity",
-      "A partnership firm",
-      "A sole proprietorship business"
+      "√(2AO / C)",
+      "2AO / C",
+      "√(AC / 2O)",
+      "A × O / C"
      ],
-     "answer": 3,
-     "why": "A sole proprietorship is not a person of its own. The individual who owns it is the person."
+     "answer": 0,
+     "why": "EOQ = √(2AO/C): A = annual usage, O = ordering cost per order, C = carrying cost per unit per year."
     },
     {
-     "p": "p3",
-     "q": "\"Every assessee is a person.\" Which statement goes with it?",
+     "p": "p4",
+     "q": "Re-order level is calculated as:",
      "options": [
-      "Every person is an assessee",
-      "Not every person is an assessee",
-      "An assessee need not be a person",
-      "Only companies are assessees"
-     ],
-     "answer": 1,
-     "why": "An assessee is a person by whom tax or another sum is payable. A person with nothing payable and no proceedings is not an assessee."
-    },
-    {
-     "p": "p3",
-     "q": "An employer fails to deduct tax at source. What is the employer for that sum?",
-     "options": [
-      "A deemed assessee",
-      "An assessee-in-default",
-      "Not an assessee",
-      "An HUF"
+      "Average usage × average lead time",
+      "Maximum usage × maximum lead time",
+      "Minimum usage × minimum lead time",
+      "Maximum level − minimum level"
      ],
      "answer": 1,
-     "why": "A person who fails to deduct or pay tax at source is an assessee-in-default."
+     "why": "Re-order level = maximum usage × maximum lead time, so stock does not run out in the worst case."
     },
     {
-     "p": "p3",
-     "q": "Income earned from an illegal activity is:",
+     "p": "p4",
+     "q": "In computing the cost of material from a supplier's invoice:",
      "options": [
-      "Exempt",
-      "Taxable",
-      "Taxable only above Rs 1 lakh",
-      "Taxable only if received in cash"
+      "Both trade and cash discount are deducted",
+      "Trade discount is deducted; cash discount is ignored",
+      "Cash discount is deducted; trade discount is ignored",
+      "Neither discount is considered"
      ],
      "answer": 1,
-     "why": "Income is taxed whether it is legal or illegal, and whether it is received in cash or in kind."
+     "why": "Trade discount reduces the price. Cash discount is a finance item, so it is ignored in material cost."
     },
     {
-     "p": "p3",
-     "q": "A tenant farms land in India and sells the crop. What is this income?",
+     "p": "p4",
+     "q": "In ABC analysis, \"A\" items are usually:",
      "options": [
-      "Business income",
-      "Agricultural income, which is exempt",
-      "Income from other sources",
-      "Taxable, because he does not own the land"
+      "Many items with low value",
+      "Few items with high value, under strict control",
+      "Items with no value",
+      "Items bought only once"
      ],
      "answer": 1,
-     "why": "Owning the land is not needed. Rent, revenue or income from agriculture on land in India is agricultural income."
+     "why": "A items are a small share of items but a large share of value, so they get the tightest control."
     },
     {
-     "p": "p3",
-     "q": "A company earns only agricultural income and pays a dividend. For the shareholder the dividend is:",
+     "p": "p5",
+     "q": "Under ICAI's framework, the final audit file is ordinarily assembled within:",
      "options": [
-      "Agricultural income",
-      "Not agricultural income",
-      "Half agricultural income",
-      "Always exempt"
+      "15 days of the report date",
+      "30 days of the report date",
+      "60 days of the report date",
+      "7 years of the report date"
+     ],
+     "answer": 2,
+     "why": "Assembly is an administrative process completed ordinarily within 60 days after the date of the auditor's report. Retention is ordinarily 7 years."
+    },
+    {
+     "p": "p5",
+     "q": "Audit working papers are the property of:",
+     "options": [
+      "The client company",
+      "The auditor",
+      "The shareholders",
+      "The Registrar of Companies"
      ],
      "answer": 1,
-     "why": "The dividend is not agricultural income in the shareholder's hands."
+     "why": "Working papers belong to the auditor, who may share parts of them at their discretion while keeping client information confidential."
+    },
+    {
+     "p": "p5",
+     "q": "After the balance sheet date, a debtor who was already in trouble at year end goes bankrupt. Under SA 560 this is:",
+     "options": [
+      "A non-adjusting event; disclose only",
+      "An adjusting event; adjust the provision",
+      "Not relevant to the audit",
+      "A going concern issue only"
+     ],
+     "answer": 1,
+     "why": "It gives evidence of a condition that existed at the balance sheet date, so it is an adjusting event."
+    },
+    {
+     "p": "p6",
+     "q": "\"What do we want to become in the future?\" is answered by the company's:",
+     "options": [
+      "Mission",
+      "Vision",
+      "Objectives",
+      "Business definition"
+     ],
+     "answer": 1,
+     "why": "Vision is the future picture the company aspires to. Mission states its present purpose: who it serves and how."
+    },
+    {
+     "p": "p6",
+     "q": "Deciding which industries or markets the company should be in is a:",
+     "options": [
+      "Functional-level strategy",
+      "Business-level strategy",
+      "Corporate-level strategy",
+      "Operational plan"
+     ],
+     "answer": 2,
+     "why": "Corporate-level strategy decides the scope of the whole firm: which businesses to be in."
     }
    ],
    "wr": [
     {
      "p": "p1",
      "marks": 4,
-     "q": "What is an Accounting Standard? State its objectives and any two limitations.",
-     "a": "An Accounting Standard is a written policy document issued by an expert accounting body (or by the Government or a regulator) covering the recognition, measurement, presentation and disclosure of transactions and events in financial statements.\n\nObjectives:\n- remove or reduce the variety of accounting treatments, as far as practical;\n- make financial statements comparable, reliable and credible;\n- require disclosures beyond what the law asks for.\n\nLimitations (any two):\n- choosing between alternative methods is still hard, as a standard often allows more than one;\n- standards are rigid and slow to change, so they cannot fit every situation;\n- a standard cannot override the law: where a statute requires a different treatment, the statute prevails."
+     "q": "Distinguish between a finance lease and an operating lease under AS 19, and state how a lessee accounts for each.",
+     "a": "Finance lease: transfers substantially all the risks and rewards of ownership to the lessee. Signs: ownership passes at the end; a bargain purchase option; the lease term covers the major part of the asset's life; the PV of minimum lease payments is substantially all of the fair value; the asset is specialised.\nOperating lease: any lease that is not a finance lease; risks and rewards stay with the lessor.\n\nLessee accounting:\n- Finance lease: recognise the asset and a liability at the lower of fair value and the PV of minimum lease payments. Split each payment into a finance charge (at a constant rate on the outstanding liability) and a reduction of the liability. Depreciate the asset.\n- Operating lease: charge the lease rent to P&L on a straight-line basis over the lease term, unless another systematic basis is more representative."
     },
     {
      "p": "p2",
-     "marks": 5,
-     "q": "Explain \"lifting the corporate veil\". Give two judicial grounds and two statutory grounds on which the veil is lifted.",
-     "a": "A company is a legal person separate from its members (Salomon v Salomon). Lifting the veil means the court or the law looks behind the company to the people who control it, when the company form is misused.\n\nJudicial grounds (any two): fraud or improper conduct; a sham company formed to evade an obligation (Gilford Motor Co v Horne, formed to break a non-compete); enemy character (Daimler Co v Continental Tyre); tax evasion; the company acting as an agent; public policy.\n\nStatutory grounds (any two): sections 34 and 35, misstatement in a prospectus; section 339, fraudulent conduct of business; section 7(7), fraud at incorporation; section 3A, members below the minimum for more than six months, so every member who knows is severally liable for debts contracted after the six months."
+     "marks": 4,
+     "q": "ABC Bank lent money to X Ltd against a charge on its plant, but the charge was never registered. X Ltd is now being wound up. Advise the bank, with reference to the Companies Act, 2013.",
+     "a": "Section 77 requires a company to register a charge with the Registrar within 30 days of creation; the Registrar may allow up to 60 days with additional fees, and a further 60 days with ad valorem fees, on sufficient cause.\n\nSection 77(3): a charge that is not registered is not taken into account by the liquidator or any creditor. So in the winding up, the bank cannot enforce its security on the plant and ranks as an unsecured creditor.\n\nSection 77(4): this does not affect the debt itself. The money lent remains payable, and the bank can prove for it as an unsecured creditor.\n\nConclusion: the bank loses its security, not its debt."
     },
     {
-     "p": "p3",
+     "p": "p5",
      "marks": 4,
-     "q": "Explain the term \"tax year\" under the Income-tax Act, 2025. Income of a tax year is normally assessed after the year ends. Name any three cases where it is assessed in the same tax year.",
-     "a": "Under section 3, the tax year is the 12-month financial year starting on 1st April; tax year 2026-27 runs from 1.4.2026 to 31.3.2027. For a new business, profession or source of income, the first tax year starts on the date it is set up or comes into existence and ends on the following 31st March.\n\nIncome is normally assessed after the tax year ends. It is assessed in the same tax year, to protect revenue, in these cases (any three):\n1. shipping business of a non-resident (section 316);\n2. persons leaving India (section 317);\n3. an AOP, BOI or artificial juridical person formed for a particular event or purpose (section 318);\n4. persons likely to transfer property to avoid tax (section 319);\n5. discontinued business (section 320)."
+     "q": "After the audit report is signed, a partner wants to remove some working papers from the audit file and replace them. Comment, with reference to SA 230.",
+     "a": "SA 230 requires the auditor to assemble the final audit file on a timely basis after the date of the auditor's report; under ICAI's quality control framework this is ordinarily within 60 days. Assembly is an administrative process (deleting superseded drafts, sorting, cross-referencing, signing off checklists). It does not involve new audit procedures or new conclusions.\n\nAfter assembly, the auditor must not delete or discard documentation before the end of the retention period, ordinarily 7 years from the date of the report.\n\nIf changes or additions are needed after assembly, the auditor must document the specific reasons, and who made and reviewed them and when.\n\nSo the partner may not remove or replace papers after assembly. Any addition must be documented with reasons, and nothing may be deleted."
+    },
+    {
+     "p": "p6",
+     "marks": 4,
+     "q": "Distinguish between vision and mission, with an example of each.",
+     "a": "Vision: what the company wants to become in the long-term future; an inspiring, broad picture of its aspired position. It answers \"where are we going?\". Example: \"To be the most trusted name in affordable healthcare across India.\"\n\nMission: the company's present purpose: who it serves, what it offers and how. It answers \"what business are we in, and why do we exist?\". Example: \"We make quality medicines affordable for every family through efficient manufacturing and wide distribution.\"\n\nDifferences:\n1. Future vs present: vision looks ahead; mission describes the current purpose.\n2. Inspire vs define: vision motivates; mission defines the scope and direction of the business.\n3. Broad vs specific: vision is broad and long term; mission is more specific about customers, products and values.\n4. Vision rarely changes; mission may be revised as the business changes."
     }
    ],
    "files": []
