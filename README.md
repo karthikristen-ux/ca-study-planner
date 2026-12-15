@@ -17,6 +17,8 @@ Without the API key the planner, syllabus, dartboard, timer, flashcards and test
 
 There is no server database. Plans and notes travel as links and as one file in this repo.
 
+**Invite.** In Settings, Your mentor, the student types the mentor's name and taps Invite your mentor. The mentor gets a WhatsApp message with a link (`#inv=...`) that carries her name, exam date and progress. Opening it shows "<name> invited you to be a mentor" with Mentor already chosen; after making a mentor password, the Mentor inbox shows a Your student card. The mentor's name replaces "Kristen" across the app.
+
 **Student to mentor.** Her remarks, subsection changes, "Ask Kristen" requests and shared files collect on her device. "Send to Kristen" turns them into a short readable message with a link (`#tok=...`). She sends it on WhatsApp; Kristen taps the link (or pastes it on the Mentor page) and it lands in his inbox.
 
 **Sign-in.** The app opens on a sign-in screen: choose Student or Mentor and enter the password (the first time, make one). Someone who already used the app sees an Update screen listing what is new, then makes a password; nothing they did is lost. Passwords are stored as hashes in that browser only, so each device has its own; they lock the app on that device and are not accounts. "Forgot password?" resets the password and keeps the data. Settings, Account has Change password and Sign out.

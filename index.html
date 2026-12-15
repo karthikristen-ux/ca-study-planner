@@ -1144,7 +1144,7 @@ function vSyllabus(){
   const p=paper(sylP)||S.syl[0];sylP=p.id;
   const total=p.ch.length;const counts=ROUNDS.map(([k])=>p.ch.filter(c=>S.prog[c.id]&&S.prog[c.id][k]).length);
   const allOpen=p.ch.length>0&&p.ch.every(c=>sylOpen.has(c.id));
-  return `<div class="head"><div><h1>Syllabus</h1><p class="sub">Every chapter, crossed off once per round. Tap a square when a round is done. Open Subsections under a chapter to tick each topic, or add your own. Edit chapters lets you rename or hide them, and the changes go to Kristen with your next message.</p></div><button class="btn sm" id="sylEd">${sylEdit?'Done editing':'Edit chapters'}</button></div>
+  return `<div class="head"><div><h1>Syllabus</h1><p class="sub">Every chapter, crossed off once per round. Tap a square when a round is done. Open Subsections under a chapter to tick each topic, or add your own. Edit chapters lets you rename or hide them, and the changes go to ${esc(kName())} with your next message.</p></div><button class="btn sm" id="sylEd">${sylEdit?'Done editing':'Edit chapters'}</button></div>
   <div class="chips">${S.syl.map(x=>`<button class="chip" style="--pc:${pcol(x.id)}" aria-pressed="${x.id===p.id}" data-sylp="${x.id}"><i></i>${esc(x.short)} <span class="num">${paperPct(x)}%</span></button>`).join('')}</div>
   <section class="card" style="margin-top:16px;--pc:${pcol(p.id)}"><div class="row sp"><h2>${esc(p.name)}</h2><span class="sub">Group ${p.g===1?'I':'II'}</span></div>
    <div class="row sp sycnt"><div class="row" style="gap:16px">${ROUNDS.map(([k,l],i)=>`<span class="sub">${l} <span class="num">${counts[i]}/${total}</span></span>`).join('')}</div><button type="button" class="btn sm ghost" id="sylAll">${allOpen?'Hide all subsections':'Show all subsections'}</button></div>
@@ -1251,11 +1251,11 @@ function vLibrary(){
   const m=MATS.find(x=>x.id===libSel);
   return `<div class="head"><div><h1>Library</h1><p class="sub">Add your own notes and study material, then learn from it: a summary, a quiz, or questions answered from the text.</p></div></div>
   <div class="grid g2">
-   <section class="card"><h2>Add material</h2><p class="sub">Any PDF or .txt file. Every PDF is saved here and opens offline, and you can send it to Kristen. PDFs with selectable text can also be summarised and quizzed; scanned pages open as a file only.</p>
+   <section class="card"><h2>Add material</h2><p class="sub">Any PDF or .txt file. Every PDF is saved here and opens offline, and you can send it to ${esc(kName())}. PDFs with selectable text can also be summarised and quizzed; scanned pages open as a file only.</p>
      <div class="row" style="margin-top:10px"><input type="file" id="file" accept=".pdf,.txt,.md,text/plain,application/pdf" multiple style="flex:1"></div>
      <details style="margin-top:12px"><summary>Or paste notes</summary><input id="pName" placeholder="Title, e.g. AS 10 class notes" style="width:100%;margin:8px 0"><textarea id="pText" placeholder="Paste your notes here"></textarea><button class="btn" id="pAdd" style="margin-top:8px">Save notes</button></details>
      <p class="note-ai">Files stay in this browser on this device. They are sent to Claude only when you press Summarise, Quiz me or ask a question.</p></section>
-   <section class="card"><h2>Your material</h2>${MATS.length?`<div class="list">${MATS.map(x=>`<div class="it"><div class="t"><span>${esc(x.name)}</span><small class="num">${x.text.length>=40?Math.round(x.text.length/1000)+'k characters':'File only'}</small></div>${x.blob?`<button class="btn sm ghost" data-matopen="${x.id}">View</button>`:''}<button class="btn sm ghost" data-matk="${x.id}">To Kristen</button>${x.text.length>=40?`<button class="btn sm ${x.id===libSel?'pri':''}" data-mat="${x.id}">${x.id===libSel?'Open':'Study'}</button>`:''}<button class="x" data-delmat="${x.id}" aria-label="Remove">&times;</button></div>`).join('')}</div>`:'<p class="empty">Nothing uploaded yet.</p>'}</section>
+   <section class="card"><h2>Your material</h2>${MATS.length?`<div class="list">${MATS.map(x=>`<div class="it"><div class="t"><span>${esc(x.name)}</span><small class="num">${x.text.length>=40?Math.round(x.text.length/1000)+'k characters':'File only'}</small></div>${x.blob?`<button class="btn sm ghost" data-matopen="${x.id}">View</button>`:''}<button class="btn sm ghost" data-matk="${x.id}">To ${esc(kName())}</button>${x.text.length>=40?`<button class="btn sm ${x.id===libSel?'pri':''}" data-mat="${x.id}">${x.id===libSel?'Open':'Study'}</button>`:''}<button class="x" data-delmat="${x.id}" aria-label="Remove">&times;</button></div>`).join('')}</div>`:'<p class="empty">Nothing uploaded yet.</p>'}</section>
   </div>
   ${m?`<section class="card" style="margin-top:16px"><div class="row sp"><h2>${esc(m.name)}</h2><div class="row"><button class="btn" id="mSum" ${libBusy||!sample?'disabled':''}>Summarise</button><button class="btn" id="mQuiz" ${libBusy||!sample?'disabled':''}>Quiz me</button><button class="btn" id="mCards" ${libBusy||!sample?'disabled':''}>Make flashcards</button></div></div>
     ${sample?'':`<p class="sub">${AI_OFF}</p>`}
@@ -1276,7 +1276,7 @@ function bindLibrary(){
   $('#pAdd').onclick=async()=>{const t=$('#pText').value.trim();if(t.length<20)return toast('Paste some notes first');await tx('readwrite',s=>s.put({id:uid(),name:$('#pName').value.trim()||'Pasted notes',text:t,added:Date.now()}));await loadMats();toast('Saved');render()};
   $$('[data-mat]').forEach(b=>b.onclick=()=>{libSel=b.dataset.mat;libOut='';quiz=null;render()});
   $$('[data-matopen]').forEach(b=>b.onclick=()=>{const m=MATS.find(x=>x.id===b.dataset.matopen);if(!m||!m.blob)return;const u=URL.createObjectURL(m.blob);if(!window.open(u,'_blank'))location.href=u;setTimeout(()=>URL.revokeObjectURL(u),6e4)});
-  $$('[data-matk]').forEach(b=>b.onclick=async()=>{const m=MATS.find(x=>x.id===b.dataset.matk);if(!m)return;if(m.blob&&navigator.canShare){const f=new File([m.blob],m.name,{type:m.blob.type||'application/pdf'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:m.name,text:'For Kristen: '+m.name});toast('Sent');return}catch(e){if(e&&e.name==='AbortError')return}}}kNote('file',{name:m.name,text:(m.text||'').slice(0,6000)});toast(m.text.length>=40?'The text is added to your message for Kristen. Send it from Today.':'Added to your message. Send the file itself on WhatsApp.')});
+  $$('[data-matk]').forEach(b=>b.onclick=async()=>{const m=MATS.find(x=>x.id===b.dataset.matk);if(!m)return;if(m.blob&&navigator.canShare){const f=new File([m.blob],m.name,{type:m.blob.type||'application/pdf'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:m.name,text:'For '+kName()+': '+m.name});toast('Sent');return}catch(e){if(e&&e.name==='AbortError')return}}}kNote('file',{name:m.name,text:(m.text||'').slice(0,6000)});toast(m.text.length>=40?'The text is added to your message for '+kName()+'. Send it from Today.':'Added to your message. Send the file itself on WhatsApp.')});
   $$('[data-delmat]').forEach(b=>b.onclick=async()=>{await tx('readwrite',s=>s.delete(b.dataset.delmat));if(libSel===b.dataset.delmat)libSel=null;await loadMats();render()});
   const m=MATS.find(x=>x.id===libSel);if(!m)return;
   const live=t=>{libOut=t;const o=$('#libOut');if(o){o.style.display='';o.textContent=t}};
@@ -2028,7 +2028,7 @@ function vPrefs(){
   <section class="card" style="margin-top:16px"><h2>Target marks per paper</h2><p class="sub">These show on the dartboard and in Tests. A different target for each paper is normal.</p>
     <div class="row" style="margin-top:10px">${S.syl.map(p=>`<label class="f" style="flex:1 1 90px"><span class="chip" style="--pc:${pcol(p.id)}"><i></i>${esc(p.short)}</span><input type="number" min="40" max="100" data-target="${p.id}" value="${esc(s.targets[p.id])}"></label>`).join('')}</div></section>
   ${remote?`<section class="card" style="margin-top:16px"><h2>Tutor access code</h2><p class="sub">Only needed if the site owner set one.</p><input id="sCode" type="password" autocomplete="off" placeholder="Access code" style="margin-top:8px;width:min(320px,100%)"></section>`:''}
-  ${acctCard()}<section class="card" style="margin-top:16px"><h2>Mentor</h2><p class="sub">Kristen plans your days from the mentor side of this app. ${mRole()?'This device is signed in as the mentor.':'To use it, sign out and sign in as Mentor.'}</p>${mRole()?'<button class="btn" data-go="mentor" style="margin-top:8px">Open the mentor page</button>':''}</section>
+  ${acctCard()}<section class="card" style="margin-top:16px"><h2>Mentor</h2><p class="sub">${esc(kName())} plans your days from the mentor side of this app. ${mRole()?'This device is signed in as the mentor.':'To use it, sign out and sign in as Mentor.'}</p>${mRole()?'<button class="btn" data-go="mentor" style="margin-top:8px">Open the mentor page</button>':''}</section>
   <section class="card" style="margin-top:16px"><h2>Setup</h2><p class="sub">Answer the first-day questions again and rebuild your plan. Tasks you added yourself are kept.</p><button class="btn" id="sRedo" style="margin-top:8px">Redo setup and plan</button></section>
   <section class="card" style="margin-top:16px"><h2>Your study buddy</h2><p class="sub">A pixel pet you can drag anywhere. Tap it for its menu: emotes, help for the page you are on, and how to use it. Double-tap it to tuck it into the corner as a small icon, and double-tap again to bring it back. It cheers when you finish things, brings water every 45 minutes, and laughs when you get one wrong.</p><div class="row" style="margin-top:10px;align-items:flex-end"><label class="f">Name<input id="sPetName" maxlength="14" value="${esc(s.petName||'Mochi')}"></label><label class="f">Show the pet<select id="sPet"><option value="1" ${s.pet!==false?'selected':''}>Yes</option><option value="0" ${s.pet===false?'selected':''}>No</option></select></label><label class="f">Sounds<select id="sSound"><option value="1" ${s.sound!==false?'selected':''}>On</option><option value="0" ${s.sound===false?'selected':''}>Off</option></select></label><label class="f">Laugh at wrong answers<select id="sTease"><option value="1" ${s.tease!==false?'selected':''}>Yes, roast me</option><option value="0" ${s.tease===false?'selected':''}>No, be gentle</option></select></label><label class="f">Guides on new pages<select id="sTips"><option value="1" ${s.tips!==false?'selected':''}>On</option><option value="0" ${s.tips===false?'selected':''}>Off</option></select></label></div><div class="row" style="margin-top:12px"><button class="btn" id="sPetHow">How to use the pet</button><button class="btn" id="sTipsAgain">Show all guides again</button></div><p class="lbl">Emotes</p><div class="emos set">${emoBtns()}</div></section>
   <section class="card" style="margin-top:16px"><h2>Your own pet and sounds</h2><p class="sub">Pick a picture or sound files saved on this device to replace the built-in pet and sounds. They stay on this device only.</p>
@@ -2322,18 +2322,18 @@ cards:{title:'Flashcards',steps:[
  {t:'Pin to pack adds a card to your last-day pack.',el:'#cPin',need:1},
  {t:'Make your own cards here.',el:'#fCard^.card'}]},
 kday:{title:'Today\'s plan',steps:[
- {t:'This is your day. When Kristen sends a plan, his message is at the top. Pick his plan, the default plan or your own plan with these buttons.',el:'#kpick'},
+ {t:'This is your day. When your mentor sends a plan, their message is at the top. Pick their plan, the default plan or your own plan with these buttons.',el:'#kpick'},
  {t:'The timetable runs from your start time in blocks. The block for right now says Now. Tick a topic when it is done, and Read opens its notes.',el:'.ktt'},
  {t:'Change my day lets you remove blocks or topics, add your own, or move the start time.',el:'#kEdit'},
  {t:'When you finish, take today\'s test: MCQs on today\'s topics. Written questions show with a model answer.',el:'#kTest'},
- {t:'Write remarks for Kristen here and press Send. He sees them and changes your plan.',el:'.krem',emo:'party'}]},
+ {t:'Write remarks for your mentor here and press Send. They see them and changes your plan.',el:'.krem',emo:'party'}]},
 plong:{title:'Full plan',steps:[
  {t:'Your whole plan to the exam, in four phases: first study with book-back questions, then three rounds of revision with RTPs, MTPs and mock papers.',el:'.phbar'},
  {t:'Change when your day starts and ends here. Rebuild spreads what you have not ticked yet over the days left.',el:'#lpRe'},
  {t:'Month by month: the chapters to finish by the end of each month. These are your short-term goals.',el:'.mgoals'},
  {t:'Look at any day of the plan here, with its timetable.',el:'#lpDate^.card',emo:'party'}]},
-kask:{title:'Ask Kristen',steps:[
- {t:'Not sure what to study? Send Kristen your topics. Your picked topics go with it, or type a list, or read it from a file.',el:'#kask'},
+kask:{title:'Ask your mentor',steps:[
+ {t:'Not sure what to study? Send your mentor your topics. Your picked topics go with it, or type a list, or read it from a file.',el:'#kask'},
  {t:'Add to message keeps it here. Send opens your share menu, so you can send it on WhatsApp.',el:'#kaSend',emo:'party'}]},
 papers:{title:'Papers',steps:[
  {t:'Past exam papers, RTPs, MTPs and book-back questions, each on its own tab.',el:'#papTabs'},
@@ -2341,13 +2341,14 @@ papers:{title:'Papers',steps:[
  {t:'ICAI opens the official PDF. Save PDF keeps a copy on this phone. Tick it when solved and note your marks. Add to today puts it in today\'s tasks.',el:'.pap',need:1},
  {t:'Book-back questions: tick each chapter when you have done the questions at its end.',el:'[data-paptab=bb]',emo:'party'}]},
 mentor:{title:'Mentor',steps:[
- {t:'This page is for Kristen. Sign in with the mentor passcode.',el:'#mIn',need:1},
+ {t:'This page is for the mentor. Sign in with the mentor password.',el:'#mIn',need:1},
  {t:'Inbox: her topics, remarks and subsection changes arrive here when she sends them.',el:'#mTabs',need:1},
  {t:'Plan a day: build the timetable, add topics and questions, then publish it from the last tab.',el:'[data-mtab=day]',need:1,emo:'party'}]},
 prefs:{title:'Settings',steps:[
  {t:'Rename me, hide me, turn my sounds off, or tell me to be gentle when you get one wrong. You can turn these guides off here too.',el:'h:Your study buddy'},
  {t:'Redo setup answers the first-day questions again and rebuilds your plan.',el:'h:Setup'},
- {t:'Back up your plan here, or restore it on a new phone.',el:'h:Your data'}]}
+ {t:'Back up your plan here, or restore it on a new phone.',el:'h:Your data'},
+ {t:'Invite your mentor here. They get a link, choose Mentor, and can then plan your days. Account below changes your password or signs you out.',el:'#minv'}]}
 };
 const tipSeen=()=>S.settings.tipsSeen||(S.settings.tipsSeen={});
 function tipKey(){const r=route();if(r==='plan'&&planTab==='long')return 'plong';if(r==='study'&&$('#tpBody'))return 'topic';if(r==='plan'&&planTab==='mine')return $('.mylist')?'myday':'myplan';if(r==='tests'&&MOCK)return MOCK.done?'mockres':'mock';if(r==='study'){if($('#lessonBody'))return 'lesson';if($('#shBack'))return 'sheet'}if(r==='practice'&&$('#prBack')){const h=$('#view h1');return h&&/MCQ session/.test(h.textContent)?'mcq':'practest'}return r}
@@ -2800,7 +2801,7 @@ function dpEnsure(){if(!TIX)return false;if(!S.dp||!S.dp.days||S.dp.v!==2){S.dp=
 function dpSlots(d){const P=S.dp,D=P&&P.days[d];if(!D)return [];let t=hm(P.st);const out=[];
   const add=(k,m,o)=>{if(m<=0)return;out.push(Object.assign({s:hhmm(t),e:hhmm(t+m),k},o||{}));t+=m};
   const it=a=>({id:a[0],m:a[1],k:a[2],part:a[3]});
-  if(D.t==='S'){add('warm',30,{title:'Weekly recall: flashcards and Daily 5'});add('test',120,{title:'Weekly test: MCQs and two written answers from this week'});add('brk',30,{title:'Break'});add('catch',150,{title:'Catch up: anything left from this week'});add('brk',60,{title:'Lunch'});add('bb',120,{title:'Book-back questions you still owe'});add('brk',15,{title:'Tea break'});add('wrap',45,{title:'Look at next week and send remarks to Kristen'});return out}
+  if(D.t==='S'){add('warm',30,{title:'Weekly recall: flashcards and Daily 5'});add('test',120,{title:'Weekly test: MCQs and two written answers from this week'});add('brk',30,{title:'Break'});add('catch',150,{title:'Catch up: anything left from this week'});add('brk',60,{title:'Lunch'});add('bb',120,{title:'Book-back questions you still owe'});add('brk',15,{title:'Tea break'});add('wrap',45,{title:'Look at next week and send remarks to '+kName()});return out}
   if(D.ph===3){const p=D.m;add('warm',30,{title:'Recall: formulas and key sections'});add('rev',210,{p,title:'Revision 2: '+pShort(p)+', the chapters you are weakest in'});add('brk',30,{title:'Break'});add('rev',90,{p,title:'Revision 2: '+pShort(p)+', past-paper favourites'});add('brk',90,{title:'Lunch and rest'});add('mock',180,{p,title:'Full paper under exam time: '+pShort(p)+' (a past paper or MTP)'});add('check',60,{p,title:'Check your answers with the suggested answers'});return out}
   if(D.ph===4){const p=D.m;add('warm',30,{title:'Recall: yesterday'});add('rev',150,{p,title:'Revision 3: '+pShort(p)+', first half of the chapters'});add('brk',30,{title:'Break'});add('rev',120,{p,title:'Revision 3: '+pShort(p)+', second half'});add('brk',60,{title:'Lunch'});add('rev',150,{p,title:'Revision 3: '+pShort(p)+', formats, formulas and sections'});add('brk',15,{title:'Tea break'});add('prac',60,{p,title:'MCQs from the whole paper'});add('wrap',30,{title:'Light reading, then rest'});return out}
   const tpl=kTpl(P.st,P.en);tpl.forEach(([k,m,lab])=>{
@@ -2809,7 +2810,7 @@ function dpSlots(d){const P=S.dp,D=P&&P.days[d];if(!D)return [];let t=hm(P.st);c
     else if(k==='brk')add(k,m,{title:lab});
     else if(k==='prac')add(k,m,{title:D.ph===2?'RTP or MTP questions: '+D.b.map(b=>pShort(b[1])).join(', '):'Book-back and practice questions on today\'s topics'});
     else if(k==='test')add(k,m,{title:'Today\'s test: MCQs and one written answer'});
-    else if(k==='wrap')add(k,m,{title:'Revise the day and write remarks for Kristen'})});
+    else if(k==='wrap')add(k,m,{title:'Revise the day and write remarks for '+kName()})});
   return out}
 
 /* ----- Kristen's plans: from mentor/feed.json, or from a link she opens ----- */
@@ -2818,7 +2819,7 @@ KF=KF||{file:null,links:{}};
 const kKeep=()=>{try{localStorage.setItem('caplanner.feed',JSON.stringify(KF))}catch(e){}};
 async function kFetch(force){if(!force&&Date.now()-KFT<3e5)return;KFT=Date.now();try{const r=await fetch('mentor/feed.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const was=JSON.stringify(KF.file);KF.file=j;kKeep();if(was!==JSON.stringify(j)&&route()==='today')myKeep()}catch(e){}}
 function kDay(d){const a=KF.file&&KF.file.days&&KF.file.days[d],b=KF.links&&KF.links[d];if(a&&b)return (b.ts||0)>(a.ts||0)?b:a;return a||b||null}
-const kName=()=>(KF.file&&KF.file.from)||'Kristen';
+const kName=()=>((S.settings&&S.settings.mentor)||'').trim()||(KF.file&&KF.file.from)||'Kristen';
 function kSlots(day){let t=hm(day.start||'06:30');return (day.slots||[]).map(x=>{const s=x.s||hhmm(t),e=x.e||hhmm(hm(s)+(+x.m||30));t=hm(e);return {s,e,k:x.k||'study',p:x.p||'',title:x.title||'',note:x.note||'',items:(x.tids||[]).map(id=>({id,k:'s'}))}})}
 /* her own changes to a day (removed slots, added slots, a new start time) */
 function daySlots(d,src){const ed=(S.kedit||{})[d+':'+src];if(ed)return ed;if(src==='k'){const k=kDay(d);return k?kSlots(k):[]}return dpSlots(d)}
@@ -2836,7 +2837,7 @@ function kSlotRows(d,src,edit){const L=daySlots(d,src),now=d===ymd()?nowHM():-1,
       ${(sl.items||[]).length?`<div class="kits">${sl.items.map((x,ii)=>kItem(x,d,src,i,ii,edit)).join('')}</div>`:''}</div></li>`}).join('')}</ol>`}
 /* today's questions: Kristen's, then the question bank's questions for today's topics */
 async function kQs(d,src){const day=src==='k'?kDay(d):null,L=daySlots(d,src),ids=[];L.forEach(s=>(s.items||[]).forEach(x=>{if((x.k||'s')==='s')ids.push(x.id)}));
-  const mc=[],wr=[];((day&&day.mcq)||[]).forEach((q,i)=>{if(q&&q.q&&Array.isArray(q.options)&&q.options.length===4)mc.push(Object.assign({id:'k-'+d+'-'+i,concept:q.concept||'Kristen\'s question'},q,{answer:+q.answer||0,why:q.why||''}))});
+  const mc=[],wr=[];((day&&day.mcq)||[]).forEach((q,i)=>{if(q&&q.q&&Array.isArray(q.options)&&q.options.length===4)mc.push(Object.assign({id:'k-'+d+'-'+i,concept:q.concept||kName()+'\'s question'},q,{answer:+q.answer||0,why:q.why||''}))});
   ((day&&day.wr)||[]).forEach(q=>{if(q&&q.q)wr.push({q:q.q,a:q.a||'',marks:+q.marks||0,p:q.p||'',src:kName()})});
   const chs=[...new Set(ids.map(id=>String(id).split('~')[0]).filter(hasPack))];
   for(const ch of chs){try{await tpLoad(ch.slice(0,2),ch)}catch(e){}}
@@ -2894,7 +2895,7 @@ function bindKday(){const t=ymd(),src=dayPick(t);
 function kNote(kind,o){S.outbox=S.outbox||[];S.outbox.push(Object.assign({id:uid(),ts:Date.now(),kind,sent:0},o));if(S.outbox.length>300)S.outbox=S.outbox.slice(-300);save()}
 const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))}};
 async function kPack(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));if(window.CompressionStream){try{const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u.enc(new Uint8Array(await new Response(cs).arrayBuffer()))}catch(e){}}return 'j'+b64u.enc(raw)}
-async function kUnpack(code){code=String(code||'').trim();const m=code.match(/[#&?](?:in|tok)=([zj][A-Za-z0-9_-]+)/);if(m)code=m[1];else{const n=code.match(/\b([zj][A-Za-z0-9_-]{24,})/);if(n)code=n[1]}code=code.replace(/\s+/g,'');
+async function kUnpack(code){code=String(code||'').trim();const m=code.match(/[#&?](?:in|tok|inv)=([zj][A-Za-z0-9_-]+)/);if(m)code=m[1];else{const n=code.match(/\b([zj][A-Za-z0-9_-]{24,})/);if(n)code=n[1]}code=code.replace(/\s+/g,'');
   const u8=b64u.dec(code.slice(1));let raw=u8;if(code[0]==='z'){if(!window.DecompressionStream)throw new Error('This browser is too old to open the code');raw=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
   return JSON.parse(new TextDecoder().decode(raw))}
 function kLine(x){const ts=(x.tids||[]).map(id=>{const t=tInfo(id);return (chTag(t.ch)?chTag(t.ch)+' ':'')+t.title});
@@ -2914,9 +2915,11 @@ function kShow(title,text){let m=$('#kShow');if(!m){m=document.createElement('di
   m.innerHTML=`<div class="card"><div class="row sp"><h2>${esc(title)}</h2><button class="x" id="kShowX" aria-label="Close">&times;</button></div><p class="sub">Select all, copy, and paste it into a chat.</p><textarea readonly style="min-height:160px">${esc(text)}</textarea></div>`;m.hidden=false;$('#kShowX').onclick=()=>{m.hidden=true};const ta=$('textarea',m);ta.focus();ta.select()}
 /* links: #in=... brings Kristen's plans in; #tok=... brings her notes into the mentor inbox */
 let kIn=false;
-function kHashIn(){const h=location.hash;if(kIn||!/^#(in|tok)=/.test(h))return false;kIn=true;
+function kHashIn(){const h=location.hash;if(kIn||!/^#(in|tok|inv)=/.test(h))return false;kIn=true;
   kUnpack(h).then(o=>{if(o.t==='m2s'){KF.links=KF.links||{};Object.keys(o.days||{}).forEach(d=>{KF.links[d]=Object.assign({},o.days[d],{ts:o.ts})});if(o.goals)KF.lgoals=o.goals;kKeep();history.replaceState(null,'','#today');toast('Plan from '+(o.from||'Kristen')+' added: '+Object.keys(o.days||{}).map(nice).join(', '))}
     else if(o.t==='s2m'){mInbox(o);history.replaceState(null,'','#mentor');toast('Her notes are in your mentor inbox')}
+    else if(o.t==='inv'){const old=mGet('minvite',null);mPut('minvite',Object.assign({},o,{ok:old&&old.from===o.from&&old.ok?old.ok:0}));history.replaceState(null,'','#mentor');gType='mentor';
+      if(mRole())mAccept();else if(authOk())toast('This invite is for the mentor. Sign out, then sign in as Mentor to accept it.')}
     else throw new Error('x')}).catch(()=>{history.replaceState(null,'','#today');toast('That link could not be read. Ask for it again.')}).then(()=>{kIn=false;render()});
   return true}
 /* ----- Plan > 140-day plan ----- */
@@ -3025,13 +3028,13 @@ function mParse(text){const out={mc:[],wr:[]};String(text||'').replace(/\r/g,'')
   else{const ai=L.findIndex(l=>/^(model\s+)?ans(wer)?\s*[:-]/i.test(l));out.wr.push({q:(ai>0?L.slice(0,ai):L).filter(l=>!/^marks?\s*[:-]/i.test(l)).join('\n').replace(/^(q(uestion)?\s*\d*[.:)]\s*)/i,''),a:ai>=0?[L[ai].replace(/^(model\s+)?ans(wer)?\s*[:-]\s*/i,'')].concat(L.slice(ai+1)).join('\n'):'',marks:mk?+mk.replace(/\D/g,'')||0:0})}});return out}
 function mTopicPick(i,sl){const pp=paper(sl.p);if(!pp)return '<span class="sub">Pick a paper to add topics</span>';
   return `<select data-mch="${i}" aria-label="Chapter"><option value="">Chapter...</option>${pp.ch.map(c=>`<option value="${c.id}">${esc((chMeta(c).tag?chMeta(c).tag+' ':'')+chMeta(c).title).slice(0,60)}</option>`).join('')}</select><select data-mtp="${i}" aria-label="Topic" disabled><option value="">Topic...</option></select><button type="button" class="btn sm" data-mta="${i}">Add</button>`}
-function vMentor(){if(!mRole())return `<div class="head"><div><h1>Mentor</h1><p class="sub">The mentor side is for Kristen.</p></div></div><section class="card" style="max-width:560px"><h2>You are signed in as the student</h2><p class="sub">To plan as Kristen on this device, sign out and sign in as Mentor with the mentor password.</p><button class="btn pri" id="mSw" style="margin-top:10px">Sign out and switch to mentor</button></section>`;
+function vMentor(){if(!mRole())return `<div class="head"><div><h1>Mentor</h1><p class="sub">The mentor side is for ${esc(kName())}.</p></div></div><section class="card" style="max-width:560px"><h2>You are signed in as the student</h2><p class="sub">To plan as ${esc(kName())} on this device, sign out and sign in as Mentor with the mentor password.</p><button class="btn pri" id="mSw" style="margin-top:10px">Sign out and switch to mentor</button></section>`;
   if(mSrv===null){mSrv=false;fetch('/mentor-api/ping',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){mSrv=j;if(route()==='mentor')myKeep()}}).catch(()=>{})}
   if(!TIX)tixLoad().then(()=>{if(route()==='mentor')myKeep()}).catch(()=>{});
   const tabs=[['inbox','Inbox'],['day','Plan a day'],['send','Publish']],box=mGet('mbox',[]).slice().reverse(),d=mDate||addDays(ymd(),1),day=mDraft(d);
   let body='';
-  if(mTab==='inbox')body=`<section class="card"><h2>Open her message</h2><p class="sub">Paste the message or link she sent, or just tap the link in WhatsApp.</p><textarea id="mPaste" placeholder="Paste here"></textarea><button class="btn pri" id="mOpen" style="margin-top:8px">Open</button></section>
-    <section class="card" style="margin-top:16px"><h2>Inbox</h2>${box.length?box.map((pk,j)=>`<div class="mpk"><div class="row sp"><strong>${esc(pk.from||'Student')}</strong><span class="sub">${new Date(pk.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span></div>${(pk.items||[]).map(x=>`<div class="it"><div class="t"><span style="white-space:pre-wrap">${esc(kLine(x))}</span>${x.kind==='file'&&x.text?`<details><summary>Show the text</summary><div style="white-space:pre-wrap;max-height:240px;overflow:auto">${esc(x.text)}</div></details>`:''}</div>${x.kind==='req'?`<button class="btn sm pri" data-mreq="${j}|${esc(x.id)}">Plan this</button>`:''}</div>`).join('')}<button class="btn sm ghost" data-mdelpk="${j}">Remove</button></div>`).join(''):'<p class="empty">Nothing yet. When she presses Send to Kristen, her notes arrive here.</p>'}</section>`;
+  if(mTab==='inbox')body=`${studCard()}<section class="card"><h2>Open her message</h2><p class="sub">Paste the message or link she sent, or just tap the link in WhatsApp.</p><textarea id="mPaste" placeholder="Paste here"></textarea><button class="btn pri" id="mOpen" style="margin-top:8px">Open</button></section>
+    <section class="card" style="margin-top:16px"><h2>Inbox</h2>${box.length?box.map((pk,j)=>`<div class="mpk"><div class="row sp"><strong>${esc(pk.from||'Student')}</strong><span class="sub">${new Date(pk.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span></div>${(pk.items||[]).map(x=>`<div class="it"><div class="t"><span style="white-space:pre-wrap">${esc(kLine(x))}</span>${x.kind==='file'&&x.text?`<details><summary>Show the text</summary><div style="white-space:pre-wrap;max-height:240px;overflow:auto">${esc(x.text)}</div></details>`:''}</div>${x.kind==='req'?`<button class="btn sm pri" data-mreq="${j}|${esc(x.id)}">Plan this</button>`:''}</div>`).join('')}<button class="btn sm ghost" data-mdelpk="${j}">Remove</button></div>`).join(''):'<p class="empty">Nothing yet. When she presses Send to '+esc(kName())+', her notes arrive here.</p>'}</section>`;
   if(mTab==='day'){const L=day.slots||[];
     body=`<section class="card"><div class="row" style="align-items:flex-end"><label class="f">Day<input type="date" id="mDate" value="${esc(d)}"></label><label class="f">Starts<input type="time" id="mSt" value="${esc(day.start||'06:30')}"></label><button class="btn sm" id="mFillD">Fill from her default plan</button><button class="btn sm ghost" id="mClear">${mArm==='clear'?'Tap again to clear':'Clear the day'}</button></div>
       <label class="f" style="margin-top:10px">Message to her<textarea id="mMsg" placeholder="Good morning! Today is about...">${esc(day.msg||'')}</textarea></label></section>
@@ -3102,6 +3105,24 @@ const NAVX=()=>{const L=NAV.filter(n=>n[0]!=='mentor');return mRole()?[['mentor'
 setTimeout(()=>{tixLoad().then(()=>{if(dpEnsure()&&route()==='today')myKeep()}).catch(()=>{});kFetch(true)},400);
 
 const VIEWS={today:[vToday,bindToday],plan:[vPlan,bindPlan],syllabus:[vSyllabus,bindSyllabus],board:[vBoard,bindBoard],stats:[vStats,bindStats],exam:[vExam,bindExam],study:[vStudy,bindStudy],practice:[vPractice,bindPractice],library:[vLibrary,bindLibrary],tutor:[vTutor,bindTutor],tests:[vTests,bindTests],cards:[vCards,bindCards],prefs:[vPrefs,bindPrefs],papers:[vPapers,bindPapers],mentor:[vMentor,bindMentor]};
+/* ---------- invite: the student invites a mentor with one link ---------- */
+function mAccept(){const v=mGet('minvite',null);if(!v||v.ok)return '';v.ok=Date.now();mPut('minvite',v);if(v.mentor){S.settings.mentor=v.mentor;save()}const n=v.from||'your student';toast('You are '+n+'\'s mentor now');return n}
+const invPending=()=>{const v=mGet('minvite',null);return v&&!v.ok?v:null};
+async function kInvite(){const i=$('#miName'),nm=(i&&i.value||'').trim();if(!nm){i&&i.focus();return toast('Type your mentor\'s name')}
+  S.settings.mentor=nm;const st=(S.settings.name||'').trim()||'Your student';
+  const code=await kPack({t:'inv',v:1,from:st,mentor:nm,exam:S.settings.exam||'',ts:Date.now(),prog:S.syl.map(p=>[p.short,paperPct(p)])}),link=LIVE+'#inv='+code;
+  const text='Hi '+nm+', '+st+' invited you to be the mentor for '+st+'\'s CA Inter Study Planner. Open this link, choose Mentor and make a password. You will see '+st+'\'s notes and progress, and you can plan the days:\n'+link;
+  const done=()=>{S.settings.invited=Date.now();save();render()};
+  if(navigator.share){try{await navigator.share({title:'Be my mentor',text});done();toast('Invite sent');return}catch(e){if(e&&e.name==='AbortError'){save();return}}}
+  try{await navigator.clipboard.writeText(text);done();toast('Invite copied. Paste it in your chat with '+nm)}catch(e){done();kShow('Send this invite to '+nm,text)}}
+function invCard(){const inv=S.settings.invited,nm=S.settings.mentor||kName();
+  return `<section class="card" style="margin-top:16px" id="minv"><h2>Your mentor</h2><p class="sub">${inv?'You invited '+esc(nm)+' on '+nice(ymd(new Date(inv)))+'. If they did not get it, send it again.':'Invite the person who plans your days. They get a link, choose Mentor, make a password, and see your notes and progress. Then they send you plans for each day.'}</p>
+  <div class="row" style="margin-top:10px;align-items:flex-end"><label class="f" style="flex:1 1 200px">Mentor's name<input id="miName" maxlength="30" autocomplete="off" value="${esc(nm)}"></label><button class="btn pri" id="miSend">${inv?'Send the invite again':'Invite your mentor'}</button></div></section>`}
+function studCard(){const v=mGet('minvite',null);if(!v)return '';const left=v.exam?Math.round((parseYmd(v.exam)-parseYmd(ymd()))/864e5):null;
+  return `<section class="card" id="mstud" style="margin-bottom:16px"><div class="row sp"><h2>Your student: ${esc(v.from||'Student')}</h2><span class="sub">Invited ${nice(ymd(new Date(v.ts)))}</span></div>
+  <p class="sub">${v.exam?'Exam '+nice(v.exam)+(left!=null&&left>=0?' · '+left+' days left':''):'No exam date set yet'}. Progress when the invite was sent:</p>
+  <div class="chips" style="margin-top:8px">${(v.prog||[]).map(([n,p])=>`<span class="chip">${esc(n)} ${p}%</span>`).join('')}</div>
+  <p class="sub" style="margin-top:8px">${esc(v.from||'She')} presses Send to ${esc(v.mentor||kName())} for remarks and topic requests; they arrive below. Plan a day, then send it back from Publish.</p></section>`}
 /* ---------- sign-in: student or mentor, password kept on this device ---------- */
 const AUTH={get(){try{return JSON.parse(localStorage.getItem('caplanner.auth')||sessionStorage.getItem('caplanner.auth')||'null')}catch(e){return null}},
   set(role,keep){const v=JSON.stringify({role,at:Date.now()});try{localStorage.removeItem('caplanner.auth');sessionStorage.removeItem('caplanner.auth');(keep?localStorage:sessionStorage).setItem('caplanner.auth',v);if(role==='mentor')localStorage.setItem('caplanner.role','mentor');else localStorage.removeItem('caplanner.role')}catch(e){}},
@@ -3111,15 +3132,16 @@ const aPin=r=>{try{return localStorage.getItem(AKEY[r])}catch(e){return null}};
 const aHash=(r,pw)=>mHash(r==='mentor'?pw:'student|'+pw);
 function authOk(){const a=AUTH.get();return !!(a&&AKEY[a.role]&&aPin(a.role))}
 let gType=null,gForgot=false,gShow=false;
-function gateHtml(){const old=!!S.onboarded,seen=(()=>{try{return localStorage.getItem('caplanner.upd')===UPD}catch(e){return true}})(),upd=old&&!seen;
+function gateHtml(){const iv=invPending();if(iv&&!gType)gType='mentor';const old=!!S.onboarded&&!iv,seen=(()=>{try{return localStorage.getItem('caplanner.upd')===UPD}catch(e){return true}})(),upd=old&&!seen;
   if(!gType){const a=(()=>{try{return localStorage.getItem('caplanner.lastrole')}catch(e){return null}})();gType=a==='mentor'?'mentor':'student'}
-  const has=!!aPin(gType),nm=S.settings.name,who=gType==='mentor'?'Kristen':(nm||'you');
-  const news=[['Message from Kristen','Today opens with his plan for the day: topics for each paper, times from 6:30 am, and a test.'],['Pick your plan each day','Kristen\'s plan, the default plan or your own. Change any block in "Change my day".'],['Full plan','All 140 days to the exam in four phases, with goals for each month.'],['Papers','Past exam papers, RTPs, MTPs and book-back questions for every chapter.'],['Send to Kristen','Remarks, topic requests, files and syllabus changes go to him as one WhatsApp link.'],['Edit the syllabus','Rename or hide any subsection, or add your own.'],['PDFs always save','Every PDF you add to the Library is kept, even scanned ones.'],['Sign in','Your planner now has a password, so only you open it on this device.']];
+  const has=!!aPin(gType),nm=S.settings.name,who=gType==='mentor'?kName():(nm||'you');
+  const news=[['Message from '+kName(),'Today opens with your mentor\'s plan for the day: topics for each paper, times from 6:30 am, and a test.'],['Pick your plan each day',kName()+'\'s plan, the default plan or your own. Change any block in "Change my day".'],['Full plan','All 140 days to the exam in four phases, with goals for each month.'],['Papers','Past exam papers, RTPs, MTPs and book-back questions for every chapter.'],['Send to '+kName(),'Remarks, topic requests, files and syllabus changes go to your mentor as one WhatsApp link.'],['Edit the syllabus','Rename or hide any subsection, or add your own.'],['PDFs always save','Every PDF you add to the Library is kept, even scanned ones.'],['Sign in','Your planner now has a password, so only you open it on this device.']];
   return `<div class="gwrap"><div class="gcard card" role="dialog" aria-modal="true" aria-labelledby="gT">
-    ${upd?`<span class="gbadge">Update</span><h1 id="gT">What is new in your planner</h1><p class="sub">Everything you have done so far is kept: your plan, ticks, tests and notes.</p>
+    ${iv?`<span class="gbadge">Invite</span><h1 id="gT">${esc(iv.from||'A student')} invited you to be a mentor</h1><p class="sub">As ${esc(iv.mentor||'mentor')}, you read what ${esc(iv.from||'your student')} sends from the CA Inter Study Planner, plan ${esc(iv.from||'their')}'s days with times, topics and questions, and send them back as a link.${iv.exam?' Exam: '+nice(iv.exam)+'.':''}</p><h2 class="gh">${has&&gType==='mentor'?'Sign in as mentor to accept':gType==='mentor'?'Make a mentor password to accept':'Sign in'}</h2>`
+    :upd?`<span class="gbadge">Update</span><h1 id="gT">What is new in your planner</h1><p class="sub">Everything you have done so far is kept: your plan, ticks, tests and notes.</p>
       <ul class="gnews">${news.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>
       <h2 class="gh">${has?'Sign in to continue':'Make a password to continue'}</h2>`
-    :`<h1 id="gT">${has?(gType==='mentor'?'Welcome back, Kristen':nm?'Welcome back, '+esc(nm):'Welcome back'):'CA Inter Study Planner'}</h1><p class="sub">${has?'Sign in to open your planner.':'Choose who you are and make a password. It stays on this device.'}</p>`}
+    :`<h1 id="gT">${has?(gType==='mentor'?'Welcome back, '+esc(kName()):nm?'Welcome back, '+esc(nm):'Welcome back'):'CA Inter Study Planner'}</h1><p class="sub">${has?'Sign in to open your planner.':'Choose who you are and make a password. It stays on this device.'}</p>`}
     <div class="gseg" role="radiogroup" aria-label="Sign in as">${[['student','Student'],['mentor','Mentor']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${gType===k}" class="${gType===k?'on':''}" data-gtype="${k}">${l}</button>`).join('')}</div>
     ${gForgot?`<div class="gforgot"><p>The password only locks this planner on this device. Resetting it keeps all of ${gType==='mentor'?'the mentor data':'your data'}: plan, ticks, tests and notes.</p><div class="row"><button class="btn pri" id="gReset">Reset the ${gType} password</button><button class="btn ghost" id="gBack">Back</button></div></div>`
     :`<form id="gForm" autocomplete="on">
@@ -3129,7 +3151,7 @@ function gateHtml(){const old=!!S.onboarded,seen=(()=>{try{return localStorage.g
       <label class="gkeep"><input type="checkbox" name="k" checked> Keep me signed in on this device</label>
       <button class="btn pri gbtn" type="submit">${has?'Sign in as '+(gType==='mentor'?'mentor':'student'):'Create password and '+(upd?'continue':'start')}</button>
       ${has?'<button type="button" class="glink" id="gForgotB">Forgot password?</button>':''}
-      <p class="gnote">${gType==='mentor'?'Mentor is for Kristen: read what '+(nm?esc(nm):'she')+' sends and plan her days.':'Student is for '+esc(who)+': your plan, tests and notes.'} The password is saved only in this browser, so each phone or laptop has its own.</p>
+      <p class="gnote">${gType==='mentor'?'Mentor is for '+esc(kName())+': read what '+((iv&&iv.from)||nm?esc((iv&&iv.from)||nm):'she')+' sends and plan her days.':'Student is for '+esc(who)+': your plan, tests and notes.'} The password is saved only in this browser, so each phone or laptop has its own.</p>
     </form>`}
   </div></div>`}
 function gate(){let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}document.body.classList.add('gated');g.innerHTML=gateHtml();
@@ -3141,20 +3163,20 @@ function gate(){let g=$('#gate');if(!g){g=document.createElement('div');g.id='ga
   const f=$('#gForm');if(f)f.onsubmit=async e=>{e.preventDefault();const a=f.elements.a.value,b=f.elements.b?f.elements.b.value:null,keep=f.elements.k.checked;
     if(a.length<4)return toast('Use at least 4 characters');const h=await aHash(gType,a),old=aPin(gType);
     if(old){if(old!==h){f.elements.a.value='';f.elements.a.focus();return toast('Wrong password')}}else{if(a!==b)return toast('The two passwords do not match');try{localStorage.setItem(AKEY[gType],h)}catch(e){return toast('This browser cannot save a password')}}
-    AUTH.set(gType,keep);try{localStorage.setItem('caplanner.lastrole',gType);localStorage.setItem('caplanner.upd',UPD)}catch(e){}
+    AUTH.set(gType,keep);const acc=gType==='mentor'?mAccept():'';try{localStorage.setItem('caplanner.lastrole',gType);localStorage.setItem('caplanner.upd',UPD)}catch(e){}
     g.remove();document.body.classList.remove('gated');gShow=false;
     if(gType==='mentor'&&!/^#(tok|in)=/.test(location.hash))location.hash='#mentor';
-    render();toast(gType==='mentor'?'Signed in as mentor':'Signed in'+(S.settings.name?', '+S.settings.name:''));if(!S.onboarded&&gType==='student')setTimeout(openOnb,300)}};
+    render();toast(acc?'You are '+acc+'\'s mentor now':gType==='mentor'?'Signed in as mentor':'Signed in'+(S.settings.name?', '+S.settings.name:''));if(!S.onboarded&&gType==='student')setTimeout(openOnb,300)}};
 function signOut(){AUTH.out();gType=null;gForgot=false;location.hash='#today';render()}
 function acctCard(){const a=AUTH.get()||{},r=a.role==='mentor'?'mentor':'student';
-  return `<section class="card" style="margin-top:16px" id="acct"><h2>Account</h2><p class="sub">Signed in as the ${r}${r==='student'&&S.settings.name?' ('+esc(S.settings.name)+')':''}. The password is kept on this device only.</p>
+  return `${r==='student'?invCard():''}<section class="card" style="margin-top:16px" id="acct"><h2>Account</h2><p class="sub">Signed in as the ${r}${r==='student'&&S.settings.name?' ('+esc(S.settings.name)+')':''}. The password is kept on this device only.</p>
   <div class="row" style="margin-top:8px"><button class="btn" id="aPwB">Change password</button><button class="btn ghost" id="aOut">Sign out</button></div>
   <form id="aPw" class="row" hidden style="margin-top:10px;align-items:flex-end"><label class="f">Current password<input type="password" name="o" required autocomplete="current-password"></label><label class="f">New password<input type="password" name="a" required minlength="4" autocomplete="new-password"></label><label class="f">Type it again<input type="password" name="b" required minlength="4" autocomplete="new-password"></label><button class="btn pri" type="submit">Save</button></form></section>`}
-function bindAcct(){const b=$('#aPwB'),f=$('#aPw'),o=$('#aOut');if(!b)return;b.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.elements.o.focus()};o.onclick=signOut;
+function bindAcct(){const mi=$('#miSend');if(mi)mi.onclick=kInvite;const b=$('#aPwB'),f=$('#aPw'),o=$('#aOut');if(!b)return;b.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.elements.o.focus()};o.onclick=signOut;
   f.onsubmit=async e=>{e.preventDefault();const r=(AUTH.get()||{}).role==='mentor'?'mentor':'student';if(await aHash(r,f.elements.o.value)!==aPin(r))return toast('The current password is wrong');
     if(f.elements.a.value.length<4)return toast('Use at least 4 characters');if(f.elements.a.value!==f.elements.b.value)return toast('The two new passwords do not match');
     localStorage.setItem(AKEY[r],await aHash(r,f.elements.a.value));f.reset();f.hidden=true;toast('Password changed')}}
-function render(){if(!authOk()){gate();return}if(kHashIn())return;
+function render(){if(/^#inv=/.test(location.hash)&&kHashIn())return;if(!authOk()){gate();return}if(kHashIn())return;
   const r=route();drawNav();clearInterval(tick1);document.body.dataset.r=r;
   const [v,b]=VIEWS[r];$('#view').innerHTML=v();
   $$('[data-tick]').forEach(x=>x.onclick=()=>toggleItem(x.dataset.tick));
