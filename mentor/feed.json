@@ -1,11 +1,11 @@
 {
  "v": 1,
  "from": "Kristen",
- "updated": "2026-12-15T10:00:00+05:30",
+ "updated": "2026-12-23T09:45:00+05:30",
  "goals": [
   {
-   "title": "Carry to tomorrow: AS 11 foreign branch sums; Law Ch 2 section 8, promoters, articles; FM capital rationing, replacement, MIRR, risk; Costing material losses and turnover; Audit SA 580, SA 450, final review",
-   "by": "2026-12-16"
+   "title": "This week: finish AS 11 foreign branches, Buy-back, FM Ch 7 and Cost of Capital, with one full sum each",
+   "by": "2026-12-27"
   },
   {
    "title": "By 31 December: Accounts Ch 1 to 3, Law Part I Ch 1 to 3, Income-tax Ch 1 to 3, Costing Ch 1 and 2, Audit Ch 1 and 2, FM Ch 1 and 2",
@@ -411,6 +411,357 @@
      "marks": 4,
      "q": "Distinguish between vision and mission, with an example of each.",
      "a": "Vision: what the company wants to become in the long-term future; an inspiring, broad picture of its aspired position. It answers \"where are we going?\". Example: \"To be the most trusted name in affordable healthcare across India.\"\n\nMission: the company's present purpose: who it serves, what it offers and how. It answers \"what business are we in, and why do we exist?\". Example: \"We make quality medicines affordable for every family through efficient manufacturing and wide distribution.\"\n\nDifferences:\n1. Future vs present: vision looks ahead; mission describes the current purpose.\n2. Inspire vs define: vision motivates; mission defines the scope and direction of the business.\n3. Broad vs specific: vision is broad and long term; mission is more specific about customers, products and values.\n4. Vision rarely changes; mission may be revised as the business changes."
+    }
+   ],
+   "files": []
+  },
+  "2026-12-23": {
+   "msg": "Good morning! Today is only Accounts and FM, 10 am to 5 pm, lunch at 12:45.\n\nFirst we finish what was left on 15 Dec: AS 11 foreign branch sums, and the rest of FM Investment Decisions (capital rationing, replacement, risk). After lunch, two new chapters that come almost every attempt: Buy-back in Accounts and Cost of Capital in FM.\n\nToday is mostly sums. Do at least one full sum in every block, and open each block's note for the order.\n\nWhen you finish, send me your remarks and tomorrow's portions from Plan, Make my own plan, Ask Kristen to plan it.",
+   "start": "10:00",
+   "ts": 1797911000000,
+   "slots": [
+    {
+     "s": "10:00",
+     "e": "11:30",
+     "k": "study",
+     "p": "p1",
+     "tids": [
+      "p1c15~foreign-branches-as-11",
+      "p1c7~as-11-effects-of-changes-in-foreign-exchange-rat"
+     ],
+     "note": "Finish the AS 11 carry-over from 15 Dec: foreign branch translation.\n10:00-10:20 Integral vs non-integral: write the rate table (monetary closing; fixed assets and depreciation historical; revenue items average; HO account as in HO books; remittances actual).\n10:20-11:15 One full sum: convert a branch trial balance, then branch P&L and balance sheet. Put the exchange difference in the right place (P&L for integral, FCTR for non-integral).\n11:15-11:30 Second sum quickly, only the trial balance conversion."
+    },
+    {
+     "s": "11:30",
+     "e": "12:45",
+     "k": "study",
+     "p": "p6",
+     "tids": [
+      "p6c7~capital-rationing",
+      "p6c7~replacement-decisions",
+      "p6c7~risk-analysis-basics"
+     ],
+     "note": "Finish FM Ch 7 (carry-over).\n20 min capital rationing: divisible (rank by PI) vs indivisible (best combination within the budget).\n25 min one replacement sum: incremental cash flows, old machine sale reduces the outlay, tax on depreciation.\n10 min unequal lives: equivalent annual cost.\n20 min risk: RADR vs certainty equivalent, sensitivity, decision tree basics."
+    },
+    {
+     "s": "12:45",
+     "e": "13:30",
+     "k": "brk",
+     "title": "Lunch"
+    },
+    {
+     "s": "13:30",
+     "e": "15:00",
+     "k": "study",
+     "p": "p1",
+     "tids": [
+      "p1c12~what-a-buyback-is",
+      "p1c12~sources-from-which-a-buyback-may-be-financed-sec",
+      "p1c12~conditions-section-68-2-and-related-provisions",
+      "p1c12~prohibitions-section-70",
+      "p1c12~the-three-numerical-tests",
+      "p1c12~capital-redemption-reserve-section-69",
+      "p1c12~journal-entries"
+     ],
+     "note": "Buy-back: asked as a sum almost every attempt.\n13:30-13:55 Sources, conditions (section 68), prohibitions (section 70). Write them as a numbered list.\n13:55-14:30 The three tests: resources (25% of paid-up capital + free reserves), shares outstanding (25% of equity shares), debt-equity (2:1). Do one sum finding the maximum shares that can be bought back.\n14:30-15:00 Journal entries: bank for buy-back, premium out of securities premium / free reserves, transfer to CRR, payment. One full entries sum."
+    },
+    {
+     "s": "15:00",
+     "e": "16:30",
+     "k": "study",
+     "p": "p6",
+     "tids": [
+      "p6c4~meaning-and-significance",
+      "p6c4~cost-of-debt-kd",
+      "p6c4~cost-of-preference-capital-kp",
+      "p6c4~cost-of-equity-ke",
+      "p6c4~cost-of-retained-earnings-kr",
+      "p6c4~weighted-average-cost-of-capital-wacc",
+      "p6c4~marginal-cost-of-capital-mcc",
+      "p6c4~key-cautions"
+     ],
+     "note": "Cost of Capital: feeds every capital budgeting sum.\n15:00-15:25 Kd irredeemable and redeemable (approximation formula), Kp.\n15:25-15:50 Ke: Gordon (use D1, not D0) and CAPM. Kr = Ke.\n15:50-16:20 WACC with book and market weights: one full sum.\n16:20-16:30 Marginal cost of capital and the key cautions."
+    },
+    {
+     "s": "16:30",
+     "e": "16:50",
+     "k": "test",
+     "title": "Today's test: 20 MCQs on Accounts and FM"
+    },
+    {
+     "s": "16:50",
+     "e": "17:00",
+     "k": "wrap",
+     "title": "Recap from memory and send remarks to Kristen",
+     "note": "Write the buy-back conditions and the cost of capital formulas from memory, then send remarks. The four written questions can be done tonight on paper."
+    }
+   ],
+   "mcq": [
+    {
+     "p": "p1",
+     "q": "A foreign branch is an integral foreign operation. Its machinery is translated at:",
+     "options": [
+      "Closing rate",
+      "Average rate for the year",
+      "Rate on the date the machinery was bought",
+      "Opening rate"
+     ],
+     "answer": 2,
+     "why": "Integral operation: non-monetary items carried at historical cost use the rate on the date of the transaction. Depreciation on it uses the same rate."
+    },
+    {
+     "p": "p1",
+     "q": "In translating an integral foreign branch, the branch debtors and creditors are translated at:",
+     "options": [
+      "Closing rate",
+      "Average rate",
+      "Historical rate",
+      "Rate on the date of the head office remittance"
+     ],
+     "answer": 0,
+     "why": "Debtors, creditors, cash and bank are monetary items, so they use the closing rate."
+    },
+    {
+     "p": "p1",
+     "q": "For a non-integral foreign operation, the exchange difference on translation goes to:",
+     "options": [
+      "Profit and loss account at once",
+      "Foreign currency translation reserve until disposal",
+      "Branch adjustment account",
+      "Capital reserve, permanently"
+     ],
+     "answer": 1,
+     "why": "Non-integral: all assets and liabilities at the closing rate, income and expenses at actual or average rates, and the difference accumulates in the foreign currency translation reserve until the net investment is disposed of."
+    },
+    {
+     "p": "p1",
+     "q": "Revenue items (sales, purchases, expenses) of a foreign branch are usually translated at:",
+     "options": [
+      "Closing rate",
+      "Average rate for the period, as an approximation of actual rates",
+      "Opening rate",
+      "Rate when the branch was opened"
+     ],
+     "answer": 1,
+     "why": "Income and expenses use the actual rate on the transaction date; an average rate is allowed when rates do not move much."
+    },
+    {
+     "p": "p1",
+     "q": "Under section 68, the maximum buy-back a board can approve on its own (without a special resolution) is:",
+     "options": [
+      "10% of paid-up equity capital plus free reserves",
+      "25% of paid-up equity capital plus free reserves",
+      "25% of free reserves only",
+      "5% of paid-up capital"
+     ],
+     "answer": 0,
+     "why": "Board resolution: up to 10% of total paid-up equity capital and free reserves. Above that, up to 25%, needs a special resolution."
+    },
+    {
+     "p": "p1",
+     "q": "After a buy-back, the ratio of secured and unsecured debt to paid-up capital and free reserves must not exceed:",
+     "options": [
+      "1:1",
+      "2:1",
+      "3:1",
+      "4:1"
+     ],
+     "answer": 1,
+     "why": "Section 68(2)(d): debt-equity ratio after buy-back must not be more than 2:1 (unless a higher ratio is notified for a class of companies)."
+    },
+    {
+     "p": "p1",
+     "q": "When shares are bought back out of free reserves or securities premium, the nominal value of the shares bought back is transferred to:",
+     "options": [
+      "General reserve",
+      "Capital redemption reserve",
+      "Securities premium",
+      "Profit and loss account"
+     ],
+     "answer": 1,
+     "why": "Section 69: a sum equal to the nominal value of the shares bought back goes to the capital redemption reserve."
+    },
+    {
+     "p": "p1",
+     "q": "A buy-back CANNOT be financed out of:",
+     "options": [
+      "Free reserves",
+      "Securities premium",
+      "Proceeds of an earlier issue of the same kind of shares",
+      "Proceeds of an issue of a different kind of shares"
+     ],
+     "answer": 2,
+     "why": "Section 68(1) proviso: no buy-back of any kind of shares out of the proceeds of an earlier issue of the same kind of shares."
+    },
+    {
+     "p": "p1",
+     "q": "Shares bought back must be extinguished and physically destroyed within:",
+     "options": [
+      "7 days of the last date of completion of the buy-back",
+      "30 days",
+      "60 days",
+      "One year"
+     ],
+     "answer": 0,
+     "why": "Section 68(7): the company extinguishes and physically destroys the bought-back securities within seven days of completing the buy-back."
+    },
+    {
+     "p": "p1",
+     "q": "Which of these is NOT one of the three numerical tests for a buy-back?",
+     "options": [
+      "Resources test (25% of paid-up capital and free reserves)",
+      "Shares outstanding test (25% of equity shares)",
+      "Debt-equity ratio test (2:1)",
+      "Current ratio test (2:1)"
+     ],
+     "answer": 3,
+     "why": "The three tests are resources, shares outstanding and debt-equity. There is no current ratio test."
+    },
+    {
+     "p": "p6",
+     "q": "Under capital rationing with divisible projects, projects are ranked by:",
+     "options": [
+      "NPV",
+      "IRR",
+      "Profitability index",
+      "Payback period"
+     ],
+     "answer": 2,
+     "why": "With divisible projects, the profitability index (NPV per rupee invested) gives the most NPV from the limited funds."
+    },
+    {
+     "p": "p6",
+     "q": "In the certainty equivalent approach, the certain cash flows are discounted at:",
+     "options": [
+      "The risk-adjusted rate",
+      "The risk-free rate",
+      "The firm's WACC",
+      "The IRR"
+     ],
+     "answer": 1,
+     "why": "Risk is already taken out of the cash flows by the certainty equivalent coefficient, so they are discounted at the risk-free rate."
+    },
+    {
+     "p": "p6",
+     "q": "For a replacement decision, the sale value of the old machine is treated as:",
+     "options": [
+      "A cash inflow at the end of the new machine's life",
+      "A reduction of the initial outflow on the new machine",
+      "Irrelevant",
+      "A sunk cost"
+     ],
+     "answer": 1,
+     "why": "Replacement decisions use incremental cash flows: the old machine's sale proceeds (after tax effects) reduce the net initial investment."
+    },
+    {
+     "p": "p6",
+     "q": "Two mutually exclusive machines have different lives. They are best compared using:",
+     "options": [
+      "Total NPV over each machine's life",
+      "Equivalent annual cost or annualised NPV",
+      "Payback period",
+      "Accounting rate of return"
+     ],
+     "answer": 1,
+     "why": "Unequal lives are compared on an annual basis: present value of costs ÷ annuity factor for the life."
+    },
+    {
+     "p": "p6",
+     "q": "The cost of irredeemable debt is:",
+     "options": [
+      "I / NP",
+      "I (1 − t) / NP",
+      "I (1 − t) / face value, always",
+      "(I + RV) / NP"
+     ],
+     "answer": 1,
+     "why": "Kd = interest after tax ÷ net proceeds. Interest is tax-deductible, which is why debt is usually the cheapest source."
+    },
+    {
+     "p": "p6",
+     "q": "Under the dividend growth (Gordon) model, Ke equals:",
+     "options": [
+      "D0 / P0",
+      "D1 / P0 + g",
+      "D1 / P0 − g",
+      "(D0 + g) / P0"
+     ],
+     "answer": 1,
+     "why": "Ke = D1/P0 + g, where D1 = D0 × (1 + g). A common mistake is using D0 in place of D1."
+    },
+    {
+     "p": "p6",
+     "q": "Under CAPM, Ke = Rf + β (Rm − Rf). If Rf = 7%, Rm = 13% and β = 1.5, Ke is:",
+     "options": [
+      "16%",
+      "19.5%",
+      "13%",
+      "10%"
+     ],
+     "answer": 0,
+     "why": "7% + 1.5 × (13% − 7%) = 7% + 9% = 16%."
+    },
+    {
+     "p": "p6",
+     "q": "Which weights are generally preferred for WACC?",
+     "options": [
+      "Book value weights",
+      "Market value weights",
+      "Equal weights",
+      "Face value weights"
+     ],
+     "answer": 1,
+     "why": "Market values reflect the current cost and the current mix investors hold. Book values are used when market values are not available."
+    },
+    {
+     "p": "p6",
+     "q": "Cost of retained earnings, ignoring personal taxes and flotation costs, is:",
+     "options": [
+      "Zero, as no dividend is paid on it",
+      "Equal to the cost of equity",
+      "Equal to the cost of debt",
+      "Equal to the risk-free rate"
+     ],
+     "answer": 1,
+     "why": "Retained earnings belong to shareholders, who expect the same return as on equity (an opportunity cost), so Kr = Ke."
+    },
+    {
+     "p": "p6",
+     "q": "Flotation costs on a new issue affect the cost of capital by:",
+     "options": [
+      "Reducing the net proceeds, so raising the cost",
+      "Raising the net proceeds, so reducing the cost",
+      "Having no effect",
+      "Reducing the dividend"
+     ],
+     "answer": 0,
+     "why": "Cost is computed on net proceeds (issue price − flotation costs), so higher flotation costs mean a higher cost of capital."
+    }
+   ],
+   "wr": [
+    {
+     "p": "p1",
+     "marks": 5,
+     "q": "State the conditions under section 68 of the Companies Act, 2013 that a company must satisfy for a buy-back of its shares.",
+     "a": "1. Authorised by the articles of association.\n2. Approved by a board resolution if up to 10% of total paid-up equity capital and free reserves; by a special resolution if up to 25%.\n3. Buy-back not more than 25% of total paid-up capital and free reserves; for equity shares, not more than 25% of the paid-up equity capital in that year.\n4. Debt-equity ratio after buy-back not more than 2:1.\n5. All shares bought back must be fully paid up.\n6. Sources: free reserves, securities premium, or the proceeds of an issue of a different kind of shares or securities (never the same kind).\n7. Completed within one year of the resolution; no fresh buy-back offer within one year of the previous one.\n8. Declaration of solvency filed with the Registrar (and SEBI if listed).\n9. Shares extinguished and destroyed within 7 days of completion.\n10. Out of free reserves or securities premium: nominal value transferred to the capital redemption reserve (section 69)."
+    },
+    {
+     "p": "p1",
+     "marks": 4,
+     "q": "How are the items of an integral foreign branch translated under AS 11? Where does the exchange difference go?",
+     "a": "Integral foreign operation: its items are translated as if the head office had done the transactions itself.\n- Monetary items (cash, bank, debtors, creditors, loans): closing rate.\n- Non-monetary items at historical cost (fixed assets, inventory at cost): rate on the date of the transaction; depreciation at the rate used for the asset.\n- Income and expenses: actual rate, or the average rate for the period.\n- Head office account: the amount in the head office books.\n- Remittances: actual rates.\n\nThe difference in the translated trial balance goes to profit and loss for the period.\n\nContrast: for a non-integral operation, all assets and liabilities use the closing rate and the difference goes to the foreign currency translation reserve until disposal."
+    },
+    {
+     "p": "p6",
+     "marks": 4,
+     "q": "Explain the certainty equivalent approach and the risk-adjusted discount rate approach to risk in capital budgeting. Which is better?",
+     "a": "Risk-adjusted discount rate (RADR): the discount rate is raised by a risk premium, RADR = risk-free rate + risk premium. The riskier the project, the higher the rate and the lower the NPV.\nLimitation: it assumes risk grows over time at a constant rate and mixes time value with risk.\n\nCertainty equivalent (CE): each expected cash flow is multiplied by a CE coefficient (0 to 1), the certain amount the firm would accept in place of the risky one. These certain cash flows are discounted at the risk-free rate.\nAdvantage: risk and time value are handled separately, and risk can be adjusted year by year.\nLimitation: the coefficients are subjective.\n\nThe CE approach is usually considered better in theory because it keeps risk separate from time; RADR is simpler and more used in practice."
+    },
+    {
+     "p": "p6",
+     "marks": 4,
+     "q": "A company's shares sell at ₹120. The last dividend paid was ₹6, and dividends are expected to grow at 8% a year. Find the cost of equity. What is Ke if β is 1.2, Rf is 6% and Rm is 14%?",
+     "a": "Gordon model:\nD1 = D0 × (1 + g) = 6 × 1.08 = ₹6.48\nKe = D1 / P0 + g = 6.48 / 120 + 0.08 = 0.054 + 0.08 = 13.4%\n\nCAPM:\nKe = Rf + β (Rm − Rf) = 6% + 1.2 × (14% − 6%) = 6% + 9.6% = 15.6%\n\nNote: using D0 (6 / 120 + 8% = 13%) is the most common mistake."
     }
    ],
    "files": []
