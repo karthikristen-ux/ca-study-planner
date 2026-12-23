@@ -1,10 +1,10 @@
 {
  "v": 1,
  "from": "Kristen",
- "updated": "2026-12-23T12:50:00+05:30",
+ "updated": "2026-12-23T13:05:00+05:30",
  "goals": [
   {
-   "title": "This week: FM Ch 7, Costing Employee Cost, GST Ch 1 and 2, with one full sum each in FM and Costing",
+   "title": "This week: FM Ch 7, Costing Employee Cost, AS 16, GST Ch 1 and 2, with one full sum each in FM, Costing and AS 16",
    "by": "2026-12-27"
   },
   {
@@ -416,13 +416,13 @@
    "files": []
   },
   "2026-12-23": {
-   "msg": "Got your portions. Today is FM, Costing and GST, about 5 hours of study from 1:30 pm, so have lunch first.\n\nFM: Investment Decisions, the full chapter.\nCosting: Employee Cost (Ch 3, after Material).\nGST: Ch 1 GST in India and Ch 2 Supply.\n\nAll three are big, so each gets 1 hour 40 minutes with a short break in between. Finishing these three is enough for today. Open each block's note for the order, and do at least one sum in FM and Costing.\n\nAt 7 pm, the 20-question test. When you finish, send me your remarks and tomorrow's portions from Plan, Make my own plan, Ask Kristen to plan it.",
+   "msg": "Got your portions. Today is FM, Costing, AS 16 and GST, about 5 hours of study from 1:30 pm, so have lunch first.\n\nFM: Investment Decisions, the full chapter.\nCosting: Employee Cost (Ch 3, after Material).\nAccounts: AS 16 Borrowing Costs, a short 45-minute block.\nGST: Ch 1 GST in India and Ch 2 Supply.\n\nFM, Costing and GST get 1.5 hours each, with short breaks in between. Finishing these is enough for today. Open each block's note for the order, and do at least one sum in FM, Costing and AS 16.\n\nAt 7:10 pm, the 24-question test. When you finish, send me your remarks and tomorrow's portions from Plan, Make my own plan, Ask Kristen to plan it.",
    "start": "13:30",
-   "ts": 1797928000000,
+   "ts": 1797932000000,
    "slots": [
     {
      "s": "13:30",
-     "e": "15:10",
+     "e": "15:00",
      "k": "study",
      "p": "p6",
      "tids": [
@@ -435,17 +435,17 @@
       "p6c7~replacement-decisions",
       "p6c7~risk-analysis-basics"
      ],
-     "note": "FM Ch 7 Investment Decisions, the whole chapter in one go.\n13:30-13:50 Relevant cash flows: what goes in (tax on depreciation, working capital, salvage after tax) and what stays out (interest, sunk cost).\n13:50-14:15 Payback, discounted payback, ARR. One quick sum each.\n14:15-14:50 NPV, PI, IRR: one full sum with all three (written question 1 is a good one).\n14:50-15:10 NPV vs IRR conflict, capital rationing (rank by PI), and one line each on replacement and risk."
+     "note": "FM Ch 7 Investment Decisions, the whole chapter in one go.\n13:30-13:50 Relevant cash flows: what goes in (tax on depreciation, working capital, salvage after tax) and what stays out (interest, sunk cost).\n13:50-14:10 Payback, discounted payback, ARR. One quick sum each.\n14:10-14:40 NPV, PI, IRR: one full sum with all three (written question 1 is a good one).\n14:40-15:00 NPV vs IRR conflict, capital rationing (rank by PI), and one line each on replacement and risk."
     },
     {
-     "s": "15:10",
-     "e": "15:25",
+     "s": "15:00",
+     "e": "15:10",
      "k": "brk",
      "title": "Tea break"
     },
     {
-     "s": "15:25",
-     "e": "17:05",
+     "s": "15:10",
+     "e": "16:40",
      "k": "study",
      "p": "p4",
      "tids": [
@@ -458,17 +458,27 @@
       "p4c3~efficiency-and-effective-rate",
       "p4c3~direct-expenses"
      ],
-     "note": "Costing Ch 3 Employee Cost (next after Material on 15 Dec).\n15:25-15:45 Attendance and payroll, idle time (normal vs abnormal), overtime premium: write the treatment table.\n15:45-16:05 Labour turnover: separation, replacement, flux methods, causes and costs. One sum.\n16:05-16:50 Incentive plans: Halsey, Rowan, Taylor, Merrick, Gantt. Do the Halsey vs Rowan sum (written question 2) and one Taylor sum.\n16:50-17:05 Efficiency, effective hourly rate and direct expenses."
+     "note": "Costing Ch 3 Employee Cost (next after Material on 15 Dec).\n15:10-15:30 Attendance and payroll, idle time (normal vs abnormal), overtime premium: write the treatment table.\n15:30-15:50 Labour turnover: separation, replacement, flux methods, causes and costs. One sum.\n15:50-16:30 Incentive plans: Halsey, Rowan, Taylor, Merrick, Gantt. Do the Halsey vs Rowan sum (written question 2) and one Taylor sum.\n16:30-16:40 Efficiency, effective hourly rate and direct expenses."
     },
     {
-     "s": "17:05",
-     "e": "17:20",
+     "s": "16:40",
+     "e": "17:25",
+     "k": "study",
+     "p": "p1",
+     "tids": [
+      "p1c5~as-16-borrowing-costs"
+     ],
+     "note": "Accounts AS 16 Borrowing Costs (short, but a sum comes often).\n16:40-16:55 Qualifying asset (ordinarily 12 months or more to get ready), what counts as borrowing cost, and when capitalisation starts, is suspended and stops.\n16:55-17:15 One sum with a specific loan (interest less income from temporarily investing the unused loan) and general borrowings (capitalisation rate x weighted expenditure). Written question 5 is a quick start.\n17:15-17:25 Write the journal entry and the four dates rule from memory."
+    },
+    {
+     "s": "17:25",
+     "e": "17:40",
      "k": "brk",
      "title": "Break"
     },
     {
-     "s": "17:20",
-     "e": "19:00",
+     "s": "17:40",
+     "e": "19:10",
      "k": "study",
      "p": "p3",
      "tids": [
@@ -487,20 +497,20 @@
       "p3c15~schedule-iii-neither-goods-nor-services",
       "p3c15~composite-and-mixed-supply-sections-2-30-2-74-an"
      ],
-     "note": "GST starts today: Ch 1 GST in India and Ch 2 Supply.\n17:20-17:50 Ch 1: why GST, features, Articles 246A, 269A and 279A, the dual model (CGST, SGST/UTGST, IGST), what is kept outside, GST Council.\n17:50-18:30 Ch 2: scope of supply (section 7), Schedule I (supply without consideration), Schedule II, Schedule III (neither goods nor services).\n18:30-19:00 Composite vs mixed supply with examples (written question 4)."
+     "note": "GST starts today: Ch 1 GST in India and Ch 2 Supply.\n17:40-18:05 Ch 1: why GST, features, Articles 246A, 269A and 279A, the dual model (CGST, SGST/UTGST, IGST), what is kept outside, GST Council.\n18:05-18:45 Ch 2: scope of supply (section 7), Schedule I (supply without consideration), Schedule II, Schedule III (neither goods nor services).\n18:45-19:10 Composite vs mixed supply with examples (written question 4)."
     },
     {
-     "s": "19:00",
-     "e": "19:20",
-     "k": "test",
-     "title": "Today's test: 20 MCQs on FM, Costing and GST"
-    },
-    {
-     "s": "19:20",
+     "s": "19:10",
      "e": "19:30",
+     "k": "test",
+     "title": "Today's test: 24 MCQs on FM, Costing, AS 16 and GST"
+    },
+    {
+     "s": "19:30",
+     "e": "19:40",
      "k": "wrap",
      "title": "Recap from memory and send remarks to Kristen",
-     "note": "Write from memory: NPV and PI formulas, Halsey and Rowan bonus, and the three GST Articles. Then send remarks. The written questions can be done tonight on paper."
+     "note": "Write from memory: NPV and PI formulas, Halsey and Rowan bonus, the AS 16 capitalisation rule and the three GST Articles. Then send remarks. The written questions can be done tonight on paper."
     }
    ],
    "mcq": [
@@ -673,6 +683,54 @@
      "why": "Labour turnover costs are preventive costs (welfare, personnel department) and replacement costs (recruitment, training, spoilage, lost output). Depreciation is unrelated."
     },
     {
+     "p": "p1",
+     "q": "Under AS 16, a qualifying asset is one that necessarily takes a substantial period to get ready for use or sale. Ordinarily this means:",
+     "options": [
+      "3 months or more",
+      "6 months or more",
+      "12 months or more",
+      "24 months or more"
+     ],
+     "answer": 2,
+     "why": "AS 16 explains a substantial period as ordinarily 12 months or more, unless a shorter period is justified by the facts."
+    },
+    {
+     "p": "p1",
+     "q": "A company borrows ₹10,00,000 at 12% specifically for a building and earns ₹20,000 by investing part of it temporarily. Borrowing cost to capitalise for the year is:",
+     "options": [
+      "₹1,20,000",
+      "₹1,00,000",
+      "₹1,40,000",
+      "₹20,000"
+     ],
+     "answer": 1,
+     "why": "Specific borrowings: actual borrowing cost less income on temporary investment = 1,20,000 − 20,000 = ₹1,00,000."
+    },
+    {
+     "p": "p1",
+     "q": "Capitalisation of borrowing costs is suspended when:",
+     "options": [
+      "The company has a cash shortage",
+      "Active development is interrupted for an extended period",
+      "The year ends",
+      "The asset is 50% complete"
+     ],
+     "answer": 1,
+     "why": "AS 16: suspend during extended periods in which active development is interrupted. A temporary delay that is a necessary part of the process does not suspend it."
+    },
+    {
+     "p": "p1",
+     "q": "Which is NOT a borrowing cost under AS 16?",
+     "options": [
+      "Interest on bank overdraft",
+      "Commitment charges on borrowings",
+      "Dividend on equity shares",
+      "Exchange difference on a foreign loan to the extent it adjusts interest cost"
+     ],
+     "answer": 2,
+     "why": "Dividend on equity is a distribution to owners, not a cost of borrowing."
+    },
+    {
      "p": "p3",
      "q": "GST came into force in India on:",
      "options": [
@@ -769,6 +827,12 @@
      "marks": 4,
      "q": "Distinguish between a composite supply and a mixed supply, with one example of each. How is each taxed?",
      "a": "Composite supply (section 2(30)):\n- Two or more supplies naturally bundled and supplied together in the ordinary course of business, one of which is the principal supply.\n- Taxed at the rate of the principal supply (section 8(a)).\n- Example: goods sent with packing, transport and insurance; the goods are the principal supply.\n\nMixed supply (section 2(74)):\n- Two or more individual supplies made together for a single price, not naturally bundled, each of which could be sold separately.\n- Taxed at the rate of the supply with the highest rate (section 8(b)).\n- Example: a Diwali gift hamper of sweets, chocolates, dry fruits and a cold drink at one price."
+    },
+    {
+     "p": "p1",
+     "marks": 4,
+     "q": "A company took a specific loan of ₹10,00,000 at 12% on 1 April to build a factory that takes 18 months. Till the money was spent it invested part of the loan and earned ₹20,000. Is the factory a qualifying asset? How much borrowing cost is capitalised for the year, and what is the entry?",
+     "a": "Yes. It takes 18 months to get ready, more than the 12 months AS 16 treats as a substantial period, so it is a qualifying asset.\n\nInterest for the year = 10,00,000 × 12% = ₹1,20,000\nLess income from temporary investment = ₹20,000\nBorrowing cost capitalised = ₹1,00,000\n\nEntry:\nCapital work-in-progress (factory) A/c Dr 1,00,000\nInterest income A/c Dr 20,000\n    To Interest on loan A/c 1,20,000\n(Borrowing cost net of investment income capitalised under AS 16)\n\nCapitalisation stops when substantially all the activities to get the factory ready are complete."
     }
    ],
    "files": []
