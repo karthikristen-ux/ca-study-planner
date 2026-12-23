@@ -1,10 +1,10 @@
 {
  "v": 1,
  "from": "Kristen",
- "updated": "2026-12-23T09:45:00+05:30",
+ "updated": "2026-12-23T12:50:00+05:30",
  "goals": [
   {
-   "title": "This week: finish AS 11 foreign branches, Buy-back, FM Ch 7 and Cost of Capital, with one full sum each",
+   "title": "This week: FM Ch 7, Costing Employee Cost, GST Ch 1 and 2, with one full sum each in FM and Costing",
    "by": "2026-12-27"
   },
   {
@@ -416,352 +416,359 @@
    "files": []
   },
   "2026-12-23": {
-   "msg": "Good morning! Today is only Accounts and FM, 10 am to 5 pm, lunch at 12:45.\n\nFirst we finish what was left on 15 Dec: AS 11 foreign branch sums, and the rest of FM Investment Decisions (capital rationing, replacement, risk). After lunch, two new chapters that come almost every attempt: Buy-back in Accounts and Cost of Capital in FM.\n\nToday is mostly sums. Do at least one full sum in every block, and open each block's note for the order.\n\nWhen you finish, send me your remarks and tomorrow's portions from Plan, Make my own plan, Ask Kristen to plan it.",
-   "start": "10:00",
-   "ts": 1797911000000,
+   "msg": "Got your portions. Today is FM, Costing and GST, about 5 hours of study from 1:30 pm, so have lunch first.\n\nFM: Investment Decisions, the full chapter.\nCosting: Employee Cost (Ch 3, after Material).\nGST: Ch 1 GST in India and Ch 2 Supply.\n\nAll three are big, so each gets 1 hour 40 minutes with a short break in between. Finishing these three is enough for today. Open each block's note for the order, and do at least one sum in FM and Costing.\n\nAt 7 pm, the 20-question test. When you finish, send me your remarks and tomorrow's portions from Plan, Make my own plan, Ask Kristen to plan it.",
+   "start": "13:30",
+   "ts": 1797928000000,
    "slots": [
     {
-     "s": "10:00",
-     "e": "11:30",
-     "k": "study",
-     "p": "p1",
-     "tids": [
-      "p1c15~foreign-branches-as-11",
-      "p1c7~as-11-effects-of-changes-in-foreign-exchange-rat"
-     ],
-     "note": "Finish the AS 11 carry-over from 15 Dec: foreign branch translation.\n10:00-10:20 Integral vs non-integral: write the rate table (monetary closing; fixed assets and depreciation historical; revenue items average; HO account as in HO books; remittances actual).\n10:20-11:15 One full sum: convert a branch trial balance, then branch P&L and balance sheet. Put the exchange difference in the right place (P&L for integral, FCTR for non-integral).\n11:15-11:30 Second sum quickly, only the trial balance conversion."
-    },
-    {
-     "s": "11:30",
-     "e": "12:45",
+     "s": "13:30",
+     "e": "15:10",
      "k": "study",
      "p": "p6",
      "tids": [
+      "p6c7~capital-budgeting",
+      "p6c7~estimating-relevant-cash-flows",
+      "p6c7~non-discounting-techniques",
+      "p6c7~discounting-techniques",
+      "p6c7~npv-vs-irr-conflict",
       "p6c7~capital-rationing",
       "p6c7~replacement-decisions",
       "p6c7~risk-analysis-basics"
      ],
-     "note": "Finish FM Ch 7 (carry-over).\n20 min capital rationing: divisible (rank by PI) vs indivisible (best combination within the budget).\n25 min one replacement sum: incremental cash flows, old machine sale reduces the outlay, tax on depreciation.\n10 min unequal lives: equivalent annual cost.\n20 min risk: RADR vs certainty equivalent, sensitivity, decision tree basics."
+     "note": "FM Ch 7 Investment Decisions, the whole chapter in one go.\n13:30-13:50 Relevant cash flows: what goes in (tax on depreciation, working capital, salvage after tax) and what stays out (interest, sunk cost).\n13:50-14:15 Payback, discounted payback, ARR. One quick sum each.\n14:15-14:50 NPV, PI, IRR: one full sum with all three (written question 1 is a good one).\n14:50-15:10 NPV vs IRR conflict, capital rationing (rank by PI), and one line each on replacement and risk."
     },
     {
-     "s": "12:45",
-     "e": "13:30",
+     "s": "15:10",
+     "e": "15:25",
      "k": "brk",
-     "title": "Lunch"
+     "title": "Tea break"
     },
     {
-     "s": "13:30",
-     "e": "15:00",
+     "s": "15:25",
+     "e": "17:05",
      "k": "study",
-     "p": "p1",
+     "p": "p4",
      "tids": [
-      "p1c12~what-a-buyback-is",
-      "p1c12~sources-from-which-a-buyback-may-be-financed-sec",
-      "p1c12~conditions-section-68-2-and-related-provisions",
-      "p1c12~prohibitions-section-70",
-      "p1c12~the-three-numerical-tests",
-      "p1c12~capital-redemption-reserve-section-69",
-      "p1c12~journal-entries"
+      "p4c3~employee-cost",
+      "p4c3~attendance-and-payroll",
+      "p4c3~idle-time",
+      "p4c3~overtime",
+      "p4c3~labour-turnover",
+      "p4c3~remuneration-and-incentive-systems",
+      "p4c3~efficiency-and-effective-rate",
+      "p4c3~direct-expenses"
      ],
-     "note": "Buy-back: asked as a sum almost every attempt.\n13:30-13:55 Sources, conditions (section 68), prohibitions (section 70). Write them as a numbered list.\n13:55-14:30 The three tests: resources (25% of paid-up capital + free reserves), shares outstanding (25% of equity shares), debt-equity (2:1). Do one sum finding the maximum shares that can be bought back.\n14:30-15:00 Journal entries: bank for buy-back, premium out of securities premium / free reserves, transfer to CRR, payment. One full entries sum."
+     "note": "Costing Ch 3 Employee Cost (next after Material on 15 Dec).\n15:25-15:45 Attendance and payroll, idle time (normal vs abnormal), overtime premium: write the treatment table.\n15:45-16:05 Labour turnover: separation, replacement, flux methods, causes and costs. One sum.\n16:05-16:50 Incentive plans: Halsey, Rowan, Taylor, Merrick, Gantt. Do the Halsey vs Rowan sum (written question 2) and one Taylor sum.\n16:50-17:05 Efficiency, effective hourly rate and direct expenses."
     },
     {
-     "s": "15:00",
-     "e": "16:30",
+     "s": "17:05",
+     "e": "17:20",
+     "k": "brk",
+     "title": "Break"
+    },
+    {
+     "s": "17:20",
+     "e": "19:00",
      "k": "study",
-     "p": "p6",
+     "p": "p3",
      "tids": [
-      "p6c4~meaning-and-significance",
-      "p6c4~cost-of-debt-kd",
-      "p6c4~cost-of-preference-capital-kp",
-      "p6c4~cost-of-equity-ke",
-      "p6c4~cost-of-retained-earnings-kr",
-      "p6c4~weighted-average-cost-of-capital-wacc",
-      "p6c4~marginal-cost-of-capital-mcc",
-      "p6c4~key-cautions"
+      "p3c14~why-gst-was-introduced",
+      "p3c14~key-features",
+      "p3c14~constitutional-framework",
+      "p3c14~the-gst-model-who-levies-what",
+      "p3c14~taxes-subsumed-and-not-subsumed",
+      "p3c14~products-kept-outside-wholly-or-for-now",
+      "p3c14~gst-council",
+      "p3c14~benefits",
+      "p3c15~why-supply-matters",
+      "p3c15~scope-of-supply-section-7-1",
+      "p3c15~schedule-i-supply-even-without-consideration",
+      "p3c15~schedule-ii-goods-or-services",
+      "p3c15~schedule-iii-neither-goods-nor-services",
+      "p3c15~composite-and-mixed-supply-sections-2-30-2-74-an"
      ],
-     "note": "Cost of Capital: feeds every capital budgeting sum.\n15:00-15:25 Kd irredeemable and redeemable (approximation formula), Kp.\n15:25-15:50 Ke: Gordon (use D1, not D0) and CAPM. Kr = Ke.\n15:50-16:20 WACC with book and market weights: one full sum.\n16:20-16:30 Marginal cost of capital and the key cautions."
+     "note": "GST starts today: Ch 1 GST in India and Ch 2 Supply.\n17:20-17:50 Ch 1: why GST, features, Articles 246A, 269A and 279A, the dual model (CGST, SGST/UTGST, IGST), what is kept outside, GST Council.\n17:50-18:30 Ch 2: scope of supply (section 7), Schedule I (supply without consideration), Schedule II, Schedule III (neither goods nor services).\n18:30-19:00 Composite vs mixed supply with examples (written question 4)."
     },
     {
-     "s": "16:30",
-     "e": "16:50",
+     "s": "19:00",
+     "e": "19:20",
      "k": "test",
-     "title": "Today's test: 20 MCQs on Accounts and FM"
+     "title": "Today's test: 20 MCQs on FM, Costing and GST"
     },
     {
-     "s": "16:50",
-     "e": "17:00",
+     "s": "19:20",
+     "e": "19:30",
      "k": "wrap",
      "title": "Recap from memory and send remarks to Kristen",
-     "note": "Write the buy-back conditions and the cost of capital formulas from memory, then send remarks. The four written questions can be done tonight on paper."
+     "note": "Write from memory: NPV and PI formulas, Halsey and Rowan bonus, and the three GST Articles. Then send remarks. The written questions can be done tonight on paper."
     }
    ],
    "mcq": [
     {
-     "p": "p1",
-     "q": "A foreign branch is an integral foreign operation. Its machinery is translated at:",
+     "p": "p6",
+     "q": "Which of these is NOT a relevant cash flow in capital budgeting?",
      "options": [
-      "Closing rate",
-      "Average rate for the year",
-      "Rate on the date the machinery was bought",
-      "Opening rate"
+      "Tax saved on depreciation",
+      "Working capital released at the end",
+      "Interest on the loan taken for the project",
+      "Salvage value after tax"
      ],
      "answer": 2,
-     "why": "Integral operation: non-monetary items carried at historical cost use the rate on the date of the transaction. Depreciation on it uses the same rate."
+     "why": "Interest is a financing cost. It is already in the discount rate (cost of capital), so deducting it from cash flows would count it twice."
     },
     {
-     "p": "p1",
-     "q": "In translating an integral foreign branch, the branch debtors and creditors are translated at:",
+     "p": "p6",
+     "q": "A project costs ₹1,00,000 and gives ₹40,000 a year. Its payback period is:",
      "options": [
-      "Closing rate",
-      "Average rate",
-      "Historical rate",
-      "Rate on the date of the head office remittance"
+      "2 years",
+      "2.5 years",
+      "3 years",
+      "4 years"
+     ],
+     "answer": 1,
+     "why": "Equal inflows: payback = outlay ÷ annual inflow = 1,00,000 ÷ 40,000 = 2.5 years."
+    },
+    {
+     "p": "p6",
+     "q": "The profitability index is:",
+     "options": [
+      "NPV ÷ initial outlay, always",
+      "PV of inflows ÷ PV of outflows",
+      "Annual cash inflow ÷ outlay",
+      "IRR ÷ cost of capital"
+     ],
+     "answer": 1,
+     "why": "PI = PV of cash inflows ÷ PV of cash outflows. Accept the project if PI is more than 1."
+    },
+    {
+     "p": "p6",
+     "q": "IRR is the rate at which:",
+     "options": [
+      "NPV is maximum",
+      "NPV is zero",
+      "Payback equals project life",
+      "PI is 2"
+     ],
+     "answer": 1,
+     "why": "IRR is the discount rate that makes the PV of inflows equal to the PV of outflows, so NPV = 0."
+    },
+    {
+     "p": "p6",
+     "q": "When NPV and IRR rank mutually exclusive projects differently, prefer:",
+     "options": [
+      "IRR, as it is a percentage",
+      "NPV, as it assumes reinvestment at the cost of capital",
+      "Payback",
+      "The project with the shorter life"
+     ],
+     "answer": 1,
+     "why": "NPV assumes reinvestment at the cost of capital, which is more realistic than IRR's reinvestment at the IRR itself, and NPV measures the gain in wealth directly."
+    },
+    {
+     "p": "p6",
+     "q": "A sunk cost already spent on a project survey is:",
+     "options": [
+      "Added to the initial outlay",
+      "Ignored, as it is not affected by the decision",
+      "Spread over the project life",
+      "Treated as working capital"
+     ],
+     "answer": 1,
+     "why": "Only incremental future cash flows are relevant. Money already spent does not change whatever the decision."
+    },
+    {
+     "p": "p6",
+     "q": "The main weakness of the payback method is that it:",
+     "options": [
+      "Is hard to compute",
+      "Ignores cash flows after the payback period and the time value of money",
+      "Uses accounting profit",
+      "Needs the cost of capital"
+     ],
+     "answer": 1,
+     "why": "Simple payback ignores both the time value of money and everything that comes after payback. Discounted payback fixes only the first."
+    },
+    {
+     "p": "p4",
+     "q": "Under the Halsey plan, the bonus to a worker is:",
+     "options": [
+      "100% of time saved × rate",
+      "50% of time saved × rate",
+      "(Time taken ÷ time allowed) × time saved × rate",
+      "Nothing if time saved is under 50%"
+     ],
+     "answer": 1,
+     "why": "Halsey: bonus = 50% × time saved × time rate (the premium share is usually 50%)."
+    },
+    {
+     "p": "p4",
+     "q": "Time allowed 10 hours, time taken 8 hours, rate ₹50 an hour. Bonus under the Rowan plan is:",
+     "options": [
+      "₹50",
+      "₹80",
+      "₹100",
+      "₹40"
+     ],
+     "answer": 1,
+     "why": "Rowan: (time taken ÷ time allowed) × time saved × rate = 8/10 × 2 × 50 = ₹80."
+    },
+    {
+     "p": "p4",
+     "q": "Normal idle time (tea breaks, small machine set-ups) is treated by:",
+     "options": [
+      "Charging it to costing profit and loss",
+      "Including it in the labour cost, through an inflated wage rate or as factory overhead",
+      "Ignoring it",
+      "Charging it to the worker"
+     ],
+     "answer": 1,
+     "why": "Normal idle time is unavoidable, so it is part of the cost of production. Abnormal idle time (strikes, power failure) goes to costing profit and loss."
+    },
+    {
+     "p": "p4",
+     "q": "Overtime premium paid because a customer wanted urgent delivery is charged to:",
+     "options": [
+      "Factory overhead",
+      "That job directly",
+      "Costing profit and loss",
+      "Administration overhead"
+     ],
+     "answer": 1,
+     "why": "When the customer causes it, the premium is a direct cost of that job. General pressure of work: overhead. Abnormal reasons: costing profit and loss."
+    },
+    {
+     "p": "p4",
+     "q": "Labour turnover by the separation method is:",
+     "options": [
+      "Separations ÷ average number of workers × 100",
+      "Replacements ÷ average number of workers × 100",
+      "(Separations + replacements) ÷ closing workers × 100",
+      "Accessions ÷ opening workers × 100"
      ],
      "answer": 0,
-     "why": "Debtors, creditors, cash and bank are monetary items, so they use the closing rate."
+     "why": "Separation method = number separated ÷ average number of workers × 100. Replacement and flux methods use replacements, and separations plus replacements."
     },
     {
-     "p": "p1",
-     "q": "For a non-integral foreign operation, the exchange difference on translation goes to:",
+     "p": "p4",
+     "q": "Under Taylor's differential piece rate, a worker below standard efficiency gets:",
      "options": [
-      "Profit and loss account at once",
-      "Foreign currency translation reserve until disposal",
-      "Branch adjustment account",
-      "Capital reserve, permanently"
+      "80% of the piece rate",
+      "83% of the piece rate",
+      "100% of the piece rate",
+      "125% of the piece rate"
      ],
      "answer": 1,
-     "why": "Non-integral: all assets and liabilities at the closing rate, income and expenses at actual or average rates, and the difference accumulates in the foreign currency translation reserve until the net investment is disposed of."
+     "why": "Taylor: 83% of the piece rate below standard, 125% at or above standard."
     },
     {
-     "p": "p1",
-     "q": "Revenue items (sales, purchases, expenses) of a foreign branch are usually translated at:",
+     "p": "p4",
+     "q": "Which is NOT a cost of labour turnover?",
      "options": [
-      "Closing rate",
-      "Average rate for the period, as an approximation of actual rates",
-      "Opening rate",
-      "Rate when the branch was opened"
-     ],
-     "answer": 1,
-     "why": "Income and expenses use the actual rate on the transaction date; an average rate is allowed when rates do not move much."
-    },
-    {
-     "p": "p1",
-     "q": "Under section 68, the maximum buy-back a board can approve on its own (without a special resolution) is:",
-     "options": [
-      "10% of paid-up equity capital plus free reserves",
-      "25% of paid-up equity capital plus free reserves",
-      "25% of free reserves only",
-      "5% of paid-up capital"
-     ],
-     "answer": 0,
-     "why": "Board resolution: up to 10% of total paid-up equity capital and free reserves. Above that, up to 25%, needs a special resolution."
-    },
-    {
-     "p": "p1",
-     "q": "After a buy-back, the ratio of secured and unsecured debt to paid-up capital and free reserves must not exceed:",
-     "options": [
-      "1:1",
-      "2:1",
-      "3:1",
-      "4:1"
-     ],
-     "answer": 1,
-     "why": "Section 68(2)(d): debt-equity ratio after buy-back must not be more than 2:1 (unless a higher ratio is notified for a class of companies)."
-    },
-    {
-     "p": "p1",
-     "q": "When shares are bought back out of free reserves or securities premium, the nominal value of the shares bought back is transferred to:",
-     "options": [
-      "General reserve",
-      "Capital redemption reserve",
-      "Securities premium",
-      "Profit and loss account"
-     ],
-     "answer": 1,
-     "why": "Section 69: a sum equal to the nominal value of the shares bought back goes to the capital redemption reserve."
-    },
-    {
-     "p": "p1",
-     "q": "A buy-back CANNOT be financed out of:",
-     "options": [
-      "Free reserves",
-      "Securities premium",
-      "Proceeds of an earlier issue of the same kind of shares",
-      "Proceeds of an issue of a different kind of shares"
-     ],
-     "answer": 2,
-     "why": "Section 68(1) proviso: no buy-back of any kind of shares out of the proceeds of an earlier issue of the same kind of shares."
-    },
-    {
-     "p": "p1",
-     "q": "Shares bought back must be extinguished and physically destroyed within:",
-     "options": [
-      "7 days of the last date of completion of the buy-back",
-      "30 days",
-      "60 days",
-      "One year"
-     ],
-     "answer": 0,
-     "why": "Section 68(7): the company extinguishes and physically destroys the bought-back securities within seven days of completing the buy-back."
-    },
-    {
-     "p": "p1",
-     "q": "Which of these is NOT one of the three numerical tests for a buy-back?",
-     "options": [
-      "Resources test (25% of paid-up capital and free reserves)",
-      "Shares outstanding test (25% of equity shares)",
-      "Debt-equity ratio test (2:1)",
-      "Current ratio test (2:1)"
+      "Recruitment and training cost",
+      "Higher spoilage by new workers",
+      "Lower output while new workers learn",
+      "Depreciation on machinery"
      ],
      "answer": 3,
-     "why": "The three tests are resources, shares outstanding and debt-equity. There is no current ratio test."
+     "why": "Labour turnover costs are preventive costs (welfare, personnel department) and replacement costs (recruitment, training, spoilage, lost output). Depreciation is unrelated."
     },
     {
-     "p": "p6",
-     "q": "Under capital rationing with divisible projects, projects are ranked by:",
+     "p": "p3",
+     "q": "GST came into force in India on:",
      "options": [
-      "NPV",
-      "IRR",
-      "Profitability index",
-      "Payback period"
-     ],
-     "answer": 2,
-     "why": "With divisible projects, the profitability index (NPV per rupee invested) gives the most NPV from the limited funds."
-    },
-    {
-     "p": "p6",
-     "q": "In the certainty equivalent approach, the certain cash flows are discounted at:",
-     "options": [
-      "The risk-adjusted rate",
-      "The risk-free rate",
-      "The firm's WACC",
-      "The IRR"
+      "1 April 2017",
+      "1 July 2017",
+      "1 October 2016",
+      "1 January 2018"
      ],
      "answer": 1,
-     "why": "Risk is already taken out of the cash flows by the certainty equivalent coefficient, so they are discounted at the risk-free rate."
+     "why": "GST came into force on 1 July 2017, after the Constitution (101st Amendment) Act, 2016."
     },
     {
-     "p": "p6",
-     "q": "For a replacement decision, the sale value of the old machine is treated as:",
+     "p": "p3",
+     "q": "Which Article of the Constitution gives both Parliament and State legislatures the power to make laws on GST?",
      "options": [
-      "A cash inflow at the end of the new machine's life",
-      "A reduction of the initial outflow on the new machine",
-      "Irrelevant",
-      "A sunk cost"
-     ],
-     "answer": 1,
-     "why": "Replacement decisions use incremental cash flows: the old machine's sale proceeds (after tax effects) reduce the net initial investment."
-    },
-    {
-     "p": "p6",
-     "q": "Two mutually exclusive machines have different lives. They are best compared using:",
-     "options": [
-      "Total NPV over each machine's life",
-      "Equivalent annual cost or annualised NPV",
-      "Payback period",
-      "Accounting rate of return"
-     ],
-     "answer": 1,
-     "why": "Unequal lives are compared on an annual basis: present value of costs ÷ annuity factor for the life."
-    },
-    {
-     "p": "p6",
-     "q": "The cost of irredeemable debt is:",
-     "options": [
-      "I / NP",
-      "I (1 − t) / NP",
-      "I (1 − t) / face value, always",
-      "(I + RV) / NP"
-     ],
-     "answer": 1,
-     "why": "Kd = interest after tax ÷ net proceeds. Interest is tax-deductible, which is why debt is usually the cheapest source."
-    },
-    {
-     "p": "p6",
-     "q": "Under the dividend growth (Gordon) model, Ke equals:",
-     "options": [
-      "D0 / P0",
-      "D1 / P0 + g",
-      "D1 / P0 − g",
-      "(D0 + g) / P0"
-     ],
-     "answer": 1,
-     "why": "Ke = D1/P0 + g, where D1 = D0 × (1 + g). A common mistake is using D0 in place of D1."
-    },
-    {
-     "p": "p6",
-     "q": "Under CAPM, Ke = Rf + β (Rm − Rf). If Rf = 7%, Rm = 13% and β = 1.5, Ke is:",
-     "options": [
-      "16%",
-      "19.5%",
-      "13%",
-      "10%"
+      "Article 246A",
+      "Article 269A",
+      "Article 279A",
+      "Article 265"
      ],
      "answer": 0,
-     "why": "7% + 1.5 × (13% − 7%) = 7% + 9% = 16%."
+     "why": "Article 246A: concurrent power on GST. 269A: IGST on inter-State supplies. 279A: the GST Council."
     },
     {
-     "p": "p6",
-     "q": "Which weights are generally preferred for WACC?",
+     "p": "p3",
+     "q": "The GST Council is chaired by:",
      "options": [
-      "Book value weights",
-      "Market value weights",
-      "Equal weights",
-      "Face value weights"
+      "The Prime Minister",
+      "The Union Finance Minister",
+      "The Chief Justice",
+      "The RBI Governor"
      ],
      "answer": 1,
-     "why": "Market values reflect the current cost and the current mix investors hold. Book values are used when market values are not available."
+     "why": "Article 279A: the Union Finance Minister is the chairperson. Decisions need three-fourths of the weighted votes; the Centre has one-third of the weight and the States two-thirds."
     },
     {
-     "p": "p6",
-     "q": "Cost of retained earnings, ignoring personal taxes and flotation costs, is:",
+     "p": "p3",
+     "q": "Which of these is outside GST by the Constitution itself?",
      "options": [
-      "Zero, as no dividend is paid on it",
-      "Equal to the cost of equity",
-      "Equal to the cost of debt",
-      "Equal to the risk-free rate"
+      "Petrol",
+      "Alcoholic liquor for human consumption",
+      "Tobacco",
+      "Electricity meters"
      ],
      "answer": 1,
-     "why": "Retained earnings belong to shareholders, who expect the same return as on equity (an opportunity cost), so Kr = Ke."
+     "why": "Alcoholic liquor for human consumption is kept outside GST by definition. Petrol, diesel, crude, natural gas and ATF are within GST but taxed only from a date the Council recommends."
     },
     {
-     "p": "p6",
-     "q": "Flotation costs on a new issue affect the cost of capital by:",
+     "p": "p3",
+     "q": "A naturally bundled supply sold together in the ordinary course of business, like goods with packing and insurance, is a:",
      "options": [
-      "Reducing the net proceeds, so raising the cost",
-      "Raising the net proceeds, so reducing the cost",
-      "Having no effect",
-      "Reducing the dividend"
+      "Mixed supply, taxed at the highest rate",
+      "Composite supply, taxed at the rate of the principal supply",
+      "Exempt supply",
+      "Supply of services only"
      ],
-     "answer": 0,
-     "why": "Cost is computed on net proceeds (issue price − flotation costs), so higher flotation costs mean a higher cost of capital."
+     "answer": 1,
+     "why": "Composite supply (section 2(30)): naturally bundled, taxed as the principal supply. A mixed supply (section 2(74)) is not naturally bundled and is taxed at the highest rate in it."
+    },
+    {
+     "p": "p3",
+     "q": "Under Schedule III, which of these is neither a supply of goods nor of services?",
+     "options": [
+      "Sale of a used car by a dealer",
+      "Services by an employee to the employer in the course of employment",
+      "Renting of a commercial building",
+      "Gift of ₹80,000 by an employer to an employee"
+     ],
+     "answer": 1,
+     "why": "Schedule III: employee services to the employer are not supply. A gift by an employer above ₹50,000 a year is a supply under Schedule I."
     }
    ],
    "wr": [
     {
-     "p": "p1",
+     "p": "p6",
      "marks": 5,
-     "q": "State the conditions under section 68 of the Companies Act, 2013 that a company must satisfy for a buy-back of its shares.",
-     "a": "1. Authorised by the articles of association.\n2. Approved by a board resolution if up to 10% of total paid-up equity capital and free reserves; by a special resolution if up to 25%.\n3. Buy-back not more than 25% of total paid-up capital and free reserves; for equity shares, not more than 25% of the paid-up equity capital in that year.\n4. Debt-equity ratio after buy-back not more than 2:1.\n5. All shares bought back must be fully paid up.\n6. Sources: free reserves, securities premium, or the proceeds of an issue of a different kind of shares or securities (never the same kind).\n7. Completed within one year of the resolution; no fresh buy-back offer within one year of the previous one.\n8. Declaration of solvency filed with the Registrar (and SEBI if listed).\n9. Shares extinguished and destroyed within 7 days of completion.\n10. Out of free reserves or securities premium: nominal value transferred to the capital redemption reserve (section 69)."
+     "q": "A project costs ₹1,00,000 and gives cash inflows of ₹40,000 a year for 4 years. Cost of capital is 10% (PV annuity factor for 4 years at 10% = 3.1699). Find the NPV, the profitability index and the payback period. Should it be accepted?",
+     "a": "PV of inflows = 40,000 × 3.1699 = ₹1,26,796\nNPV = 1,26,796 − 1,00,000 = ₹26,796\nPI = 1,26,796 ÷ 1,00,000 = 1.268\nPayback = 1,00,000 ÷ 40,000 = 2.5 years\n\nNPV is positive and PI is more than 1, so accept the project."
     },
     {
-     "p": "p1",
+     "p": "p4",
      "marks": 4,
-     "q": "How are the items of an integral foreign branch translated under AS 11? Where does the exchange difference go?",
-     "a": "Integral foreign operation: its items are translated as if the head office had done the transactions itself.\n- Monetary items (cash, bank, debtors, creditors, loans): closing rate.\n- Non-monetary items at historical cost (fixed assets, inventory at cost): rate on the date of the transaction; depreciation at the rate used for the asset.\n- Income and expenses: actual rate, or the average rate for the period.\n- Head office account: the amount in the head office books.\n- Remittances: actual rates.\n\nThe difference in the translated trial balance goes to profit and loss for the period.\n\nContrast: for a non-integral operation, all assets and liabilities use the closing rate and the difference goes to the foreign currency translation reserve until disposal."
+     "q": "Time allowed for a job is 10 hours, time taken is 8 hours and the time rate is ₹50 an hour. Find the total earnings and the effective hourly rate under (a) the Halsey plan and (b) the Rowan plan.",
+     "a": "Time saved = 10 − 8 = 2 hours. Basic wages = 8 × 50 = ₹400.\n\n(a) Halsey: bonus = 50% × 2 × 50 = ₹50. Earnings = 400 + 50 = ₹450. Effective rate = 450 ÷ 8 = ₹56.25 an hour.\n\n(b) Rowan: bonus = (8 ÷ 10) × 2 × 50 = ₹80. Earnings = 400 + 80 = ₹480. Effective rate = 480 ÷ 8 = ₹60 an hour.\n\nHere Rowan pays more because the time saved is less than 50% of the time allowed. Past 50% saved, Halsey pays more."
     },
     {
-     "p": "p6",
+     "p": "p4",
      "marks": 4,
-     "q": "Explain the certainty equivalent approach and the risk-adjusted discount rate approach to risk in capital budgeting. Which is better?",
-     "a": "Risk-adjusted discount rate (RADR): the discount rate is raised by a risk premium, RADR = risk-free rate + risk premium. The riskier the project, the higher the rate and the lower the NPV.\nLimitation: it assumes risk grows over time at a constant rate and mixes time value with risk.\n\nCertainty equivalent (CE): each expected cash flow is multiplied by a CE coefficient (0 to 1), the certain amount the firm would accept in place of the risky one. These certain cash flows are discounted at the risk-free rate.\nAdvantage: risk and time value are handled separately, and risk can be adjusted year by year.\nLimitation: the coefficients are subjective.\n\nThe CE approach is usually considered better in theory because it keeps risk separate from time; RADR is simpler and more used in practice."
+     "q": "Explain how idle time and overtime premium are treated in cost accounts.",
+     "a": "Idle time:\n- Normal (tea breaks, waiting for work, small set-ups): part of production cost. Either inflate the wage rate or charge it to factory overhead.\n- Abnormal (strikes, power failure, machine breakdown, lockout): charged to costing profit and loss, not to production.\n\nOvertime premium:\n- Customer's request for urgent work: charge to that job as a direct cost.\n- General pressure of work: factory overhead.\n- Abnormal reasons (fire, flood, lack of planning): costing profit and loss.\n- The normal wage for overtime hours is direct labour; only the premium is treated as above."
     },
     {
-     "p": "p6",
+     "p": "p3",
      "marks": 4,
-     "q": "A company's shares sell at ₹120. The last dividend paid was ₹6, and dividends are expected to grow at 8% a year. Find the cost of equity. What is Ke if β is 1.2, Rf is 6% and Rm is 14%?",
-     "a": "Gordon model:\nD1 = D0 × (1 + g) = 6 × 1.08 = ₹6.48\nKe = D1 / P0 + g = 6.48 / 120 + 0.08 = 0.054 + 0.08 = 13.4%\n\nCAPM:\nKe = Rf + β (Rm − Rf) = 6% + 1.2 × (14% − 6%) = 6% + 9.6% = 15.6%\n\nNote: using D0 (6 / 120 + 8% = 13%) is the most common mistake."
+     "q": "Distinguish between a composite supply and a mixed supply, with one example of each. How is each taxed?",
+     "a": "Composite supply (section 2(30)):\n- Two or more supplies naturally bundled and supplied together in the ordinary course of business, one of which is the principal supply.\n- Taxed at the rate of the principal supply (section 8(a)).\n- Example: goods sent with packing, transport and insurance; the goods are the principal supply.\n\nMixed supply (section 2(74)):\n- Two or more individual supplies made together for a single price, not naturally bundled, each of which could be sold separately.\n- Taxed at the rate of the supply with the highest rate (section 8(b)).\n- Example: a Diwali gift hamper of sweets, chocolates, dry fruits and a cold drink at one price."
     }
    ],
    "files": []
